@@ -429,7 +429,7 @@ footer a:hover{color:#fff}
         <p style="font-family:var(--serif);font-size:20px;color:var(--navy-800);font-weight:700;margin-top:4px">하나은행 880-910035-81705 <span style="font-size:14px;font-weight:400;color:var(--ink-soft)">(예금주: 부산대공대기계동문회)</span></p>
         <p style="font-size:13px;color:var(--ink-soft);margin-top:4px">입금자명은 <b style="color:var(--navy-800)">성명+학번</b>으로 기재해 주세요. 예) 홍길동01 · 문의 051-510-1463</p>
       </div>
-      <button class="btn btn-line" onclick="alert('시안 데모입니다. 아임웹 구축 시 복사 기능을 연결합니다.')">계좌번호 복사</button>
+      <button class="btn btn-line" onclick="navigator.clipboard&&navigator.clipboard.writeText('하나은행 880-910035-81705').then(function(){alert('계좌번호가 복사되었습니다.')},function(){alert('복사에 실패했습니다. 계좌번호를 길게 눌러 복사해 주세요.')})">계좌번호 복사</button>
     </div>
 
     <div class="card" style="background:var(--paper);border:1px solid var(--line);margin:-36px 0 50px">
@@ -470,14 +470,6 @@ footer a:hover{color:#fff}
       <a class="btn btn-brass" href="join.html">회원가입 신청</a>
     </div>
 
-    <div class="opnote">
-      <h6>운영 메모 — 게시 전 교체 항목</h6>
-      <ul>
-        <li>연회비 5만 원·평생회비 30만 원은 2026. 9 이사회 의결 기준 — 회칙(제21·24조) 개정 반영 예정 · 입회비 존치 여부 확인</li>
-        <li>계좌는 현행 홈페이지 게재 기준(하나은행) — 예금주·계좌 유지 여부 사무국 재확인</li>
-        <li>사용처 비율(40/20/20/20)은 예시 — 연간 결산 기준으로 교체</li>
-      </ul>
-    </div>
   </section>
 </div>
 
@@ -500,6 +492,7 @@ footer a:hover{color:#fff}
           <li><a href="news.html">공지·동문소식</a></li>
           <li><a href="events.html">행사·갤러리</a></li>
           <li><a href="fee.html">회비 안내</a></li>
+          <li><a href="http://loveme.pusan.ac.kr" target="_blank" rel="noopener">기존 사이트·자료실</a></li>
         </ul>
       </div>
       <div>
@@ -533,7 +526,7 @@ footer a:hover{color:#fff}
     <input id="lm-email" type="email" placeholder="example@email.com" autocomplete="username">
     <label for="lm-pw">비밀번호</label>
     <input id="lm-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button class="btn btn-brass" onclick="alert('시안 데모입니다. 실제 로그인은 아임웹 구축 시 연동됩니다.')">로그인</button>
+    <button class="btn btn-brass" onclick="alert('회원 서비스(로그인·명부·게시판)는 현재 구축 중입니다. 오픈 소식은 공지사항으로 안내드립니다.')">로그인</button>
     <p class="join">아직 회원이 아니신가요? <a href="join.html">회원가입 신청</a></p>
     <div class="approve">🛡 <span>가입 후 운영자가 동문 여부(성명·기수)를 확인하여 승인합니다. 주민등록번호는 수집하지 않습니다.</span></div>
   </div>
