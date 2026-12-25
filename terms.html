@@ -525,7 +525,7 @@ footer a:hover{color:#fff}
 </div>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
-function openLogin(e){if(e)e.preventDefault();document.getElementById('loginModal').classList.add('open');document.body.style.overflow='hidden';}
+function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
 function closeLogin(){document.getElementById('loginModal').classList.remove('open');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLogin();toggleDrawer(false);}});
 function showPane(id,btn){
