@@ -436,6 +436,18 @@ footer a:hover{color:#fff}
 .mb-post h5{font-size:15.5px;color:var(--navy-900);margin:0 0 6px;font-family:var(--serif)}
 .mb-post p{font-size:14px;color:var(--ink-soft);line-height:1.65;margin:0;white-space:pre-line}
 .mb-post .del{background:none;border:0;color:#B88;font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit;padding:0}
+.mb-list{background:#fff;border:1px solid #E3E8EF;border-radius:12px;overflow:hidden}
+.mb-row{border-bottom:1px solid #EEF1F5;padding:11px 16px;cursor:pointer}
+.mb-row:last-child{border-bottom:0}
+.mb-row:hover{background:#FBFBF9}
+.mb-row .l1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.mb-row .l1 b{font-size:14.5px;color:var(--navy-900);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb-row.open .l1 b{white-space:normal}
+.mb-row .l1 .meta{font-size:12.5px;color:#97A4B3;flex:none}
+.mb-row .bd{display:none;font-size:13.5px;color:var(--ink-soft);white-space:pre-line;margin-top:9px;line-height:1.7;padding-top:9px;border-top:1px dashed #EEF1F5}
+.mb-row.open .bd{display:block}
+.mb-more{text-align:center;padding:14px}
+.mb-more button{border:1px solid #D6DEE6;background:#fff;border-radius:999px;padding:9px 22px;font-size:13.5px;cursor:pointer;font-family:inherit}
 .mb-empty{text-align:center;color:#97A4B3;font-size:14px;padding:30px 0}
 .mb-msg{font-size:13px;color:#B33;min-height:16px;margin-top:4px}
 .hide{display:none!important}
@@ -545,16 +557,31 @@ async function loadDir(){
   }).join('');
 }
 
-async function loadPosts(cat){
-  var r=await sb.from('member_posts').select('*').eq('category',cat).order('created_at',{ascending:false}).limit(50);
+var PAGE={free:0,cong:0},PSZ=100;
+async function loadPosts(cat,append){
+  if(!append)PAGE[cat]=0;
+  var from=PAGE[cat]*PSZ;
+  var r=await sb.from('member_posts').select('*').eq('category',cat).order('created_at',{ascending:false}).range(from,from+PSZ-1);
   var rows=r.data||[],box=$(cat+'List');
-  if(!rows.length){box.innerHTML='<div class="mb-empty">'+(cat==='free'?'첫 번째 글을 남겨보세요':'등록된 경조사 소식이 없습니다')+'</div>';return}
-  box.innerHTML=rows.map(function(x){
-    var mine=ME&&(x.author_id===ME.id||ME.role==='admin');
-    return '<div class="mb-post"><div class="hd2"><span class="who2"><b>'+esc(x.author_name)+'</b> '+esc(x.author_cohort||'')+'</span>'+
-      '<span><time>'+fd(x.created_at)+'</time>'+(mine?' <button class="del" data-del="'+x.id+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
-      '<h5>'+esc(x.title)+'</h5>'+(x.body?'<p>'+esc(x.body)+'</p>':'')+'</div>';
+  if(!append&&!rows.length){box.innerHTML='<div class="mb-empty">'+(cat==='free'?'첫 번째 글을 남겨보세요':'등록된 경조사 소식이 없습니다')+'</div>';return}
+  var html=rows.map(function(x){
+    var mine=ME&&(x.author_id===ME.id||ME.role==='admin'||ME.role==='owner');
+    return '<div class="mb-row" data-open><div class="l1"><b>'+esc(x.title)+'</b>'+
+      '<span class="meta">'+esc(x.author_name)+' '+esc(x.author_cohort||'')+' · '+fd(x.created_at)+
+      (mine?' · <button class="del" data-del="'+x.id+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
+      (x.body?'<div class="bd">'+esc(x.body)+'</div>':'')+'</div>';
   }).join('');
+  var more=rows.length===PSZ?'<div class="mb-more"><button data-more="'+cat+'">이전 글 더 보기</button></div>':'';
+  if(append){
+    var om=box.querySelector('.mb-more');if(om)om.remove();
+    box.querySelector('.mb-list').insertAdjacentHTML('beforeend',html);
+    if(more)box.insertAdjacentHTML('beforeend',more);
+  }else{
+    box.innerHTML='<div class="mb-list">'+html+'</div>'+more;
+  }
+  box.querySelectorAll('.mb-row').forEach(function(rw){
+    rw.onclick=function(e){if(e.target.closest('button'))return;rw.classList.toggle('open')};
+  });
   box.querySelectorAll('[data-del]').forEach(function(b){
     b.onclick=async function(){
       if(!confirm('이 글을 삭제할까요?'))return;
@@ -562,6 +589,9 @@ async function loadPosts(cat){
       if(rr.error){alert('삭제 실패: '+rr.error.message);return}
       loadPosts(b.getAttribute('data-cat'));
     };
+  });
+  box.querySelectorAll('[data-more]').forEach(function(b){
+    b.onclick=function(){PAGE[cat]++;loadPosts(b.getAttribute('data-more'),true)};
   });
 }
 

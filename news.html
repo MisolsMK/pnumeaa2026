@@ -659,7 +659,7 @@ function get(q){return fetch(U+q,{headers:{apikey:K}}).then(function(r){if(!r.ok
 function el(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e}
 function fd(d){return d?d.replace(/-/g,'.'):''}
 // 공지사항 — 클릭하면 본문 펼침
-get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order=pinned.desc,published_at.desc&limit=20').then(function(rows){
+get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order=pinned.desc,published_at.desc&limit=50').then(function(rows){
   if(!rows.length)return;var ul=document.querySelector('#notice .blist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
     var li=el('li'),a=el('a');a.href='#';
@@ -670,7 +670,7 @@ get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order
   });
 }).catch(function(){});
 // 동문 동정
-get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&order=pinned.desc,published_at.desc&limit=20').then(function(rows){
+get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var g=document.getElementById('feedgrid');if(!g)return;g.textContent='';
   rows.forEach(function(p){
     var isEv=p.author_tag==='행사 후기';
@@ -682,7 +682,7 @@ get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&ord
   });
 }).catch(function(){});
 // 학부·기계 뉴스
-get('posts?category=eq.news&select=title,source,link_url,published_at&order=published_at.desc&limit=30').then(function(rows){
+get('posts?category=eq.news&select=title,source,link_url,published_at&order=published_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var ul=document.getElementById('mnewslist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
     var li=el('li'),a=el('a');if(p.link_url){a.href=p.link_url;a.target='_blank';a.rel='noopener';}else{a.href='#';}
