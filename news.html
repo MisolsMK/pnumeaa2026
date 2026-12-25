@@ -355,6 +355,7 @@ footer a:hover{color:#fff}
 </head>
 <body data-page="news.html">
 
+<!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
     <a href="#" onclick="openLogin(event)">로그인</a><span class="dot"></span>
@@ -431,25 +432,10 @@ footer a:hover{color:#fff}
       <p class="sec-desc">동문회 운영진이 전하는 공식 소식입니다. 필독 공지는 상단에 고정됩니다.</p>
     </div>
     <div class="toolbar">
-      <div class="search"><input type="search" placeholder="제목·내용 검색" aria-label="공지 검색"><button>검색</button></div>
-      <span style="font-size:13px;color:var(--ink-soft)">전체 <b style="color:var(--navy-800)">23</b>건</span>
+      <div class="search"><input type="search" id="ntQ" placeholder="제목·내용 검색" aria-label="공지 검색"><button type="button" id="ntB">검색</button></div>
+      <span style="font-size:13px;color:var(--ink-soft)">전체 <b style="color:var(--navy-800)" id="ntN">–</b>건</span>
     </div>
-    <ul class="blist">
-      <li><a href="#"><span class="pin">필독</span><h5>공식 홈페이지 pnume.me 새 단장 오픈 안내</h5><span class="meta"><span>운영진</span><span>2026.12.14</span><span class="vw">조회 41</span></span></a></li>
-      <li><a href="#"><span class="pin">공지</span><h5>사단법인 설립 추진 안내 — 정관 법무검토 진행 중</h5><span class="meta"><span>운영진</span><span>2026.12.01</span><span class="vw">조회 128</span></span></a></li>
-      <li><a href="#"><span class="pin">공지</span><h5>11월 통합 행사(골프·등반·정기총회) 취소 및 참가비·후원금 전액 환불 안내</h5><span class="meta"><span>운영진</span><span>2026.10.28</span><span class="vw">조회 297</span></span></a></li>
-      <li><a href="#"><span class="pin">필독</span><h5>공식 홈페이지 7월 1일 오픈 및 회원가입 안내</h5><span class="meta"><span>운영진</span><span>2026.06.12</span><span class="vw">조회 312</span></span></a></li>
-      <li><a href="#"><span class="pin">필독</span><h5>회원가입 승인 절차 및 개인정보 처리 안내</h5><span class="meta"><span>운영진</span><span>2026.06.12</span><span class="vw">조회 245</span></span></a></li>
-      <li><a href="#"><span class="no">21</span><h5>제4차 이사회 개최 안내 — 회비 체계·골프대회 준비 안건</h5><span class="meta"><span>사무국</span><span>2026.06.10</span><span class="vw">조회 118</span></span></a></li>
-      <li><a href="#"><span class="no">20</span><h5>2026년 2차 공식 행사(안산 산행) 결과 보고 — 12명 · 7.35km</h5><span class="meta"><span>행사위원회</span><span>2026.06.07</span><span class="vw">조회 167</span></span></a></li>
-      <li><a href="#"><span class="no">19</span><h5>제2회 부산대 기계동문 골프대회 사전 안내 (11월)</h5><span class="meta"><span>행사위원회</span><span>2026.05.28</span><span class="vw">조회 203</span></span></a></li>
-      <li><a href="#"><span class="no">18</span><h5>제3차 이사회 회의록 공개 (회원 마당 자료실)</h5><span class="meta"><span>사무국</span><span>2026.05.20</span><span class="vw">조회 96</span></span></a></li>
-      <li><a href="#"><span class="no">17</span><h5>금정산 국립공원 지정 기념 산행 추진 안내 (9월 예정)</h5><span class="meta"><span>행사위원회</span><span>2026.05.12</span><span class="vw">조회 154</span></span></a></li>
-      <li><a href="#"><span class="no">16</span><h5>2026년 연회비 납부 안내 및 납부 회원 혜택</h5><span class="meta"><span>사무국</span><span>2026.04.30</span><span class="vw">조회 188</span></span></a></li>
-    </ul>
-    <div class="pgn">
-      <a href="#" class="on">1</a><a href="#">2</a><a href="#">3</a><a href="#">›</a>
-    </div>
+    <ul class="blist"><li style="padding:20px 22px;color:var(--ink-soft)">공지를 불러오는 중입니다.</li></ul>
   </section>
 
   <!-- 동문 동정 -->
@@ -479,43 +465,7 @@ footer a:hover{color:#fff}
 <div id="feedWriteCta" style="display:none;text-align:right;margin-bottom:16px">
   <button class="btn btn-line btn-sm" id="fwOpen">✏ 동정 글쓰기</button>
 </div>
-<div class="feed" id="feedgrid">
-      <article class="post" data-c="event">
-        <div class="who"><span class="av">정</span><div><span class="nm">정대율 <span class="gi">재경 기계동문회장</span></span><time>6월 7일</time></div><span class="cat">행사 후기</span></div>
-        <h4>6월 안산 산행 — 12명 완주, 7.35km의 초여름 숲길</h4>
-        <p>홍제역 집결 후 안산 자락길, 메타세쿼이아 숲, 독립문 코스. 영천시장 완도집에서 뒤풀이까지. 사진 12장은 갤러리에 올렸습니다.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>14</i></button><span>💬 6</span><span>📷 12</span></div>
-      </article>
-      <article class="post" data-c="news">
-        <div class="who"><span class="av b">사</span><div><span class="nm">사무국 <span class="gi">동문 소식</span></span><time>7월 9일</time></div><span class="cat">동문 동정</span></div>
-        <h4>조민국 동문(99학번), 'Leap Forward with AI' 세미나 특강</h4>
-        <p>㈜오스템글로벌 조민국 대표가 학부 AI 세미나 시리즈 1 특강을 맡았습니다. 시리즈 Ⅱ는 목학수 동문(75학번)이 이어갑니다.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>21</i></button><span>💬 9</span></div>
-      </article>
-      <article class="post" data-c="news">
-        <div class="who"><span class="av">사</span><div><span class="nm">사무국 <span class="gi">동문 소식</span></span><time>7월 9일</time></div><span class="cat">동문 동정</span></div>
-        <h4>이수태 동문(74학번), '자랑스러운 부산대인상' 수상</h4>
-        <p>㈜파나시아 이수태 회장이 '자랑스러운 부산대인상'을 받았습니다. 산업 현장과 모교 발전에 헌신해 온 선배의 수상을 축하합니다.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>33</i></button><span>💬 12</span></div>
-      </article>
-      <article class="post" data-c="event">
-        <div class="who"><span class="av">이</span><div><span class="nm">이영진 <span class="gi">회장</span></span><time>6월 2일</time></div><span class="cat">행사 후기</span></div>
-        <h4>3차 이사회를 마치며 — 홈페이지·회비 안건 의결</h4>
-        <p>홈페이지 7월 오픈과 회비 체계 개편안이 통과됐습니다. 회의록은 공지사항을 참고해 주십시오.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>18</i></button><span>💬 4</span></div>
-      </article>
-      <article class="post" data-c="news">
-        <div class="who"><span class="av b">사</span><div><span class="nm">사무국 <span class="gi">동문 소식</span></span><time>7월 9일</time></div><span class="cat">동문 동정</span></div>
-        <h4>조주완 동문(81학번), 모교 명예공학박사 학위 수여</h4>
-        <p>조주완 LG전자 前대표이사가 부산대학교 명예박사 학위를 받았습니다. 학위수여식에 학부 교수진과 동문들이 함께했습니다.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>9</i></button><span>💬 17</span></div>
-      </article>
-      <article class="post" data-c="news">
-        <div class="who"><span class="av">사</span><div><span class="nm">사무국 <span class="gi">동문 소식</span></span><time>7월 9일</time></div><span class="cat">동문 동정</span></div>
-        <h4>전충환 교수(81학번), 국가산학연협력위원회 위원 위촉</h4>
-        <p>청정화력발전에너지 연구소장 전충환 교수가 국가산학연협력위원회 위원으로 위촉됐습니다. 동문 3인의 대통령 표창 소식도 함께 전합니다.</p>
-        <div class="ft"><button onclick="toggleLike(this)">♡ <i>41</i></button><span>💬 23</span></div>
-      </article>
+<div class="feed" id="feedgrid"><p style="color:var(--ink-soft)">소식을 불러오는 중입니다.</p>
     </div>
   </section>
 
@@ -676,8 +626,9 @@ get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order
     a.appendChild(el('span','pin',p.pin||'공지'));a.appendChild(el('h5',null,p.title));
     var m=el('span','meta');m.appendChild(el('span',null,p.author));m.appendChild(el('span',null,fd(p.published_at)));a.appendChild(m);
     a.onclick=function(e){e.preventDefault();if(p.body)li.classList.toggle('open')};
-    li.appendChild(a);if(p.body)li.appendChild(el('div','bd',p.body));ul.appendChild(li);
+    li.appendChild(a);if(p.body)li.appendChild(el('div','bd',p.body));li.dataset.q=(p.title+' '+(p.body||'')).toLowerCase();ul.appendChild(li);
   });
+  var q=document.getElementById('ntQ'),nn=document.getElementById('ntN'),ff=function(){var v=q.value.trim().toLowerCase(),c=0;[].forEach.call(ul.children,function(l){var ok=!v||l.dataset.q.indexOf(v)>-1;l.style.display=ok?'':'none';if(ok)c++});nn.textContent=c};q.oninput=ff;document.getElementById('ntB').onclick=ff;ff();
 }).catch(function(){});
 // 동문 동정
 get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=60').then(function(rows){

@@ -354,6 +354,7 @@ footer a:hover{color:#fff}
 </head>
 <body data-page="members.html">
 
+<!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
     <a href="#" onclick="openLogin(event)">로그인</a><span class="dot"></span>
@@ -405,7 +406,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="crumb">홈 / <b>회원 마당</b></div>
     <h1>회원 마당 <span style='font-size:15px;color:var(--brass);vertical-align:8px'>회원 전용</span></h1>
-    <p class="pd">기수별 동문 명부, 자유게시판, 경조사 — 승인된 동문만의 교류 공간입니다.</p>
+    <p class="pd">동문을 찾고, 인사를 건네고, 소식을 나누는 곳입니다. 승인된 동문만 들어올 수 있습니다.</p>
     <div style="height:34px"></div>
   </div>
 </section>
@@ -454,6 +455,23 @@ footer a:hover{color:#fff}
 .mb-empty{text-align:center;color:#97A4B3;font-size:14px;padding:30px 0}
 .mb-msg{font-size:13px;color:#B33;min-height:16px;margin-top:4px}
 .hide{display:none!important}
+.hin{background:#B3261E;color:#fff;border-radius:999px;font-size:11.5px;font-weight:700;padding:1px 7px;margin-left:3px}
+.nudge{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--brass-soft);border-radius:12px;padding:14px 18px;margin-bottom:16px;font-size:14.5px;color:var(--navy-900)}
+.fnd{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px}.fnd input[type=search],.fnd select{border:1px solid #C9D3DD;border-radius:9px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff;width:100%;box-sizing:border-box;min-width:0}
+.fo{grid-column:1/-1;font-size:14px;color:var(--ink-soft);display:flex;gap:8px;align-items:center;cursor:pointer}.dcn{font-size:13.5px;color:#66727F;margin:14px 0}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.pc{border:1px solid #E3E8EF;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:9px;background:#fff}
+.pc .tp{display:flex;gap:12px;align-items:center}.pc .av2{width:46px;height:46px;border-radius:50%;background:var(--navy-800);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;flex:none}
+.pc b{font-size:16.5px;color:var(--navy-900)}.pc .co{font-size:13.5px;color:var(--brass-deep);font-weight:700;margin-left:6px}.pc .jb{font-size:13.5px;color:var(--ink-soft);display:block;overflow-wrap:anywhere}
+.pc .tg2{display:flex;gap:6px;flex-wrap:wrap}.pc .tg2 span{background:#EEF2F6;color:var(--navy-800);border-radius:999px;font-size:12.5px;padding:3px 10px}
+.pc p{font-size:14px;line-height:1.65;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}.pc p i{font-style:normal;font-weight:700;color:var(--navy-800);display:block;font-size:12.5px}
+.pc .btn{margin-top:auto}
+.hih{font-family:var(--serif);font-size:18px;color:var(--navy-900);margin:0 0 12px}.hi{border-top:1px solid #EEF1F5;padding:16px 0;font-size:14.5px}.hi:first-child{border-top:0;padding-top:0}
+.hi .hw{font-size:13.5px;color:#5B6B7B}.hi .hw b{color:var(--navy-900);font-size:15px}.hi .ms{white-space:pre-line;margin:6px 0;line-height:1.7;overflow-wrap:anywhere}.hi .rp{background:#F6F8FA;border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}
+.hi .tel{font-weight:700;color:#005AA9}.hi .st{font-size:13px;color:#66727F}.hi .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hi button.ln{color:#66727F;text-decoration:underline;font-size:13px;padding:6px 0}
+#hiDlg{border:0;border-radius:16px;padding:28px;width:min(480px,92vw);margin:auto;color:var(--ink)}#hiDlg::backdrop{background:rgba(5,15,26,.6)}#hiDlg h3{font-family:var(--serif);font-size:20px;color:var(--navy-900);margin-bottom:8px}#hiDlg p{font-size:13.5px;color:var(--ink-soft)}
+#hiDlg textarea{width:100%;box-sizing:border-box;border:1px solid #C9D3DD;border-radius:10px;padding:12px;font:inherit;font-size:15px;margin:12px 0;resize:vertical}#hiDlg label{display:flex;gap:8px;font-size:14px;align-items:flex-start;cursor:pointer}#hiDlg .ac{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}#hiE{color:#B3261E!important;min-height:20px;margin-top:8px}
+@media(max-width:760px){.fnd{grid-template-columns:1fr 1fr}.fnd input[type=search]{grid-column:1/-1}}
 </style>
 
 <!-- 로딩 -->
@@ -462,14 +480,14 @@ footer a:hover{color:#fff}
 <!-- 게이트 (비로그인 / 승인 대기 / 보류) -->
 <div class="gate hide" id="mbGate">
   <h3 id="gateTitle">🔒 회원 마당은 승인된 동문 전용 공간입니다</h3>
-  <p id="gateDesc">기수별 동문 명부, 자유게시판, 경조사 소식은 <b style="color:var(--brass)">카카오 로그인 + 운영자 승인</b>을 거친 동문만 이용할 수 있습니다.</p>
+  <p id="gateDesc">동문 찾기, 인사 건네기, 자유게시판, 경조사 소식은 <b style="color:var(--brass)">카카오 로그인 + 운영자 승인</b>을 거친 동문만 이용할 수 있습니다.</p>
   <div class="cta" id="gateCta">
     <a class="btn btn-brass" href="login.html">카카오로 로그인 · 가입</a>
   </div>
   <div class="steps3">
     <div><b>01 카카오 로그인</b>카카오 계정으로 간편 가입 (주민등록번호 수집 없음)</div>
     <div><b>02 운영자 승인</b>성명·기수로 동문 여부 확인 후 승인 — 통상 1~3일</div>
-    <div><b>03 교류 시작</b>명부·자유게시판·경조사 소식 이용</div>
+    <div><b>03 교류 시작</b>동문 찾기, 인사 건네기, 게시판 이용</div>
   </div>
 </div>
 
@@ -480,16 +498,31 @@ footer a:hover{color:#fff}
     <span class="sub" id="mbCount"></span>
   </div>
   <div class="mb-tabs">
-    <button class="on" data-tab="dir">👥 동문 명부</button>
+    <button class="on" data-tab="dir">👥 동문 찾기</button>
+    <button data-tab="hi">🤝 인사함 <span id="hiN" class="hin hide"></span></button>
     <button data-tab="free">💬 자유게시판</button>
     <button data-tab="cong">🎊 경조사 소식</button>
   </div>
 
   <div class="mb-pane on" id="pane-dir">
+    <div class="nudge hide" id="nudge"><span id="nudgeT"></span><a class="btn btn-brass btn-sm" href="login.html#edit">내 소개 쓰기</a></div>
     <div class="mb-card">
-      <p style="font-size:13px;color:#8A97A5;margin:0 0 16px">승인된 동문의 성명·기수만 표시됩니다. 연락처는 사무국을 통해 확인하실 수 있습니다.</p>
+      <div class="fnd">
+        <input id="fq" type="search" placeholder="이름, 회사, 하는 일로 찾기" aria-label="동문 찾기">
+        <select id="fr" aria-label="지역"><option value="">모든 지역</option></select>
+        <select id="ff" aria-label="분야"><option value="">모든 분야</option></select>
+        <select id="fc" aria-label="학번대"><option value="">모든 학번</option></select>
+        <label class="fo"><input type="checkbox" id="fo"> 도와줄 수 있는 동문만</label>
+      </div>
+      <p id="dirCnt" class="dcn"></p>
       <div id="dirList"><div class="mb-empty">불러오는 중…</div></div>
+      <p class="dcn" style="margin:18px 0 0">명부 공개에 동의한 동문만 나옵니다. 연락처는 나오지 않습니다.</p>
     </div>
+  </div>
+
+  <div class="mb-pane" id="pane-hi">
+    <div class="mb-card"><h4 class="hih">받은 인사</h4><div id="hiIn"></div></div>
+    <div class="mb-card"><h4 class="hih">보낸 인사</h4><div id="hiOut"></div></div>
   </div>
 
   <div class="mb-pane" id="pane-free">
@@ -513,6 +546,7 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
+<dialog id="hiDlg" aria-labelledby="hiT"><h3 id="hiT"></h3><p id="hiP"></p><textarea id="hiM" rows="5" maxlength="500" aria-label="인사말"></textarea><label><input type="checkbox" id="hiS"> <span id="hiSL"></span></label><p id="hiE" role="alert"></p><div class="ac"><button class="btn btn-line btn-sm" id="hiX" type="button">닫기</button><button class="btn btn-brass btn-sm" id="hiGo" type="button">보내기</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -544,7 +578,10 @@ async function boot(){
   }
   $('mbArea').classList.remove('hide');
   $('mbHello').textContent=p.name+' 동문님, 환영합니다';
-  loadDir();loadPosts('free');loadPosts('cong');
+  loadDir();loadHi();loadPosts('free');loadPosts('cong');
+  if(!p.show_in_directory){$("nudge").classList.remove("hide");$("nudgeT").textContent="아직 명부에 공개하지 않으셨습니다. 공개하면 다른 동문이 찾아올 수 있습니다."}
+  else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
+  if(location.hash==="#hi")document.querySelector("[data-tab=hi]").click();
 }
 
 
@@ -563,20 +600,69 @@ async function imgUpload(inp){
   if(up.error)throw new Error('사진 업로드 실패: '+up.error.message);
   return sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
 }
+var DIR=[];
+function yr(c){var m=String(c||'').match(/\d{2,4}/);if(!m)return null;var n=+m[0];if(m[0].length===4)return n;return n>=50?1900+n:2000+n}
+function opts(id,vals){vals.forEach(function(v){var o=document.createElement('option');o.value=v[0];o.textContent=v[1];$(id).appendChild(o)})}
 async function loadDir(){
-  var r=await sb.from('member_directory').select('*').order('cohort',{ascending:true});
-  var rows=r.data||[];
-  $('mbCount').textContent='승인 동문 '+rows.length+'명';
-  if(!rows.length){$('dirList').innerHTML='<div class="mb-empty">등록된 동문이 없습니다</div>';return}
-  var by={};rows.forEach(function(x){var c=x.cohort||'기수 미상';(by[c]=by[c]||[]).push(x)});
-  var keys=Object.keys(by).sort();
-  $('dirList').innerHTML=keys.map(function(c){
-    return '<div class="dir-coh"><h4>'+esc(c)+' <small style="color:#97A4B3;font-size:12px">'+by[c].length+'명</small></h4><ul>'+
-      by[c].map(function(x){
-        var sub=[x.company,x.job_title].filter(Boolean).join(' · ');
-        return '<li>'+esc(x.name)+(sub?'<small style="display:block;font-size:11.5px;color:#97A4B3;font-weight:400;margin-top:1px">'+esc(sub)+'</small>':'')+(x.career?'<small style="display:block;font-size:11px;color:#B3BDC7;font-weight:400;white-space:pre-line">'+esc(x.career)+'</small>':'')+'</li>'
-      }).join('')+'</ul></div>';
-  }).join('');
+  var r=await sb.from('member_directory').select('*');
+  if(r.error){$('dirList').innerHTML='<div class="mb-empty">명부를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.</div>';return}
+  DIR=(r.data||[]).sort(function(a,b){return (yr(a.cohort)||9999)-(yr(b.cohort)||9999)||String(a.name).localeCompare(b.name,'ko')});
+  $('mbCount').textContent='명부에 공개한 동문 '+DIR.length+'명';
+  var u=function(k){return DIR.map(function(x){return x[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort().map(function(v){return [v,v]})};
+  opts('fr',u('region'));opts('ff',u('field'));
+  var de=DIR.map(function(x){var y=yr(x.cohort);return y?Math.floor(y/10)*10:null}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort();
+  opts('fc',de.map(function(d){return [String(d),String(d).slice(2)+'학번대']}));
+  $('fq').oninput=drawDir;['fr','ff','fc','fo'].forEach(function(i){$(i).onchange=drawDir});drawDir();
+}
+function drawDir(){
+  var q=$('fq').value.trim().toLowerCase(),rg=$('fr').value,fi=$('ff').value,dc=$('fc').value,of=$('fo').checked;
+  var L=DIR.filter(function(x){var y=yr(x.cohort);
+    return (!rg||x.region===rg)&&(!fi||x.field===fi)&&(!dc||(y&&String(Math.floor(y/10)*10)===dc))&&(!of||x.offer)&&
+      (!q||q.split(/\s+/).every(function(w){return [x.name,x.cohort,x.company,x.job_title,x.career,x.region,x.field,x.offer,x.seek].join(' ').toLowerCase().indexOf(w)>-1}))});
+  var on=q||rg||fi||dc||of;$('dirCnt').textContent=on?'찾은 동문 '+L.length+'명':'';
+  $('dirList').innerHTML=L.length?'<div class="pl">'+L.map(function(x){
+    var jb=[x.company,x.job_title].filter(Boolean).join(' · '),me=ME&&x.member_id===ME.id;
+    return '<div class="pc"><div class="tp"><span class="av2">'+esc(String(x.name).slice(0,1))+'</span><div><b>'+esc(x.name)+'</b><span class="co">'+esc(x.cohort||'')+'</span>'+(jb?'<span class="jb">'+esc(jb)+'</span>':'')+'</div></div>'+
+      ((x.region||x.field)?'<div class="tg2">'+[x.region,x.field].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
+      (x.offer?'<p><i>도와드릴 수 있는 일</i>'+esc(x.offer)+'</p>':'')+(x.seek?'<p><i>찾고 있는 일</i>'+esc(x.seek)+'</p>':'')+(x.career?'<p><i>경력</i>'+esc(x.career)+'</p>':'')+
+      (me?'<a class="btn btn-line btn-sm" href="login.html#edit">내 소개 고치기</a>':'<button class="btn btn-brass btn-sm" data-hi="'+esc(x.member_id)+'">인사 건네기</button>')+'</div>'}).join('')+'</div>'
+    :'<div class="mb-empty">'+(on?'조건에 맞는 동문이 없습니다. 조건을 줄여 보세요.':'아직 명부에 공개한 동문이 없습니다. 먼저 소개를 올려 보세요.')+'</div>';
+  document.querySelectorAll('[data-hi]').forEach(function(b){b.onclick=function(){var x=DIR.filter(function(d){return d.member_id===b.getAttribute('data-hi')})[0];ask('send',x.member_id,x.name)}});
+}
+// 인사 건네기
+var HD={};
+function ask(kind,id,name){
+  HD={kind:kind,id:id};var snd=kind==='send';
+  $('hiT').textContent=snd?name+' 동문께 인사 건네기':name+' 동문께 답하기';
+  $('hiP').textContent=snd?'성명, 학번, 소속, 직함이 인사말과 함께 전해집니다.':'답을 보내면 보낸 인사함에 바로 나타납니다.';
+  $('hiM').value='';$('hiM').placeholder=snd?'예: 선배님, 창원에서 공작기계 일을 하는 후배입니다. 한번 여쭙고 싶은 것이 있습니다.':'예: 반갑습니다. 편하실 때 전화 주십시오.';
+  $('hiS').checked=false;$('hiS').disabled=!(ME&&ME.phone);$('hiSL').textContent=ME&&ME.phone?'내 전화번호('+ME.phone+')도 알려 줍니다':'전화번호를 알려 주려면 마이페이지에 먼저 적어 주세요';
+  $('hiE').textContent='';$('hiDlg').showModal();
+}
+$('hiX').onclick=function(){$('hiDlg').close()};
+$('hiGo').onclick=async function(){
+  var m=$('hiM').value.trim(),sh=$('hiS').checked,b=$('hiGo');if(HD.kind==='send'&&m.length<2){$('hiE').textContent='인사말을 적어 주세요.';return}
+  b.disabled=true;var r=HD.kind==='send'?await sb.rpc('send_greeting',{p_to:HD.id,p_message:m,p_share:sh}):await sb.rpc('answer_greeting',{p_id:HD.id,p_accept:true,p_reply:m,p_share:sh});b.disabled=false;
+  if(r.error){$('hiE').textContent=r.error.message;return}
+  $('hiDlg').close();await loadHi();document.querySelector('[data-tab=hi]').click();
+};
+async function loadHi(){
+  var r=await sb.rpc('my_greetings');
+  if(r.error){$('hiIn').innerHTML='<div class="mb-empty">인사함을 불러오지 못했습니다.</div>';return}
+  var d=r.data||[],I=d.filter(function(x){return x.direction==='in'}),O=d.filter(function(x){return x.direction==='out'}),n=I.filter(function(x){return x.status==='pending'}).length;
+  $('hiN').textContent=n;$('hiN').classList.toggle('hide',!n);
+  var row=function(x){var inn=x.direction==='in',jb=[x.other_company,x.other_title].filter(Boolean).join(' · ');
+    var st=x.status==='pending'?(inn?'':'답을 기다리고 있습니다.'):x.status==='accepted'?'':(inn?'정중히 사양했습니다.':'이번에는 연결되지 않았습니다.');
+    return '<div class="hi"><div class="hw"><b>'+esc(x.other_name)+'</b> '+esc(x.other_cohort||'')+(jb?' · '+esc(jb):'')+' · '+fd(x.created_at)+'</div><div class="ms">'+esc(x.message)+'</div>'+
+      (x.status==='accepted'?'<div class="rp"><b>'+(inn?'내 답':esc(x.other_name)+' 동문의 답')+'</b>\n'+esc(x.reply||'반갑습니다.')+'</div>':'')+
+      (x.other_phone?'<div>전화번호 <a class="tel" href="tel:'+esc(String(x.other_phone).replace(/[^0-9+]/g,''))+'">'+esc(x.other_phone)+'</a></div>':'')+(st?'<div class="st">'+st+'</div>':'')+
+      (inn&&x.status==='pending'?'<div class="ac"><button class="btn btn-brass btn-sm" data-ok="'+x.id+'" data-nm="'+esc(x.other_name)+'">답하기</button><button class="btn btn-line btn-sm" data-no="'+x.id+'">사양하기</button></div>':
+       (x.status==='declined'?'':'<button class="ln" data-rm="'+x.id+'">'+(x.status==='pending'?'보낸 인사 거두기':'기록 지우기')+'</button>'))+'</div>'};
+  $('hiIn').innerHTML=I.length?I.map(row).join(''):'<div class="mb-empty">아직 받은 인사가 없습니다.</div>';
+  $('hiOut').innerHTML=O.length?O.map(row).join(''):'<div class="mb-empty">동문 찾기에서 먼저 인사를 건네 보세요.</div>';
+  document.querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){ask('ans',b.getAttribute('data-ok'),b.getAttribute('data-nm'))}});
+  document.querySelectorAll('[data-no]').forEach(function(b){b.onclick=async function(){if(!confirm('사양할까요? 상대에게는 연결되지 않았다고만 나옵니다.'))return;var q=await sb.rpc('answer_greeting',{p_id:b.getAttribute('data-no'),p_accept:false,p_reply:null,p_share:false});if(q.error)alert(q.error.message);loadHi()}});
+  document.querySelectorAll('[data-rm]').forEach(function(b){b.onclick=async function(){if(!confirm('지울까요? 상대의 인사함에서도 함께 사라집니다.'))return;var q=await sb.rpc('remove_greeting',{p_id:b.getAttribute('data-rm')});if(q.error)alert(q.error.message);loadHi()}});
 }
 
 var PAGE={free:0,cong:0},PSZ=100;
