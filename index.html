@@ -350,6 +350,7 @@ footer a:hover{color:#fff}
   .band{padding:28px 24px}
 }
 </style>
+<style>.post.open p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}</style>
 </head>
 <body data-page="index.html">
 
@@ -776,7 +777,7 @@ fetch(U+'popups?select=id,title,body,link_url,link_label&order=created_at.desc&l
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fd(s){try{var d=new Date(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}catch(e){return ''}}
-fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url&order=pinned.desc,published_at.desc&limit=6',{headers:{apikey:K}})
+fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=6',{headers:{apikey:K}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
   var g=document.getElementById('feed');if(!g||!rows.length)return;g.textContent='';
   rows.forEach(function(p){
@@ -788,6 +789,8 @@ fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at
     who.appendChild(el('span','cat',isEv?'행사 후기':'동문 동정'));art.appendChild(who);
     art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));
     if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';im.style.cssText='width:100%;border-radius:10px;margin-top:10px;display:block';art.appendChild(im);}
+    if(p.link_url){var lk=document.createElement('a');lk.href=p.link_url;lk.target='_blank';lk.rel='noopener';lk.textContent='원문 보기 ↗';lk.style.cssText='display:inline-block;margin-top:8px;font-size:12.5px;color:var(--pnu);font-weight:700';art.appendChild(lk);}
+    if(p.body){art.style.cursor='pointer';art.onclick=function(e){if(e.target.closest('a'))return;art.classList.toggle('open')};}
     g.appendChild(art);
   });
 }).catch(function(){});

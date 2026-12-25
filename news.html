@@ -350,6 +350,7 @@ footer a:hover{color:#fff}
   .band{padding:28px 24px}
 }
 </style>
+<style>.post.open p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}</style>
 </head>
 <body data-page="news.html">
 
@@ -671,7 +672,7 @@ get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order
   });
 }).catch(function(){});
 // 동문 동정
-get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
+get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var g=document.getElementById('feedgrid');if(!g)return;g.textContent='';
   rows.forEach(function(p){
     var isEv=p.author_tag==='행사 후기';
@@ -679,7 +680,7 @@ get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,ima
     var who=el('div','who');who.appendChild(el('span','av'+(isEv?'':' b'),(p.author||'사')[0]));
     var d=el('div'),nm=el('span','nm',p.author+' ');nm.appendChild(el('span','gi',p.author_tag||'동문 소식'));d.appendChild(nm);d.appendChild(el('time',null,fd(p.published_at)));who.appendChild(d);
     who.appendChild(el('span','cat',isEv?'행사 후기':'동문 동정'));art.appendChild(who);
-    art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';im.style.cssText='width:100%;border-radius:10px;margin-top:10px;display:block';art.appendChild(im);}g.appendChild(art);
+    art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';im.style.cssText='width:100%;border-radius:10px;margin-top:10px;display:block';art.appendChild(im);}if(p.link_url){var lk=document.createElement('a');lk.href=p.link_url;lk.target='_blank';lk.rel='noopener';lk.textContent='원문 보기 ↗';lk.style.cssText='display:inline-block;margin-top:8px;font-size:12.5px;color:var(--pnu);font-weight:700';art.appendChild(lk);}if(p.body){art.style.cursor='pointer';art.title='눌러서 전체 보기';art.onclick=function(e){if(e.target.closest('a'))return;art.classList.toggle('open')};}g.appendChild(art);
   });
 }).catch(function(){});
 // 학부·기계 뉴스
