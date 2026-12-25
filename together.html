@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>참여하기 | 부산대학교 기계동문회</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#102A43">
+<meta name="description" content="행사 설문, 동문 소식 제보, 사업 참여 신청을 받습니다.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="부산대학교 기계동문회"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="참여하기 | 부산대학교 기계동문회"><meta property="og:description" content="행사 설문, 동문 소식 제보, 사업 참여 신청을 받습니다."><meta property="og:url" content="https://pnume.me/together.html">
+<meta property="og:image" content="https://pnume.me/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -429,7 +438,7 @@ footer a:hover{color:#fff}
 .tg .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tg .msg{font-size:14px;margin-top:12px;min-height:1.5em;color:#A3282A}
 .tg .hp{position:absolute;left:-9999px}
-.kinds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
+.kinds{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:22px 0 18px}
 .kinds button{text-align:left;border:1.5px solid var(--line);border-radius:14px;padding:18px;background:#fff}
 .kinds b{display:block;font-family:var(--serif);font-size:17px;color:var(--navy-800)}
 .kinds span{display:block;font-size:13px;color:var(--ink-soft);margin-top:5px;line-height:1.55}
@@ -475,6 +484,7 @@ footer a:hover{color:#fff}
       <button type="button" data-k="news" aria-pressed="true"><b>동문 소식</b><span>수상, 승진, 개업, 모임 후기, 추천하고 싶은 동문</span></button>
       <button type="button" data-k="company" aria-pressed="false"><b>동문 기업 소개</b><span>동문이 이끌거나 몸담은 회사. 매주 한 곳씩 소개합니다</span></button>
       <button type="button" data-k="rep" aria-pressed="false"><b>기별 연락 담당</b><span>우리 학번에 동문회 소식을 전해 주실 분을 찾습니다</span></button>
+      <button type="button" data-k="help" aria-pressed="false"><b>사업 참여</b><span>세미나 강연, 학생 멘토, 회사 방문 장소, 장학 후원</span></button>
       <button type="button" data-k="family" aria-pressed="false"><b>경조사 알림</b><span>승인 회원만 보는 경조사 게시판에 올려 드립니다</span></button>
     </div>
     <form id="tlForm" novalidate>
@@ -610,7 +620,7 @@ $('svForm').addEventListener('submit',function(e){
   var bt=f.querySelector('[type=submit]');bt.disabled=true;m.textContent='';
   post('survey_responses',b).then(function(){try{localStorage.setItem(KEY,'1')}catch(e){}done();bars()}).catch(function(x){m.textContent=x.message;bt.disabled=false});
 });
-var T={news:['제목','내용'],company:['회사 이름','업종, 주력 제품, 동문과의 관계'],rep:['담당할 학번·학과','한마디 (선택)'],family:['알릴 내용 (예: 자녀 결혼)','날짜, 장소, 당사자 성명과 학번']},kind='news';
+var T={news:['제목','내용'],company:['회사 이름','업종, 주력 제품, 동문과의 관계'],rep:['담당할 학번·학과','한마디 (선택)'],help:['함께하고 싶은 일 (예: 학생 멘토)','하는 일, 도와주실 수 있는 내용과 시기'],family:['알릴 내용 (예: 자녀 결혼)','날짜, 장소, 당사자 성명과 학번']},kind='news';
 function pick(k){kind=k;document.querySelectorAll('.kinds button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});$('tTl').textContent=T[k][0];$('tBl').textContent=T[k][1];$('tLw').style.display=k==='rep'?'none':''}
 document.querySelectorAll('.kinds button').forEach(function(b){b.onclick=function(){pick(b.dataset.k)}});
 var q=location.hash.slice(1);if(T[q]){pick(q);setTimeout(function(){$('tell').scrollIntoView()},50)}

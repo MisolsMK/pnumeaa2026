@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>로그인·마이페이지 | 부산대학교 기계동문회</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#102A43">
+<meta name="description" content="로그인과 내 정보 관리 화면입니다.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="부산대학교 기계동문회"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="로그인·마이페이지 | 부산대학교 기계동문회"><meta property="og:description" content="로그인과 내 정보 관리 화면입니다."><meta property="og:url" content="https://pnume.me/login.html">
+<meta property="og:image" content="https://pnume.me/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
@@ -662,7 +671,7 @@ async function loadAdmin(){
     };
   });
 }
-var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',cong:'경조사'};
+var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',help:'사업 참여',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',cong:'경조사'};
 var EMP=function(t){return '<p class="desc" style="color:#66727F">'+t+'</p>'},BOX='style="border:1px solid #E3E8EF;border-radius:12px;padding:16px;margin-bottom:12px"';
 async function loadInbox(){
   var d=await sb.from('posts').select('*').eq('status','draft').order('created_at',{ascending:false});
