@@ -432,6 +432,11 @@ footer a:hover{color:#fff}
 .btn-kakao svg{width:20px;height:20px;flex:none}
 .auth-note{display:flex;gap:8px;align-items:flex-start;background:#F6F8FA;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#5B6B7B;line-height:1.6;margin-top:16px}
 .fld{margin-bottom:14px}
+.pht{display:flex;gap:18px;align-items:center;margin-bottom:18px}.pht canvas{width:128px;height:128px;border-radius:50%;background:#EEF2F6;flex:none;touch-action:none}.pht canvas.mv{cursor:grab}
+.pht .r1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pht .r1 label{margin:0;cursor:pointer}.pht small{display:block;font-size:12.5px;color:#66727F;margin-top:8px;line-height:1.6}
+.pht input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.pht input[type=file]:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}.pht input[type=range]{width:100%;margin-top:10px;accent-color:var(--navy-800)}
+.pht .x{color:#B3261E;text-decoration:underline;font-size:13px;padding:6px}
+.me-ph{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:6px auto 12px}.me-rows a{color:#005AA9;text-decoration:underline;overflow-wrap:anywhere}
 .fld label{display:block;font-size:13px;font-weight:700;color:var(--navy-900);margin-bottom:6px}
 .fld label small{font-weight:400;color:#8A97A5}
 .fld input{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box}
@@ -478,17 +483,24 @@ footer a:hover{color:#fff}
   <div id="authProfile" class="auth-card hide">
     <h3>회원 정보 입력</h3>
     <p class="desc">동문 확인을 위해 아래 정보를 입력해 주세요. 운영자 승인 후 회원 전용 서비스를 이용하실 수 있습니다.</p>
+    <div class="pht"><canvas id="phV" width="480" height="480" role="img" aria-label="내 사진 미리보기"></canvas>
+      <div style="flex:1;min-width:0"><div class="r1"><label><input type="file" id="phF" accept="image/*"><span class="btn btn-line btn-sm">사진 고르기</span></label><button type="button" class="x" id="phX" hidden>사진 지우기</button></div>
+      <div id="phZw" hidden><input type="range" id="phZ" min="1" max="3" step="0.01" value="1" aria-label="사진 크기"></div>
+      <small id="phH">본인 사진을 올려 주세요. 승인된 동문만 볼 수 있습니다. (선택)</small></div></div>
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld"><label>학번 / 기수 <small>(예: 99학번)</small></label><input id="fCohort" maxlength="20" placeholder="99학번"></div>
     <div class="fld"><label>연락처 <small>(선택 — 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="fld"><label>현재 소속 <small>(선택 — 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
     <div class="fld"><label>직함 / 직책 <small>(선택)</small></label><input id="fTitle" maxlength="40" placeholder="예: 대표이사"></div>
     <div class="fld"><label>경력 소개 <small>(선택 — 동문 명부에 함께 표시됩니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
+    <div class="fld"><label for="fHome">홈페이지 <small>(선택, 회사나 개인)</small></label><input id="fHome" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: www.pnume.me"></div>
+    <div class="fld"><label for="fSns">SNS <small>(선택, 링크드인·페이스북·인스타그램)</small></label><input id="fSns" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: linkedin.com/in/이름"></div>
+    <div class="fld"><label for="fEtc">그 밖의 링크 <small>(선택, 블로그·유튜브·회사 소개)</small></label><input id="fEtc" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: blog.naver.com/이름"></div>
     <div class="fld"><label for="fRegion">지역 <small>(선택)</small></label><select id="fRegion" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>서울</option><option>경기·인천</option><option>부산</option><option>울산·경남</option><option>대구·경북</option><option>대전·충청</option><option>광주·전라</option><option>강원·제주</option><option>해외</option></select></div>
     <div class="fld"><label for="fField">분야 <small>(선택)</small></label><select id="fField" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>자동차·모빌리티</option><option>조선·해양</option><option>에너지·발전</option><option>기계·설비</option><option>로봇·자동화</option><option>반도체·전자</option><option>소재·부품</option><option>항공·우주·방산</option><option>의료기기·바이오</option><option>IT·AI</option><option>건설·플랜트</option><option>교육·연구</option><option>공공기관</option><option>금융·투자</option><option>특허·법률</option><option>경영·창업</option><option>기타</option></select></div>
     <div class="fld"><label for="fOffer">도와드릴 수 있는 일 <small>(선택)</small></label><textarea id="fOffer" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 의료기기 인허가 상담, 후배 진로 상담"></textarea></div>
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 동문에게 내 소개를 공개합니다. 성명, 기수, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일이 나옵니다. 연락처는 나오지 않습니다.</span></label>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 동문에게 내 소개를 공개합니다. 성명, 기수, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 연락처는 나오지 않습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnLogout1">로그아웃</button></div>
@@ -498,6 +510,7 @@ footer a:hover{color:#fff}
   <div id="authStatus" class="auth-card hide">
     <h3>마이페이지</h3>
     <p id="statusLine" class="desc"></p>
+    <img class="me-ph hide" id="mePh" alt="내 사진">
     <div class="me-rows">
       <div class="r"><b>성명</b><span id="meName">—</span></div>
       <div class="r"><b>학번/기수</b><span id="meCohort">—</span></div>
@@ -509,6 +522,7 @@ footer a:hover{color:#fff}
       <div class="r"><b>분야</b><span id="meField">—</span></div>
       <div class="r"><b>도울 수 있는 일</b><span id="meOffer" style="white-space:pre-line">—</span></div>
       <div class="r"><b>찾는 일</b><span id="meSeek" style="white-space:pre-line">—</span></div>
+      <div class="r"><b>링크</b><span id="meLink">—</span></div>
       <div class="r"><b>명부 공개</b><span id="meDir">—</span></div>
       <div class="r"><b>상태</b><span id="meStatus">—</span></div>
     </div>
@@ -608,6 +622,24 @@ async function boot(){
   if((p.role==='admin'||p.role==='owner')&&p.status==='approved'){loadAdmin()}
 }
 
+// ---- 본인 사진 ----
+var PH={im:null,z:1,x:0,y:0,del:false,old:null};
+async function phUrl(path){if(!path)return null;var r=await sb.storage.from('member-photos').createSignedUrl(path,3600);return r.data?r.data.signedUrl:null}
+function phDraw(){var c=$('phV'),g=c.getContext('2d'),N=480;g.fillStyle='#EEF2F6';g.fillRect(0,0,N,N);
+  if(!PH.im){g.fillStyle='#A9B6C3';g.beginPath();g.arc(240,190,80,0,7);g.fill();g.beginPath();g.ellipse(240,430,150,130,0,0,7);g.fill();return}
+  var w=PH.im.width,h=PH.im.height,k=Math.max(N/w,N/h)*PH.z,mx=(w*k-N)/2,my=(h*k-N)/2;PH.x=Math.max(-mx,Math.min(mx,PH.x));PH.y=Math.max(-my,Math.min(my,PH.y));
+  g.imageSmoothingQuality='high';g.drawImage(PH.im,(N-w*k)/2+PH.x,(N-h*k)/2+PH.y,w*k,h*k)}
+function phInit(p){PH={im:null,z:1,x:0,y:0,del:false,old:p.photo_path||null,isNew:false};$('phF').value='';$('phX').hidden=!PH.old;$('phZw').hidden=true;$('phV').classList.remove('mv');phDraw();
+  if(PH.old){var mine=PH;phUrl(PH.old).then(function(u){if(!u)return;var i=new Image();i.onload=function(){if(PH===mine&&!PH.isNew&&!PH.del){PH.im=i;phDraw()}};i.src=u})}}
+$('phF').onchange=async function(){var f=this.files[0];if(!f)return;
+  try{var b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    PH.im=c;PH.isNew=true;PH.del=false;PH.z=1;PH.x=0;PH.y=c.height>c.width?(c.height/c.width-1)*480*0.2:0;$('phZ').value=1;$('phZw').hidden=false;$('phX').hidden=false;$('phV').classList.add('mv');$('phH').textContent='사진을 끌어 자리를 맞추고, 아래 막대로 크기를 바꿀 수 있습니다. 저장을 눌러야 올라갑니다.';phDraw()}
+  catch(e){$('phH').textContent='이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주세요.'}};
+$('phZ').oninput=function(){PH.z=+this.value;phDraw()};
+$('phX').onclick=function(){PH.im=null;PH.isNew=false;PH.del=true;$('phF').value='';$('phZw').hidden=true;$('phX').hidden=true;$('phV').classList.remove('mv');$('phH').textContent='저장을 누르면 사진이 지워집니다.';phDraw()};
+(function(){var c=$('phV'),d=null;c.onpointerdown=function(e){if(!PH.isNew)return;d=[e.clientX,e.clientY,PH.x,PH.y];c.setPointerCapture(e.pointerId)};c.onpointermove=function(e){if(!d)return;var k=480/c.clientWidth;PH.x=d[2]+(e.clientX-d[0])*k;PH.y=d[3]+(e.clientY-d[1])*k;phDraw()};c.onpointerup=c.onpointercancel=function(){d=null}})();
+function link(id,nm){var v=$(id).value.trim();if(!v)return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;var u;try{u=new URL(v)}catch(e){throw new Error(nm+' 주소를 확인해 주세요.')}
+  if(!/^https?:$/.test(u.protocol)||u.hostname.indexOf('.')<0||u.username||/["'<>\\\s]/.test(u.href)||u.href.length>300)throw new Error(nm+' 주소를 확인해 주세요.');return u.href}
 function fillForm(p){
   if(p.name)$('fName').value=p.name;
   if(p.cohort)$('fCohort').value=p.cohort;
@@ -616,6 +648,8 @@ function fillForm(p){
   if(p.job_title)$('fTitle').value=p.job_title;
   if(p.career)$('fCareer').value=p.career;
   [['fRegion','region'],['fField','field'],['fOffer','offer'],['fSeek','seek']].forEach(function(a){$(a[0]).value=p[a[1]]||''});
+  [['fHome','homepage'],['fSns','link_sns'],['fEtc','link_etc']].forEach(function(a){$(a[0]).value=p[a[1]]||''});
+  phInit(p);
   $('fDir').checked=p.show_in_directory===true;
 }
 function renderStatus(p){
@@ -627,6 +661,8 @@ function renderStatus(p){
   $('meCompany').textContent=p.company||'—';
   $('meTitle').textContent=p.job_title||'—';
   $('meCareer').textContent=p.career||'—';
+  var ml=$('meLink');ml.textContent='';[p.homepage,p.link_sns,p.link_etc].filter(Boolean).forEach(function(u){if(!/^https?:\/\//i.test(u))return;if(ml.firstChild)ml.appendChild(document.createElement('br'));var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');ml.appendChild(a)});if(!ml.firstChild)ml.textContent='—';
+  $('mePh').classList.add('hide');phUrl(p.photo_path).then(function(u){if(u){$('mePh').src=u;$('mePh').classList.remove('hide')}});
   $('meRegion').textContent=p.region||'—';$('meField').textContent=p.field||'—';$('meOffer').textContent=p.offer||'—';$('meSeek').textContent=p.seek||'—';
   $('meDir').textContent=p.show_in_directory===true?'공개':'비공개';
   $('meStatus').innerHTML='<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+(ROLE[p.role]?' <span class="stat-badge" style="background:#E8EEF7;color:#2F5496">'+ROLE[p.role]+'</span>':'');
@@ -705,12 +741,19 @@ $('btnKakao').onclick=async function(){
 $('btnSaveProfile').onclick=async function(){
   var name=$('fName').value.trim(),cohort=$('fCohort').value.trim(),phone=$('fPhone').value.trim();
   if(!name||!cohort){$('profileMsg').textContent='성명과 학번/기수는 필수입니다.';return}
-  $('profileMsg').textContent='';
-  var s=await sb.auth.getSession();var uid=s.data.session.user.id;
+  var ln;try{ln={homepage:link('fHome','홈페이지'),link_sns:link('fSns','SNS'),link_etc:link('fEtc','그 밖의 링크')}}catch(e){$('profileMsg').textContent=e.message;return}
+  var btn=$('btnSaveProfile');btn.disabled=true;$('profileMsg').textContent='저장하는 중입니다.';
+  var s=await sb.auth.getSession();var uid=s.data.session.user.id,path=PH.old,up=null,st=sb.storage.from('member-photos');
+  var fail=async function(m){btn.disabled=false;$('profileMsg').textContent=m;if(up)await st.remove([up])};
+  if(PH.del)path=null;
+  if(PH.isNew){phDraw();var blob=await new Promise(function(r){$('phV').toBlob(r,'image/jpeg',.86)});var n=uid+'/'+crypto.randomUUID()+'.jpg';var q=await st.upload(n,blob,{contentType:'image/jpeg'});if(q.error)return fail('사진을 올리지 못했습니다: '+q.error.message);up=path=n}
   var r=await sb.from('profiles').update({name:name,cohort:cohort,phone:phone||null,
     company:$('fCompany').value.trim()||null,job_title:$('fTitle').value.trim()||null,
-    career:$('fCareer').value.trim()||null,region:$('fRegion').value||null,field:$('fField').value||null,offer:$('fOffer').value.trim()||null,seek:$('fSeek').value.trim()||null,show_in_directory:$('fDir').checked}).eq('id',uid);
-  if(r.error){$('profileMsg').textContent='저장 실패: '+r.error.message;return}
+    career:$('fCareer').value.trim()||null,region:$('fRegion').value||null,field:$('fField').value||null,offer:$('fOffer').value.trim()||null,seek:$('fSeek').value.trim()||null,
+    photo_path:path,homepage:ln.homepage,link_sns:ln.link_sns,link_etc:ln.link_etc,show_in_directory:$('fDir').checked}).eq('id',uid);
+  if(r.error)return fail('저장 실패: '+r.error.message);
+  if(PH.old&&PH.old!==path)await st.remove([PH.old]);
+  btn.disabled=false;$('profileMsg').textContent='';
   boot();
 };
 $('btnEditProfile').onclick=function(){

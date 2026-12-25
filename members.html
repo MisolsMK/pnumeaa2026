@@ -475,6 +475,9 @@ footer a:hover{color:#fff}
 .pc .tg2{display:flex;gap:6px;flex-wrap:wrap}.pc .tg2 span{background:#EEF2F6;color:var(--navy-800);border-radius:999px;font-size:12.5px;padding:3px 10px}
 .pc p{font-size:14px;line-height:1.65;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}.pc p i{font-style:normal;font-weight:700;color:var(--navy-800);display:block;font-size:12.5px}
 .pc .btn{margin-top:auto}
+.pc .av2{width:64px;height:64px;font-size:24px;overflow:hidden}.pc .av2 img{width:100%;height:100%;object-fit:cover}.pc button.av2{cursor:zoom-in;padding:0}
+.pc .lk2{display:flex;flex-wrap:wrap;gap:6px 16px}.pc .lk2 a{font-size:13.5px;font-weight:700;color:#005AA9;border-bottom:1px solid currentColor;padding:4px 0 1px;overflow-wrap:anywhere}
+#fcDlg{border:0;border-radius:16px;padding:24px;margin:auto;text-align:center;width:min(420px,92vw)}#fcDlg::backdrop{background:rgba(5,15,26,.7)}#fcDlg img{width:min(320px,76vw);height:min(320px,76vw);border-radius:50%;object-fit:cover;margin:0 auto 14px}#fcDlg p{font-size:17px;font-weight:700;color:var(--navy-900);margin-bottom:14px}
 .hih{font-family:var(--serif);font-size:18px;color:var(--navy-900);margin:0 0 12px}.hi{border-top:1px solid #EEF1F5;padding:16px 0;font-size:14.5px}.hi:first-child{border-top:0;padding-top:0}
 .hi .hw{font-size:13.5px;color:#5B6B7B}.hi .hw b{color:var(--navy-900);font-size:15px}.hi .ms{white-space:pre-line;margin:6px 0;line-height:1.7;overflow-wrap:anywhere}.hi .rp{background:#F6F8FA;border-radius:10px;padding:10px 14px;margin:8px 0;white-space:pre-line;overflow-wrap:anywhere}
 .hi .tel{font-weight:700;color:#005AA9}.hi .st{font-size:13px;color:#66727F}.hi .ac{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.hi button.ln{color:#66727F;text-decoration:underline;font-size:13px;padding:6px 0}
@@ -555,6 +558,7 @@ footer a:hover{color:#fff}
   </div>
 </div>
 
+<dialog id="fcDlg" aria-labelledby="fcN"><img id="fcI" alt=""><p id="fcN"></p><button class="btn btn-line btn-sm" type="button" id="fcX">닫기</button></dialog>
 <dialog id="hiDlg" aria-labelledby="hiT"><h3 id="hiT"></h3><p id="hiP"></p><textarea id="hiM" rows="5" maxlength="500" aria-label="인사말"></textarea><label><input type="checkbox" id="hiS"> <span id="hiSL"></span></label><p id="hiE" role="alert"></p><div class="ac"><button class="btn btn-line btn-sm" id="hiX" type="button">닫기</button><button class="btn btn-brass btn-sm" id="hiGo" type="button">보내기</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -589,6 +593,7 @@ async function boot(){
   $('mbHello').textContent=p.name+' 동문님, 환영합니다';
   loadDir();loadHi();loadPosts('free');loadPosts('cong');
   if(!p.show_in_directory){$("nudge").classList.remove("hide");$("nudgeT").textContent="아직 명부에 공개하지 않으셨습니다. 공개하면 다른 동문이 찾아올 수 있습니다."}
+  else if(!p.photo_path){$("nudge").classList.remove("hide");$("nudgeT").textContent="본인 사진과 홈페이지 링크를 올리면 동문이 더 쉽게 알아봅니다."}
   else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
   if(location.hash==="#hi")document.querySelector("[data-tab=hi]").click();
 }
@@ -609,13 +614,17 @@ async function imgUpload(inp){
   if(up.error)throw new Error('사진 업로드 실패: '+up.error.message);
   return sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
 }
-var DIR=[];
+var DIR=[],PU={};
+function lks(x){var L=[['홈페이지',x.homepage],['SNS',x.link_sns],['링크',x.link_etc]].filter(function(l){return /^https?:\/\/[^\s"'<>]+$/i.test(l[1]||'')});
+  return L.length?'<div class="lk2">'+L.map(function(l){var h=l[1].replace(/^https?:\/\/(www\.)?/i,'').split(/[\/?#]/)[0].toLowerCase(),n=/linkedin/.test(h)?'링크드인':/facebook/.test(h)?'페이스북':/instagram/.test(h)?'인스타그램':/youtu/.test(h)?'유튜브':/blog/.test(h)?'블로그':l[0];return '<a href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer nofollow" title="'+esc(h)+'">'+n+'</a>'}).join('')+'</div>':''}
 function yr(c){var m=String(c||'').match(/\d{2,4}/);if(!m)return null;var n=+m[0];if(m[0].length===4)return n;return n>=50?1900+n:2000+n}
 function opts(id,vals){vals.forEach(function(v){var o=document.createElement('option');o.value=v[0];o.textContent=v[1];$(id).appendChild(o)})}
 async function loadDir(){
   var r=await sb.from('member_directory').select('*');
   if(r.error){$('dirList').innerHTML='<div class="mb-empty">명부를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.</div>';return}
   DIR=(r.data||[]).sort(function(a,b){return (yr(a.cohort)||9999)-(yr(b.cohort)||9999)||String(a.name).localeCompare(b.name,'ko')});
+  var ps=DIR.map(function(x){return x.photo_path}).filter(Boolean);
+  for(var i=0;i<ps.length;i+=200){var g=await sb.storage.from('member-photos').createSignedUrls(ps.slice(i,i+200),3600);(g.data||[]).forEach(function(u){if(u.signedUrl)PU[u.path]=u.signedUrl})}
   $('mbCount').textContent='명부에 공개한 동문 '+DIR.length+'명';
   var u=function(k){return DIR.map(function(x){return x[k]}).filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort().map(function(v){return [v,v]})};
   opts('fr',u('region'));opts('ff',u('field'));
@@ -631,11 +640,12 @@ function drawDir(){
   var on=q||rg||fi||dc||of;$('dirCnt').textContent=on?'찾은 동문 '+L.length+'명':'';
   $('dirList').innerHTML=L.length?'<div class="pl">'+L.map(function(x){
     var jb=[x.company,x.job_title].filter(Boolean).join(' · '),me=ME&&x.member_id===ME.id;
-    return '<div class="pc"><div class="tp"><span class="av2">'+esc(String(x.name).slice(0,1))+'</span><div><b>'+esc(x.name)+'</b><span class="co">'+esc(x.cohort||'')+'</span>'+(jb?'<span class="jb">'+esc(jb)+'</span>':'')+'</div></div>'+
+    return '<div class="pc"><div class="tp">'+(PU[x.photo_path]?'<button type="button" class="av2" data-fc="'+esc(x.member_id)+'" aria-label="'+esc(x.name).replace(/"/g,'')+' 동문 사진 크게 보기"><img src="'+PU[x.photo_path].replace(/"/g,'&quot;')+'" alt="" loading="lazy"></button>':'<span class="av2">'+esc(String(x.name).slice(0,1))+'</span>')+'<div><b>'+esc(x.name)+'</b><span class="co">'+esc(x.cohort||'')+'</span>'+(jb?'<span class="jb">'+esc(jb)+'</span>':'')+'</div></div>'+
       ((x.region||x.field)?'<div class="tg2">'+[x.region,x.field].filter(Boolean).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>':'')+
-      (x.offer?'<p><i>도와드릴 수 있는 일</i>'+esc(x.offer)+'</p>':'')+(x.seek?'<p><i>찾고 있는 일</i>'+esc(x.seek)+'</p>':'')+(x.career?'<p><i>경력</i>'+esc(x.career)+'</p>':'')+
+      (x.offer?'<p><i>도와드릴 수 있는 일</i>'+esc(x.offer)+'</p>':'')+(x.seek?'<p><i>찾고 있는 일</i>'+esc(x.seek)+'</p>':'')+(x.career?'<p><i>경력</i>'+esc(x.career)+'</p>':'')+lks(x)+
       (me?'<a class="btn btn-line btn-sm" href="login.html#edit">내 소개 고치기</a>':'<button class="btn btn-brass btn-sm" data-hi="'+esc(x.member_id)+'">인사 건네기</button>')+'</div>'}).join('')+'</div>'
     :'<div class="mb-empty">'+(on?'조건에 맞는 동문이 없습니다. 조건을 줄여 보세요.':'아직 명부에 공개한 동문이 없습니다. 먼저 소개를 올려 보세요.')+'</div>';
+  document.querySelectorAll('[data-fc]').forEach(function(b){b.onclick=function(){var x=DIR.filter(function(d){return d.member_id===b.getAttribute('data-fc')})[0];$('fcI').src=PU[x.photo_path];$('fcI').alt=x.name+' 동문 사진';$('fcN').textContent=x.name+' '+(x.cohort||'');$('fcDlg').showModal()}});
   document.querySelectorAll('[data-hi]').forEach(function(b){b.onclick=function(){var x=DIR.filter(function(d){return d.member_id===b.getAttribute('data-hi')})[0];ask('send',x.member_id,x.name)}});
 }
 // 인사 건네기
@@ -648,6 +658,7 @@ function ask(kind,id,name){
   $('hiS').checked=false;$('hiS').disabled=!(ME&&ME.phone);$('hiSL').textContent=ME&&ME.phone?'내 전화번호('+ME.phone+')도 알려 줍니다':'전화번호를 알려 주려면 마이페이지에 먼저 적어 주세요';
   $('hiE').textContent='';$('hiDlg').showModal();
 }
+$('fcX').onclick=function(){$('fcDlg').close()};$('fcDlg').onclick=function(e){if(e.target===this)this.close()};
 $('hiX').onclick=function(){$('hiDlg').close()};
 $('hiGo').onclick=async function(){
   var m=$('hiM').value.trim(),sh=$('hiS').checked,b=$('hiGo');if(HD.kind==='send'&&m.length<2){$('hiE').textContent='인사말을 적어 주세요.';return}
