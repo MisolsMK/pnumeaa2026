@@ -577,7 +577,7 @@ async function setStatus(id,st){
 
 $('btnKakao').onclick=async function(){
   $('guestMsg').textContent='';
-  var r=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+'/login.html',scopes:'profile_nickname'}});
+  var r=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+'/login.html'}});
   if(r.error)$('guestMsg').textContent='로그인 시작 실패: '+r.error.message;
 };
 
