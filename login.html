@@ -468,6 +468,10 @@ footer a:hover{color:#fff}
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld"><label>학번 / 기수 <small>(예: 99학번)</small></label><input id="fCohort" maxlength="20" placeholder="99학번"></div>
     <div class="fld"><label>연락처 <small>(선택 — 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
+    <div class="fld"><label>현재 소속 <small>(선택 — 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
+    <div class="fld"><label>직함 / 직책 <small>(선택)</small></label><input id="fTitle" maxlength="40" placeholder="예: 대표이사"></div>
+    <div class="fld"><label>경력 소개 <small>(선택 — 동문 명부에 함께 표시됩니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" checked> 동문 명부에 내 정보(성명·기수·소속·직함·경력)를 공개합니다</label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnLogout1">로그아웃</button></div>
@@ -481,11 +485,16 @@ footer a:hover{color:#fff}
       <div class="r"><b>성명</b><span id="meName">—</span></div>
       <div class="r"><b>학번/기수</b><span id="meCohort">—</span></div>
       <div class="r"><b>연락처</b><span id="mePhone">—</span></div>
+      <div class="r"><b>현재 소속</b><span id="meCompany">—</span></div>
+      <div class="r"><b>직함</b><span id="meTitle">—</span></div>
+      <div class="r"><b>경력</b><span id="meCareer" style="white-space:pre-line">—</span></div>
+      <div class="r"><b>명부 공개</b><span id="meDir">—</span></div>
       <div class="r"><b>상태</b><span id="meStatus">—</span></div>
     </div>
     <div id="approvedActions" class="hide" style="margin-top:16px">
       <a class="btn btn-brass" style="width:100%;box-sizing:border-box;text-align:center" href="members.html">회원 마당 입장 →</a>
     </div>
+    <button class="btn btn-line" id="btnEditProfile" style="width:100%;box-sizing:border-box;margin-top:10px">✎ 내 정보 수정</button>
     <div class="logout-line"><button id="btnLogout2">로그아웃</button></div>
   </div>
 
@@ -557,9 +566,7 @@ async function boot(){
   if(!p){show('authGuest');$('guestMsg').textContent='프로필을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';return}
   if(!p.name||!p.cohort){
     show('authProfile');
-    if(p.name)$('fName').value=p.name;
-    if(p.cohort)$('fCohort').value=p.cohort;
-    if(p.phone)$('fPhone').value=p.phone;
+    fillForm(p);
     return
   }
   CUR=p;
@@ -567,12 +574,25 @@ async function boot(){
   if((p.role==='admin'||p.role==='owner')&&p.status==='approved'){loadAdmin()}
 }
 
+function fillForm(p){
+  if(p.name)$('fName').value=p.name;
+  if(p.cohort)$('fCohort').value=p.cohort;
+  if(p.phone)$('fPhone').value=p.phone;
+  if(p.company)$('fCompany').value=p.company;
+  if(p.job_title)$('fTitle').value=p.job_title;
+  if(p.career)$('fCareer').value=p.career;
+  $('fDir').checked=p.show_in_directory!==false;
+}
 function renderStatus(p){
   show('authStatus');
   var st=STAT[p.status]||STAT.pending;
   $('meName').textContent=p.name||'—';
   $('meCohort').textContent=p.cohort||'—';
   $('mePhone').textContent=p.phone||'—';
+  $('meCompany').textContent=p.company||'—';
+  $('meTitle').textContent=p.job_title||'—';
+  $('meCareer').textContent=p.career||'—';
+  $('meDir').textContent=p.show_in_directory!==false?'공개':'비공개';
   $('meStatus').innerHTML='<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+(ROLE[p.role]?' <span class="stat-badge" style="background:#E8EEF7;color:#2F5496">'+ROLE[p.role]+'</span>':'');
   var line={pending:'가입 신청이 접수되었습니다. 운영자가 동문 여부를 확인한 뒤 승인해 드립니다. (보통 1~3일)',
             approved:(p.name?esc(p.name)+' 동문님, ':'')+'환영합니다! 회원 전용 서비스를 이용하실 수 있습니다.',
@@ -634,9 +654,18 @@ $('btnSaveProfile').onclick=async function(){
   if(!name||!cohort){$('profileMsg').textContent='성명과 학번/기수는 필수입니다.';return}
   $('profileMsg').textContent='';
   var s=await sb.auth.getSession();var uid=s.data.session.user.id;
-  var r=await sb.from('profiles').update({name:name,cohort:cohort,phone:phone||null}).eq('id',uid);
+  var r=await sb.from('profiles').update({name:name,cohort:cohort,phone:phone||null,
+    company:$('fCompany').value.trim()||null,job_title:$('fTitle').value.trim()||null,
+    career:$('fCareer').value.trim()||null,show_in_directory:$('fDir').checked}).eq('id',uid);
   if(r.error){$('profileMsg').textContent='저장 실패: '+r.error.message;return}
   boot();
+};
+$('btnEditProfile').onclick=function(){
+  show('authProfile');$('adminPanel').classList.add('hide');
+  $('authProfile').querySelector('h3').textContent='내 정보 수정';
+  $('btnSaveProfile').textContent='저장하기';
+  if(CUR)fillForm(CUR);
+  window.scrollTo({top:0,behavior:'smooth'});
 };
 
 function doLogout(){sb.auth.signOut().then(function(){location.reload()})}

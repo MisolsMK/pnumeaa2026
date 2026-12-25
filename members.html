@@ -569,7 +569,10 @@ async function loadDir(){
   var keys=Object.keys(by).sort();
   $('dirList').innerHTML=keys.map(function(c){
     return '<div class="dir-coh"><h4>'+esc(c)+' <small style="color:#97A4B3;font-size:12px">'+by[c].length+'명</small></h4><ul>'+
-      by[c].map(function(x){return '<li>'+esc(x.name)+'</li>'}).join('')+'</ul></div>';
+      by[c].map(function(x){
+        var sub=[x.company,x.job_title].filter(Boolean).join(' · ');
+        return '<li>'+esc(x.name)+(sub?'<small style="display:block;font-size:11.5px;color:#97A4B3;font-weight:400;margin-top:1px">'+esc(sub)+'</small>':'')+(x.career?'<small style="display:block;font-size:11px;color:#B3BDC7;font-weight:400;white-space:pre-line">'+esc(x.career)+'</small>':'')+'</li>'
+      }).join('')+'</ul></div>';
   }).join('');
 }
 
