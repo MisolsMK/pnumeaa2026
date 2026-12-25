@@ -466,7 +466,7 @@ footer a:hover{color:#fff}
     <div id="feedWriteBox" style="display:none;background:#F9FAFB;border:1px solid #E3E8EF;border-radius:12px;padding:18px;margin-bottom:20px">
   <input id="fwTitle" maxlength="80" placeholder="제목 (예: 99학번 조민국 — 근황)" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;margin-bottom:10px">
   <textarea id="fwBody" maxlength="1000" placeholder="동문들과 나눌 소식을 적어주세요 (공개 게시판입니다)" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:80px;resize:vertical;margin-bottom:10px"></textarea>
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+  <div style="margin-bottom:10px"><input type="file" id="fwImg" accept="image/*" style="font-size:12.5px;font-family:inherit"> <span style="font-size:11.5px;color:#97A4B3">📷 사진 1장 첨부 가능</span></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
     <span style="font-size:12px;color:#97A4B3">작성자명·기수는 회원 정보로 자동 표기됩니다</span>
     <button class="btn btn-brass btn-sm" id="fwSubmit">등록</button>
   </div>
@@ -670,7 +670,7 @@ get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order
   });
 }).catch(function(){});
 // 동문 동정
-get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
+get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var g=document.getElementById('feedgrid');if(!g)return;g.textContent='';
   rows.forEach(function(p){
     var isEv=p.author_tag==='행사 후기';
@@ -678,7 +678,7 @@ get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&ord
     var who=el('div','who');who.appendChild(el('span','av'+(isEv?'':' b'),(p.author||'사')[0]));
     var d=el('div'),nm=el('span','nm',p.author+' ');nm.appendChild(el('span','gi',p.author_tag||'동문 소식'));d.appendChild(nm);d.appendChild(el('time',null,fd(p.published_at)));who.appendChild(d);
     who.appendChild(el('span','cat',isEv?'행사 후기':'동문 동정'));art.appendChild(who);
-    art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));g.appendChild(art);
+    art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';im.style.cssText='width:100%;border-radius:10px;margin-top:10px;display:block';art.appendChild(im);}g.appendChild(art);
   });
 }).catch(function(){});
 // 학부·기계 뉴스
@@ -698,6 +698,22 @@ get('posts?category=eq.news&select=title,source,link_url,published_at&order=publ
 (function(){
 var sb=window.supabase.createClient('https://uzfocbhtydbxtsginzkb.supabase.co','sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet');
 var CTA=document.getElementById('feedWriteCta'),BOX=document.getElementById('feedWriteBox');
+
+async function imgUpload(inp){
+  var f=inp&&inp.files&&inp.files[0];
+  if(!f)return null;
+  if(!/^image\//.test(f.type))throw new Error('이미지 파일만 올릴 수 있습니다');
+  var bmp=await createImageBitmap(f);
+  var s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  var w=Math.round(bmp.width*s),h=Math.round(bmp.height*s);
+  var c=document.createElement('canvas');c.width=w;c.height=h;
+  c.getContext('2d').drawImage(bmp,0,0,w,h);
+  var blob=await new Promise(function(r){c.toBlob(r,'image/jpeg',0.85)});
+  var path=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
+  var up=await sb.storage.from('post-images').upload(path,blob,{contentType:'image/jpeg'});
+  if(up.error)throw new Error('사진 업로드 실패: '+up.error.message);
+  return sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+}
 async function init(){
   var s=await sb.auth.getSession();var sess=s.data?s.data.session:null;
   if(!sess){CTA.style.display='block';document.getElementById('fwOpen').textContent='✏ 글쓰기 (로그인 필요)';
@@ -713,7 +729,11 @@ async function init(){
     var t=document.getElementById('fwTitle').value.trim(),b=document.getElementById('fwBody').value.trim(),m=document.getElementById('fwMsg');
     if(!t){m.textContent='제목을 입력해 주세요.';return}
     m.textContent='';
-    var rr=await sb.from('posts').insert({category:'feed',title:t,body:b||null,author:'동문'});
+    var imgUrl=null;
+    try{ var fi=document.getElementById('fwImg'); if(fi&&fi.files.length){m.style.color='#7A8794';m.textContent='사진 올리는 중…';imgUrl=await imgUpload(fi);} }
+    catch(e){m.style.color='#B33';m.textContent=e.message;return}
+    m.style.color='#B33';m.textContent='';
+    var rr=await sb.from('posts').insert({category:'feed',title:t,body:b||null,author:'동문',image_url:imgUrl});
     if(rr.error){m.textContent='등록 실패: '+rr.error.message;return}
     location.hash='';location.reload();
   };
