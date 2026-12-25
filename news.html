@@ -653,7 +653,7 @@ function filterFeed(btn){
 }
 </script>
 
-<style>.blist li .bd{display:none;font-size:13.5px;color:var(--ink-soft);line-height:1.6;padding:2px 0 10px}.blist li.open .bd{display:block}</style>
+<style>.blist li .bd{display:none;font-size:13.5px;color:var(--ink-soft);line-height:1.7;padding:4px 22px 16px;white-space:pre-line}.blist li.open .bd{display:block}.blist li .bd img{max-width:min(100%,560px);border-radius:10px;margin-top:10px;display:block}.post.open p{white-space:pre-line}</style>
 <script>
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
@@ -684,13 +684,22 @@ get('posts?category=eq.feed&select=title,body,author,author_tag,published_at,ima
   });
 }).catch(function(){});
 // 학부·기계 뉴스
-get('posts?category=eq.news&select=title,source,link_url,published_at&order=published_at.desc&limit=60').then(function(rows){
+get('posts?category=eq.news&select=title,source,link_url,body,image_url,published_at&order=published_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var ul=document.getElementById('mnewslist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
-    var li=el('li'),a=el('a');if(p.link_url){a.href=p.link_url;a.target='_blank';a.rel='noopener';}else{a.href='#';}
+    var li=el('li'),a=el('a');
     a.appendChild(el('span','pin','뉴스'));a.appendChild(el('h5',null,p.title));
     var m=el('span','meta');if(p.source)m.appendChild(el('span',null,p.source));m.appendChild(el('span',null,fd(p.published_at)));a.appendChild(m);
-    li.appendChild(a);ul.appendChild(li);
+    li.appendChild(a);
+    if(p.body){
+      a.href='#';a.onclick=function(e){e.preventDefault();li.classList.toggle('open')};
+      var bd=el('div','bd',p.body);
+      if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';bd.appendChild(im);}
+      if(p.link_url){var lk=document.createElement('a');lk.href=p.link_url;lk.target='_blank';lk.rel='noopener';lk.textContent='원문 보기 ↗';lk.style.cssText='display:inline-block;margin-top:10px;font-size:12.5px;color:var(--pnu);font-weight:700';bd.appendChild(lk);}
+      li.appendChild(bd);
+    }else if(p.link_url){a.href=p.link_url;a.target='_blank';a.rel='noopener';}
+    else{a.href='#';a.onclick=function(e){e.preventDefault()};}
+    ul.appendChild(li);
   });
 }).catch(function(){});
 })();
