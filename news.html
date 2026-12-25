@@ -403,7 +403,7 @@ footer a:hover{color:#fff}
     <div class="crumb">홈 / <b>공지·동문소식</b></div>
     <h1>공지·동문소식</h1>
     <p class="pd">동문회의 공식 소식과 동문들의 근황을 한곳에서 확인하세요.</p>
-    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 🔒</a></div>
+    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#mnews" data-pane="mnews" class="" onclick="showPane('mnews',this);return false;">학부·기계 뉴스</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 🔒</a></div>
   </div>
 </section>
 <style>
@@ -501,6 +501,23 @@ footer a:hover{color:#fff}
         <div class="ft"><button onclick="toggleLike(this)">♡ <i>41</i></button><span>💬 23</span></div>
       </article>
     </div>
+  </section>
+
+  <!-- 경조사 -->
+  <!-- 학부·기계 뉴스 -->
+  <section class="pane" id="mnews">
+    <div class="pane-head">
+      <span class="eyebrow">ME News</span>
+      <h2 class="sec-title">학부·기계 뉴스</h2>
+      <p class="sec-desc">부산대학교 기계공학부와 기계공학계의 소식, 그리고 언론에 소개된 동문들의 활약입니다. 제목을 누르면 원문 기사로 이동합니다.</p>
+    </div>
+    <ul class="blist" id="mnewslist">
+      <li><a href="https://www.inthenews.co.kr/news/article.html?no=89322" target="_blank" rel="noopener"><span class="pin">뉴스</span><h5>기계공학부, '2026 기계공학 고교초청 설명회' 개최</h5><span class="meta"><span>인더뉴스</span><span>2026.12.14</span></span></a></li>
+      <li><a href="https://dhnews.co.kr/news/view/1065591212133295" target="_blank" rel="noopener"><span class="pin">뉴스</span><h5>안동규 동문, '2026 KSMPE 기계가공 대상' 수상</h5><span class="meta"><span>대학저널</span><span>2026.05.06</span></span></a></li>
+      <li><a href="https://me.pusan.ac.kr" target="_blank" rel="noopener"><span class="pin">뉴스</span><h5>기계공학부 신임 교원 부임 — 양민진·권순조 교수</h5><span class="meta"><span>부산대 공과대학</span><span>2026.03.02</span></span></a></li>
+      <li><a href="https://eng.pusan.ac.kr" target="_blank" rel="noopener"><span class="pin">뉴스</span><h5>제36대 공과대학 학장단 출범 — 연구부학장에 기계공학부 노유정 교수</h5><span class="meta"><span>부산대 공과대학</span><span>2026.03.01</span></span></a></li>
+      <li><a href="https://scholar.pusan.ac.kr/highlights?pid=180" target="_blank" rel="noopener"><span class="pin">뉴스</span><h5>이태경 교수팀, 마그네슘 합금 연구 국제학술지 게재</h5><span class="meta"><span>부산대 연구성과</span><span>2025.12.08</span></span></a></li>
+    </ul>
   </section>
 
   <!-- 경조사 -->
@@ -620,6 +637,49 @@ function filterFeed(btn){
     p.style.display=(f==='all'||p.dataset.c===f)?'':'none';
   });
 }
+</script>
+
+<style>.blist li .bd{display:none;font-size:13.5px;color:var(--ink-soft);line-height:1.6;padding:2px 0 10px}.blist li.open .bd{display:block}</style>
+<script>
+(function(){
+var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
+function get(q){return fetch(U+q,{headers:{apikey:K}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+function el(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e}
+function fd(d){return d?d.replace(/-/g,'.'):''}
+// 공지사항 — 클릭하면 본문 펼침
+get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order=pinned.desc,published_at.desc&limit=20').then(function(rows){
+  if(!rows.length)return;var ul=document.querySelector('#notice .blist');if(!ul)return;ul.textContent='';
+  rows.forEach(function(p){
+    var li=el('li'),a=el('a');a.href='#';
+    a.appendChild(el('span','pin',p.pin||'공지'));a.appendChild(el('h5',null,p.title));
+    var m=el('span','meta');m.appendChild(el('span',null,p.author));m.appendChild(el('span',null,fd(p.published_at)));a.appendChild(m);
+    a.onclick=function(e){e.preventDefault();if(p.body)li.classList.toggle('open')};
+    li.appendChild(a);if(p.body)li.appendChild(el('div','bd',p.body));ul.appendChild(li);
+  });
+}).catch(function(){});
+// 동문 동정
+get('posts?category=eq.feed&select=title,body,author,author_tag,published_at&order=pinned.desc,published_at.desc&limit=20').then(function(rows){
+  if(!rows.length)return;var g=document.getElementById('feedgrid');if(!g)return;g.textContent='';
+  rows.forEach(function(p){
+    var isEv=p.author_tag==='행사 후기';
+    var art=el('article','post');art.setAttribute('data-c',isEv?'event':'news');
+    var who=el('div','who');who.appendChild(el('span','av'+(isEv?'':' b'),(p.author||'사')[0]));
+    var d=el('div'),nm=el('span','nm',p.author+' ');nm.appendChild(el('span','gi',p.author_tag||'동문 소식'));d.appendChild(nm);d.appendChild(el('time',null,fd(p.published_at)));who.appendChild(d);
+    who.appendChild(el('span','cat',isEv?'행사 후기':'동문 동정'));art.appendChild(who);
+    art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));g.appendChild(art);
+  });
+}).catch(function(){});
+// 학부·기계 뉴스
+get('posts?category=eq.news&select=title,source,link_url,published_at&order=published_at.desc&limit=30').then(function(rows){
+  if(!rows.length)return;var ul=document.getElementById('mnewslist');if(!ul)return;ul.textContent='';
+  rows.forEach(function(p){
+    var li=el('li'),a=el('a');if(p.link_url){a.href=p.link_url;a.target='_blank';a.rel='noopener';}else{a.href='#';}
+    a.appendChild(el('span','pin','뉴스'));a.appendChild(el('h5',null,p.title));
+    var m=el('span','meta');if(p.source)m.appendChild(el('span',null,p.source));m.appendChild(el('span',null,fd(p.published_at)));a.appendChild(m);
+    li.appendChild(a);ul.appendChild(li);
+  });
+}).catch(function(){});
+})();
 </script>
 </body>
 </html>
