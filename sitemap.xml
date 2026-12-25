@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pnume.me/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/about.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/news.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/events.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/support.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/members.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/fee.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/join.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/privacy.html</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://pnume.me/terms.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://pnume.me/</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/about.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/news.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/events.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/support.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/members.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/fee.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/join.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/privacy.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/terms.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/together.html</loc><lastmod>2026-12-25</lastmod></url>
+  <url><loc>https://pnume.me/newsletter.html</loc><lastmod>2026-12-25</lastmod></url>
 </urlset>
