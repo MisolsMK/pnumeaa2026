@@ -463,7 +463,19 @@ footer a:hover{color:#fff}
       <button class="tab" data-f="news" onclick="filterFeed(this)">동문 동정</button>
       <button class="tab" data-f="event" onclick="filterFeed(this)">행사 후기</button>
     </div>
-    <div class="feed" id="feedgrid">
+    <div id="feedWriteBox" style="display:none;background:#F9FAFB;border:1px solid #E3E8EF;border-radius:12px;padding:18px;margin-bottom:20px">
+  <input id="fwTitle" maxlength="80" placeholder="제목 (예: 99학번 조민국 — 근황)" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;margin-bottom:10px">
+  <textarea id="fwBody" maxlength="1000" placeholder="동문들과 나눌 소식을 적어주세요 (공개 게시판입니다)" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:80px;resize:vertical;margin-bottom:10px"></textarea>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+    <span style="font-size:12px;color:#97A4B3">작성자명·기수는 회원 정보로 자동 표기됩니다</span>
+    <button class="btn btn-brass btn-sm" id="fwSubmit">등록</button>
+  </div>
+  <div id="fwMsg" style="font-size:13px;color:#B33;min-height:16px;margin-top:6px"></div>
+</div>
+<div id="feedWriteCta" style="display:none;text-align:right;margin-bottom:16px">
+  <button class="btn btn-line btn-sm" id="fwOpen">✏ 동정 글쓰기</button>
+</div>
+<div class="feed" id="feedgrid">
       <article class="post" data-c="event">
         <div class="who"><span class="av">정</span><div><span class="nm">정대율 <span class="gi">재경 기계동문회장</span></span><time>6월 7일</time></div><span class="cat">행사 후기</span></div>
         <h4>6월 안산 산행 — 12명 완주, 7.35km의 초여름 숲길</h4>
@@ -681,5 +693,34 @@ get('posts?category=eq.news&select=title,source,link_url,published_at&order=publ
 }).catch(function(){});
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+var sb=window.supabase.createClient('https://uzfocbhtydbxtsginzkb.supabase.co','sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet');
+var CTA=document.getElementById('feedWriteCta'),BOX=document.getElementById('feedWriteBox');
+async function init(){
+  var s=await sb.auth.getSession();var sess=s.data?s.data.session:null;
+  if(!sess){CTA.style.display='block';document.getElementById('fwOpen').textContent='✏ 글쓰기 (로그인 필요)';
+    document.getElementById('fwOpen').onclick=function(){location.href='login.html'};return}
+  var r=await sb.from('profiles').select('status').eq('id',sess.user.id).maybeSingle();
+  if(!r.data||r.data.status!=='approved'){CTA.style.display='block';
+    document.getElementById('fwOpen').textContent='✏ 글쓰기 (승인 후 이용 가능)';
+    document.getElementById('fwOpen').onclick=function(){location.href='login.html'};return}
+  CTA.style.display='block';
+  document.getElementById('fwOpen').onclick=function(){BOX.style.display=BOX.style.display==='none'?'block':'none'};
+  if(location.hash==='#write'){BOX.style.display='block';BOX.scrollIntoView({behavior:'smooth'});}
+  document.getElementById('fwSubmit').onclick=async function(){
+    var t=document.getElementById('fwTitle').value.trim(),b=document.getElementById('fwBody').value.trim(),m=document.getElementById('fwMsg');
+    if(!t){m.textContent='제목을 입력해 주세요.';return}
+    m.textContent='';
+    var rr=await sb.from('posts').insert({category:'feed',title:t,body:b||null,author:'동문'});
+    if(rr.error){m.textContent='등록 실패: '+rr.error.message;return}
+    location.hash='';location.reload();
+  };
+}
+init();
+})();
+</script>
+<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
 </body>
 </html>

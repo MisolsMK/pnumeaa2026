@@ -589,5 +589,6 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
   if(el) el.textContent=d>0?('D-'+d):(d===0?'D-DAY':'종료');
 })();
 </script>
+<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
 </body>
 </html>

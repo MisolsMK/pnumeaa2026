@@ -411,92 +411,19 @@ footer a:hover{color:#fff}
     <div class="formgrid">
 
       <div>
-        <form class="fcard" id="joinForm" onsubmit="return joinSubmit(event)">
-          <div class="fgroup">계정 정보</div>
-          <div class="field">
-            <label for="f-email">이메일 <span class="bdg r">필수</span></label>
-            <input id="f-email" type="email" placeholder="example@email.com" required>
-            <p class="hint">로그인 아이디이자 승인 결과를 받는 주소입니다.</p>
-          </div>
-          <div class="grid2" style="gap:14px">
-            <div class="field">
-              <label for="f-pw">비밀번호 <span class="bdg r">필수</span></label>
-              <input id="f-pw" type="password" placeholder="8자 이상, 영문+숫자" required minlength="8">
-            </div>
-            <div class="field">
-              <label for="f-pw2">비밀번호 확인 <span class="bdg r">필수</span></label>
-              <input id="f-pw2" type="password" placeholder="비밀번호 재입력" required>
-            </div>
-          </div>
-
-          <div class="fgroup">동문 인증 정보 — 운영자 승인에 사용됩니다</div>
-          <div class="grid2" style="gap:14px">
-            <div class="field">
-              <label for="f-name">성명 (실명) <span class="bdg r">필수</span></label>
-              <input id="f-name" type="text" placeholder="홍길동" required>
-            </div>
-            <div class="field">
-              <label for="f-gi">졸업 기수 (학번) <span class="bdg r">필수</span></label>
-              <select id="f-gi" required><option value="">선택하세요</option><option value="25">25학번 (2025년 입학)</option><option value="24">24학번 (2024년 입학)</option><option value="23">23학번 (2023년 입학)</option><option value="22">22학번 (2022년 입학)</option><option value="21">21학번 (2021년 입학)</option><option value="20">20학번 (2020년 입학)</option><option value="19">19학번 (2019년 입학)</option><option value="18">18학번 (2018년 입학)</option><option value="17">17학번 (2017년 입학)</option><option value="16">16학번 (2016년 입학)</option><option value="15">15학번 (2015년 입학)</option><option value="14">14학번 (2014년 입학)</option><option value="13">13학번 (2013년 입학)</option><option value="12">12학번 (2012년 입학)</option><option value="11">11학번 (2011년 입학)</option><option value="10">10학번 (2010년 입학)</option><option value="09">09학번 (2009년 입학)</option><option value="08">08학번 (2008년 입학)</option><option value="07">07학번 (2007년 입학)</option><option value="06">06학번 (2006년 입학)</option><option value="05">05학번 (2005년 입학)</option><option value="04">04학번 (2004년 입학)</option><option value="03">03학번 (2003년 입학)</option><option value="02">02학번 (2002년 입학)</option><option value="01">01학번 (2001년 입학)</option><option value="00">00학번 (2000년 입학)</option><option value="99">99학번 (1999년 입학)</option><option value="98">98학번 (1998년 입학)</option><option value="97">97학번 (1997년 입학)</option><option value="96">96학번 (1996년 입학)</option><option value="95">95학번 (1995년 입학)</option><option value="94">94학번 (1994년 입학)</option><option value="93">93학번 (1993년 입학)</option><option value="92">92학번 (1992년 입학)</option><option value="91">91학번 (1991년 입학)</option><option value="90">90학번 (1990년 입학)</option><option value="89">89학번 (1989년 입학)</option><option value="88">88학번 (1988년 입학)</option><option value="87">87학번 (1987년 입학)</option><option value="86">86학번 (1986년 입학)</option><option value="85">85학번 (1985년 입학)</option><option value="84">84학번 (1984년 입학)</option><option value="83">83학번 (1983년 입학)</option><option value="82">82학번 (1982년 입학)</option><option value="81">81학번 (1981년 입학)</option><option value="80">80학번 (1980년 입학)</option><option value="79">79학번 (1979년 입학)</option><option value="78">78학번 (1978년 입학)</option><option value="77">77학번 (1977년 입학)</option><option value="76">76학번 (1976년 입학)</option><option value="75">75학번 (1975년 입학)</option><option value="74">74학번 (1974년 입학)</option><option value="73">73학번 (1973년 입학)</option><option value="72">72학번 (1972년 입학)</option><option value="71">71학번 (1971년 입학)</option><option value="70">70학번 (1970년 입학)</option><option value="69">69학번 (1969년 입학)</option><option value="68">68학번 (1968년 입학)</option><option value="67">67학번 (1967년 입학)</option><option value="66">66학번 (1966년 입학)</option><option value="65">65학번 (1965년 입학)</option></select>
-            </div>
-          </div>
-          <div class="grid2" style="gap:14px">
-            <div class="field">
-              <label for="f-dept">학과 <span class="bdg r">필수</span></label>
-              <select id="f-dept" required>
-                <option value="">선택하세요</option>
-                <option>기계공학부</option>
-                <option>기계공학과</option>
-                <option>기계설계공학과</option>
-                <option>생산기계공학과</option>
-                <option>정밀기계공학과</option>
-                <option>기계공업교육학과</option>
-                <option>대학원 (석·박사)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f-phone">휴대전화 <span class="bdg r">필수</span></label>
-              <input id="f-phone" type="tel" placeholder="010-0000-0000" required>
-              <p class="hint">승인 확인·경조사 알림(동의 시)에만 사용합니다.</p>
-            </div>
-          </div>
-
-          <div class="fgroup">추가 정보 — 입력은 자유, 공개 여부도 본인이 정합니다</div>
-          <div class="field">
-            <label for="f-sid">학번/졸업년도 <span class="bdg o">선택</span></label>
-            <input id="f-sid" type="text" placeholder="예) 2001123456 또는 2005년 2월 졸업">
-          </div>
-          <div class="grid2" style="gap:14px">
-            <div class="field">
-              <label for="f-job">직장 · 직위 <span class="bdg o">선택</span></label>
-              <input id="f-job" type="text" placeholder="예) ○○중공업 부장">
-            </div>
-            <div class="field">
-              <label for="f-area">거주 지역 <span class="bdg o">선택</span></label>
-              <select id="f-area">
-                <option value="">선택 안 함</option>
-                <option>서울</option><option>경기·인천</option><option>부산·울산·경남</option>
-                <option>대구·경북</option><option>대전·세종·충청</option><option>광주·전라</option>
-                <option>강원</option><option>제주</option><option>해외</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="fgroup">약관 및 동의</div>
-          <div class="consent">
-            <label><input type="checkbox" id="c1" required> <span><b>[필수]</b> 이용약관에 동의합니다</span><a class="vw" href="terms.html" target="_blank">보기</a></label>
-            <label><input type="checkbox" id="c2" required> <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다 <small style="display:block;color:#97A4B3">수집 항목: 이메일·비밀번호·성명·졸업 기수·학과·휴대전화 (선택: 학번/직장/지역)</small></span><a class="vw" href="privacy.html" target="_blank">보기</a></label>
-            <label><input type="checkbox" id="c3"> <span>[선택] 동문 명부에 내 정보를 공개합니다 <small style="display:block;color:#97A4B3">기본 공개: 성명·기수·학과 / 직장·지역은 별도 설정</small></span></label>
-            <label><input type="checkbox" id="c4"> <span>[선택] 행사·경조사 알림(이메일/문자) 수신에 동의합니다</span></label>
-          </div>
-
-          <button class="btn btn-brass" type="submit" style="width:100%;margin-top:24px;padding:15px">가입 신청하기</button>
-          <p style="font-size:12.5px;color:#97A4B3;text-align:center;margin-top:12px">주민등록번호 등 고유식별정보는 수집하지 않습니다.</p>
-        </form>
+        <div class="fcard" style="text-align:center;padding:36px 28px">
+  <h3 style="font-family:var(--serif);font-size:19px;color:var(--navy-900);margin:0 0 10px">카카오 계정으로 간편하게 가입하세요</h3>
+  <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 20px">별도의 아이디·비밀번호 없이 <b>카카오 로그인</b>으로 가입 신청이 시작됩니다.<br>로그인 후 성명·기수를 입력하면 운영자 승인을 거쳐 이용하실 수 있습니다.</p>
+  <a href="login.html" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#FEE500;color:#191919;border-radius:10px;padding:14px 34px;font-size:15.5px;font-weight:700;text-decoration:none">
+    <svg viewBox="0 0 24 24" style="width:20px;height:20px" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.2.76-.75 2.78-.86 3.21-.13.54.2.53.42.39.17-.11 2.72-1.85 3.82-2.6.63.09 1.29.14 1.96.14 5.52 0 10-3.54 10-7.79C22 6.54 17.52 3 12 3z"/></svg>
+    카카오로 시작하기
+  </a>
+  <p style="font-size:12.5px;color:#97A4B3;margin:18px 0 0">🛡 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</p>
+</div>
 
         <div class="done-box" id="doneBox">
           <div class="ok">✓</div>
-          <h3>가입 신청이 접수되었습니다 (데모)</h3>
+          <h3>가입 신청이 접수되었습니다</h3>
           <p>운영자가 동문 여부(성명·기수)를 확인한 뒤 승인합니다.<br>승인 결과는 <b>1~3일 내</b> 입력하신 이메일로 안내됩니다.</p>
           <a class="btn btn-line" href="index.html" style="margin-top:22px">메인으로 돌아가기</a>
         </div>
@@ -611,5 +538,6 @@ function joinSubmit(e){
   return false;
 }
 </script>
+<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
 </body>
 </html>
