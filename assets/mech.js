@@ -40,28 +40,10 @@ function gate(title,text,label){H.textContent='';var g=el('div','mh-g'),c=el('di
 function room(n,t){return add(el('li'),el('b',null,n),el('span',null,t))}
 
 /* ---------- 1단계: 명판 ---------- */
-function model(p){if(p.kind==='staff'&&p.staff_title)return ['직함',p.staff_title];var m=String(p.cohort||'').match(/\d{2,4}/);return ['형식',m?'ME-'+m[0].slice(-2):'ME']}
-async function plate(cv){
-  var p=ME,no=String(p.member_no).padStart(4,'0'),d=new Date(new Date(p.approved_at).getTime()+9*36e5),W=1200,Q=675,x=cv.getContext('2d'),mo=model(p);
-  try{await Promise.all([document.fonts.load('700 60px "Noto Serif KR"',p.name+mo[1]+'부산대학교기계동문회'),document.fonts.load('700 30px "Pretendard Variable"','제조번호성명승인형식직함0123456789ME-')])}catch(e){}
-  cv.width=W;cv.height=Q;var g=x.createLinearGradient(0,0,W,Q);[[0,'#D9AE68'],[.3,'#EBCB92'],[.52,'#C9994C'],[.75,'#E3BD7E'],[1,'#B98739']].forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,W,Q);
-  // 결 가공 자국
-  for(var y=0,s=7;y<Q;y+=2){s=(s*16807)%2147483647;x.fillStyle=(s%2?'rgba(255,255,255,':'rgba(70,40,0,')+(s%100)/1800+')';x.fillRect(0,y,W,1)}
-  var INK='#2A1C08';x.strokeStyle=INK;x.lineWidth=5;x.strokeRect(34,34,W-68,Q-68);x.lineWidth=1.5;x.strokeRect(46,46,W-92,Q-92);
-  [[80,80],[W-80,80],[80,Q-80],[W-80,Q-80]].forEach(function(c,i){var r=x.createRadialGradient(c[0]-6,c[1]-7,2,c[0],c[1],20);r.addColorStop(0,'#FFF3D6');r.addColorStop(.55,'#B98A42');r.addColorStop(1,'#5F4216');x.fillStyle=r;x.beginPath();x.arc(c[0],c[1],19,0,7);x.fill();x.strokeStyle='rgba(42,28,8,.75)';x.lineWidth=4;var a=.5+i*.8;x.beginPath();x.moveTo(c[0]-11*Math.cos(a),c[1]-11*Math.sin(a));x.lineTo(c[0]+11*Math.cos(a),c[1]+11*Math.sin(a));x.stroke()});
-  function t(s,X,Y,f,al,max){x.font=f;x.textAlign=al||'left';x.fillStyle='rgba(255,246,222,.55)';x.fillText(s,X+1.5,Y+2,max);x.fillStyle=INK;x.fillText(s,X,Y,max)}
-  var SE='"Noto Serif KR",serif',SA='"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
-  t('부산대학교 기계동문회',W/2,118,'700 46px '+SE,'center');t('PUSAN NATIONAL UNIVERSITY  MECHANICAL ENGINEERING',W/2,160,'600 23px '+SA,'center');
-  x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();x.moveTo(120,196);x.lineTo(W-120,196);x.stroke();
-  function cell(l,v,X,Y,w,f){x.lineWidth=1.8;x.strokeStyle=INK;x.strokeRect(X,Y,w,176);t(l,X+22,Y+40,'700 24px '+SA);t(v,X+22,Y+128,f,'left',w-44)}
-  cell('성명',p.name,120,226,560,'700 72px '+SE);cell(mo[0],mo[1],680,226,400,'700 64px '+SE);
-  cell('제조번호',no,120,402,560,'700 76px '+SA);cell('승인',d.getUTCFullYear()+'. '+(d.getUTCMonth()+1)+'.',680,402,400,'700 54px '+SA);
-  cv.setAttribute('role','img');cv.setAttribute('aria-label','내 명판. 성명 '+p.name+', '+mo[0]+' '+mo[1]+', 제조번호 '+no+', 승인 '+d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월');
-}
 function drawPlate(){
   var w=el('section','mh-p'),c=el('canvas'),r=el('div'),m=el('p','cm');m.setAttribute('role','status');
-  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 1번부터 가입을 승인받은 순서로 드립니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
-    el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);plate(c);return w}
+  add(r,el('h2',null,'내 명판'),el('p',null,'회원마다 하나뿐인 번호를 새겼습니다. 번호는 1번부터 가입을 승인받은 순서로 드립니다.'),el('p',null,'왼쪽 유성기어의 잇수는 번호에 따라 정해지고, 실제로 맞물려 돌아가는 치수로 그렸습니다. 명판을 누르면 기어가 돕니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
+    el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);PLATE.mount(c,ME);return w}
 
 /* ---------- 틀 ---------- */
 var BODY,TABS;
