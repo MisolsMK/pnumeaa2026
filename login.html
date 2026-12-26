@@ -432,7 +432,7 @@ footer a:hover{color:#fff}
 .auth-card p.desc{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px}
 .btn-kakao{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#FEE500;color:#191919;border:0;border-radius:10px;padding:14px 18px;font-size:15.5px;font-weight:700;cursor:pointer;transition:.15s}
 .btn-kakao:hover{filter:brightness(.96)}
-.btn-kakao+.btn-kakao{margin-top:10px}.btn-kakao[hidden],.lg-h[hidden]{display:none}.btn-kakao b{font-size:19px;line-height:20px;width:20px;text-align:center}.lg-n{background:#03A94D;color:#fff}.lg-g{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1.5px #747775}.lg-h{font-size:14px;line-height:1.7;color:var(--ink-soft);margin:14px 0 0;word-break:keep-all}
+.btn-kakao+.btn-kakao{margin-top:10px}.btn-kakao[hidden],.lg-h[hidden]{display:none}.btn-kakao b{font-size:19px;line-height:20px;width:20px;text-align:center}.lg-n{background:#03A94D;color:#fff}.lg-g{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1.5px #747775}.lg-e{background:#fff;color:var(--navy-800);box-shadow:inset 0 0 0 1.5px var(--navy-800)}.em{text-align:left;background:#F6F8FA;border-radius:12px;padding:18px;margin-top:10px}.em[hidden],.em form[hidden]{display:none}.em label{display:block;font-size:14px;font-weight:700;color:var(--navy-800);margin-bottom:6px}.em input{width:100%;box-sizing:border-box;border:1px solid #BFCAD6;border-radius:9px;padding:12px 13px;font:inherit;font-size:16px;background:#fff}#emC{font-size:24px;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}.em .btn{width:100%;margin-top:12px}.em #emT{margin:0 0 12px}.em-l{display:flex;gap:18px;justify-content:center;margin:12px 0 0}.em-l button{background:none;border:0;padding:6px 2px;font:inherit;font-size:14px;color:#005AA9;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.em-l button:disabled{color:#667585;text-decoration:none;cursor:default}.lg-h{font-size:14px;line-height:1.7;color:var(--ink-soft);margin:14px 0 0;word-break:keep-all}
 .btn-kakao svg{width:20px;height:20px;flex:none}
 .auth-note{display:flex;gap:8px;align-items:flex-start;background:#F6F8FA;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#5B6B7B;line-height:1.6;margin-top:16px}
 .fld{margin-bottom:14px}
@@ -482,6 +482,14 @@ footer a:hover{color:#fff}
     </button>
     <button class="btn-kakao lg-n" id="btnNaver" type="button" hidden><b aria-hidden="true">N</b>네이버로 시작하기</button>
     <button class="btn-kakao lg-g" id="btnGoogle" type="button" hidden><b aria-hidden="true">G</b>구글(지메일)로 시작하기</button>
+    <button class="btn-kakao lg-e" id="btnEmail" type="button" hidden aria-expanded="false" aria-controls="emB"><b aria-hidden="true">@</b>이메일로 시작하기</button>
+    <div id="emB" class="em" hidden>
+      <form id="emF1"><label for="emA">이메일 주소</label><input id="emA" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" required>
+        <button class="btn btn-brass" type="submit">숫자 받기</button><p class="lg-h">적으신 주소로 여섯 자리 숫자를 보내 드립니다. 비밀번호는 만들지 않습니다.</p></form>
+      <form id="emF2" hidden><p class="lg-h" id="emT"></p><label for="emC">받은 숫자 여섯 자리</label><input id="emC" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        <button class="btn btn-brass" type="submit">로그인</button><p class="em-l"><button type="button" id="emR">다시 받기</button><button type="button" id="emX">주소 고치기</button></p></form>
+      <p class="auth-msg" id="emM" role="status"></p>
+    </div>
     <p id="lgH" class="lg-h" hidden></p>
     <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
     <p class="auth-msg" id="guestMsg"></p>
@@ -593,6 +601,10 @@ footer a:hover{color:#fff}
 .ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:#005AA9;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-oc,#a-set{scroll-margin-top:100px}
 .cmr{background:#F4F7FA;border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.7;margin-bottom:12px;white-space:pre-line}.opc{border:1px solid #D6DEE6;border-radius:12px;padding:16px;margin-bottom:12px}.opc>b{display:block;font-size:15.5px;color:var(--navy-900);margin-bottom:10px}.opc .tg0{font-size:14px;color:var(--ink-soft);margin:-4px 0 10px;overflow-wrap:anywhere}.opc label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}.opc input:not([type=checkbox]),.opc select{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;box-sizing:border-box;background:#fff}.opc .d2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.opc label.ck{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.opc label.ck input{width:17px;height:17px}
 .ppr{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid #EEF1F5;padding:12px 0}.ppr img,.ppr i{width:52px;height:65px;object-fit:cover;border-radius:7px;background:var(--navy-800);display:block}.ppr b{font-size:15px;color:var(--navy-900);display:block}.ppr small{font-size:13px;color:#66727F;display:block;line-height:1.6}.ppr .on{color:#1d7a33;font-weight:700}.ppr div:last-child{display:flex;flex-direction:column;gap:6px}.ppr button{border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ppr button.dl{color:#B33}@media(max-width:480px){.opc .d2{grid-template-columns:1fr}.ppr{grid-template-columns:44px 1fr auto;gap:10px}}</style>
+    <div id="emAdm" hidden><hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
+    <h3 id="a-em">이메일 로그인</h3>
+    <p class="desc">메일로 여섯 자리 숫자를 보내 로그인합니다. 동문회 메일 계정을 Supabase에 연결한 뒤에 켜 주세요. 연결하기 전에 켜면 회원에게 메일이 가지 않습니다.</p>
+    <p class="desc"><b id="emS"></b></p><button class="btn btn-line" id="emO" type="button"></button><p class="auth-msg" id="emOM" role="status"></p></div>
     <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
     <h3 id="a-oc">카카오톡방 안내</h3>
     <p class="desc">입장 주소와 참여코드는 가입 승인을 받은 동문께만 보입니다. 방을 새로 만들거나 참여코드를 바꾸면 여기서 고쳐 주세요.</p>
@@ -750,8 +762,8 @@ function renderStatus(p){
 async function loadAdmin(){
   CLUB.dues($('admDues'),sb);
   $('adminPanel').classList.remove('hide');
-  loadInbox();loadAi();loadPop();loadOc();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="members.html#club">소모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  loadInbox();loadAi();loadPop();loadOc();if(CUR.role==='owner')loadEm();
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="members.html#club">소모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-em">이메일 로그인</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -818,11 +830,24 @@ async function sign(p){
   var r=await sb.auth.signInWithOAuth({provider:p,options:o});if(r.error)$('guestMsg').textContent='로그인을 시작하지 못했습니다. 다시 눌러 주세요.';
 }
 LG.forEach(function(x){$(x[0]).onclick=function(){sign(x[1])}});
+// 이메일 로그인: 비밀번호 없이 메일로 받은 여섯 자리 숫자를 넣는다. 운영자가 켰을 때만 단추가 보인다
+var EMA='',EMT=null;
+function emErr(e){var c=(e&&(e.code||''))+' '+((e&&e.message)||'');return /over_email_send_rate|over_request_rate|only request this after/.test(c)?'잠시 뒤에 다시 받아 주세요. 숫자는 1분에 한 번 보내 드립니다.':/otp_expired|expired|invalid.*token|Token/.test(c)?'숫자가 맞지 않거나 시간이 지났습니다. 가장 나중에 받은 메일의 숫자를 넣어 주세요.':/email_address_invalid|validate email/.test(c)?'이메일 주소를 확인해 주세요.':'메일을 보내지 못했습니다. 다른 방법으로 로그인하시거나 사무국(051-510-1463)으로 알려 주세요.'}
+function emWait(){var n=60,b=$('emR');clearInterval(EMT);b.disabled=true;b.textContent='다시 받기 (60초)';EMT=setInterval(function(){n--;b.textContent=n>0?'다시 받기 ('+n+'초)':'다시 받기';if(n<=0){b.disabled=false;clearInterval(EMT)}},1000)}
+async function emSend(){$('emM').textContent='메일을 보내는 중입니다.';var b=$('emF1').querySelector('button');b.disabled=true;var r=await sb.auth.signInWithOtp({email:EMA,options:{shouldCreateUser:true,emailRedirectTo:location.origin+'/login.html'}});b.disabled=false;if(r.error){$('emM').textContent=emErr(r.error);return}
+  $('emM').textContent='';$('emF1').hidden=true;$('emF2').hidden=false;$('emT').textContent=EMA+' 으로 숫자를 보냈습니다. 몇 분이 지나도 오지 않으면 스팸함을 봐 주세요.';$('emC').value='';$('emC').focus();emWait()}
+$('btnEmail').onclick=function(){var o=$('emB').hidden;$('emB').hidden=!o;this.setAttribute('aria-expanded',String(o));if(o)($('emF2').hidden?$('emA'):$('emC')).focus()};
+$('emF1').onsubmit=function(e){e.preventDefault();EMA=$('emA').value.trim().toLowerCase();if(!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(EMA)){$('emM').textContent='이메일 주소를 확인해 주세요.';return}emSend()};
+$('emR').onclick=emSend;$('emX').onclick=function(){$('emF2').hidden=true;$('emF1').hidden=false;$('emM').textContent='';$('emA').focus()};
+$('emC').oninput=function(){this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)};
+$('emF2').onsubmit=async function(e){e.preventDefault();var c=$('emC').value;if(c.length!==6){$('emM').textContent='숫자 여섯 자리를 넣어 주세요.';return}var b=this.querySelector('[type=submit]');b.disabled=true;$('emM').textContent='확인하는 중입니다.';var r=await sb.auth.verifyOtp({email:EMA,token:c,type:'email'});b.disabled=false;if(r.error){$('emM').textContent=emErr(r.error);return}
+  clearInterval(EMT);try{localStorage.setItem('pnume_lg','email')}catch(x){}$('emM').textContent='';boot()};
 async function logins(){
+  var em=await sb.rpc('login_flags').then(function(r){return !!(r.data&&r.data.email)},function(){return false});$('btnEmail').hidden=!em;
   var L='';try{L=localStorage.getItem('pnume_lg')||''}catch(e){}
   var on=await Promise.all(LG.slice(1).map(function(x){return fetch('https://uzfocbhtydbxtsginzkb.supabase.co/auth/v1/authorize?provider='+encodeURIComponent(x[1])+'&redirect_to='+encodeURIComponent(location.origin+'/login.html'),{redirect:'manual'}).then(function(r){return r.type==='opaqueredirect'}).catch(function(){return false})}));
-  on.forEach(function(v,i){$(LG[i+1][0]).hidden=!v});if(!on.some(Boolean))return;
-  var u=LG.filter(function(x){return x[1]===L})[0],h=$('lgH');h.textContent=(u?'지난번에는 '+u[2]+'로 로그인하셨습니다. ':'')+'이미 가입하신 분은 가입할 때 쓴 계정으로 로그인해 주세요. 다른 계정을 쓰면 새로 가입하는 것으로 처리될 수 있습니다.';h.hidden=false}
+  on.forEach(function(v,i){$(LG[i+1][0]).hidden=!v});if(!on.some(Boolean)&&!em)return;
+  var u=LG.concat([['','email','이메일']]).filter(function(x){return x[1]===L})[0],h=$('lgH');h.textContent=(u?'지난번에는 '+u[2]+'로 로그인하셨습니다. ':'')+'이미 가입하신 분은 가입할 때 쓴 계정으로 로그인해 주세요. 다른 계정을 쓰면 새로 가입하는 것으로 처리될 수 있습니다.';h.hidden=false}
 (function(){var q=new URLSearchParams(location.search),z=new URLSearchParams(location.hash.slice(1)),e=q.get('error')||z.get('error');if(!e)return;history.replaceState(null,'','login.html');
   $('guestMsg').textContent=e==='access_denied'?'로그인을 취소하셨습니다. 다시 하시려면 단추를 눌러 주세요.':'로그인하지 못했습니다. 다시 눌러 주시고, 계속 안 되면 사무국(051-510-1463)으로 알려 주세요.'})();
 
@@ -926,6 +951,8 @@ $('cmG').onclick=async function(){
   catch(e){note('cmM','연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
   finally{$('cmG').disabled=false}
 };
+async function loadEm(){var r=await sb.rpc('login_flags'),on=!!(r.data&&r.data.email);if(r.error)return;$('emAdm').hidden=false;$('emS').textContent=on?'지금 켜져 있습니다. 로그인 화면에 단추가 보입니다.':'지금 꺼져 있습니다. 로그인 화면에 단추가 보이지 않습니다.';$('emO').textContent=on?'끄기':'켜기';
+  $('emO').onclick=async function(){if(!on&&!confirm('메일 계정을 연결하셨나요? 켜면 로그인 화면에 이메일 단추가 바로 나옵니다.'))return;var z=await sb.rpc('login_flag_set',{p_on:!on});if(z.error){$('emOM').textContent=z.error.message;return}$('emOM').textContent='';loadEm()}}
 async function loadOc(){var r=(await sb.from('member_links').select('*').eq('key','openchat').maybeSingle()).data;if(!r){note('ocM','안내 정보를 불러오지 못했습니다.');return}$('ocU').value=r.url;$('ocC').value=r.code||'';$('ocA').checked=r.active}
 $('ocF').onsubmit=async function(e){e.preventDefault();var u=$('ocU').value.trim();if(!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9\/_?=&-]+$/.test(u)){note('ocM','입장 주소는 https://open.kakao.com/ 으로 시작합니다.');return}
   var r=await sb.from('member_links').update({url:u,code:$('ocC').value.trim()||null,active:$('ocA').checked}).eq('key','openchat').select('key');if(r.error||!r.data.length){note('ocM','저장하지 못했습니다'+(r.error?': '+r.error.message:'.'));return}note('ocM','저장했습니다. 승인 회원 화면에 바로 반영됩니다.',1)};
