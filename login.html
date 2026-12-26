@@ -418,7 +418,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="crumb">홈 / <b>로그인 · 마이페이지</b></div>
     <h1>로그인 · 마이페이지</h1>
-    <p class="pd">카카오 계정으로 간편하게 로그인하고, 운영자 승인 후 회원 전용 서비스를 이용하세요.</p>
+    <p class="pd">쓰시던 계정으로 간편하게 로그인하고, 운영자 승인 후 회원 전용 서비스를 이용하세요.</p>
     <div style="height:24px"></div>
   </div>
 </section>
@@ -432,6 +432,7 @@ footer a:hover{color:#fff}
 .auth-card p.desc{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px}
 .btn-kakao{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#FEE500;color:#191919;border:0;border-radius:10px;padding:14px 18px;font-size:15.5px;font-weight:700;cursor:pointer;transition:.15s}
 .btn-kakao:hover{filter:brightness(.96)}
+.btn-kakao+.btn-kakao{margin-top:10px}.btn-kakao[hidden],.lg-h[hidden]{display:none}.btn-kakao b{font-size:19px;line-height:20px;width:20px;text-align:center}.lg-n{background:#03A94D;color:#fff}.lg-g{background:#fff;color:#1F1F1F;box-shadow:inset 0 0 0 1.5px #747775}.lg-h{font-size:14px;line-height:1.7;color:var(--ink-soft);margin:14px 0 0;word-break:keep-all}
 .btn-kakao svg{width:20px;height:20px;flex:none}
 .auth-note{display:flex;gap:8px;align-items:flex-start;background:#F6F8FA;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#5B6B7B;line-height:1.6;margin-top:16px}
 .fld{margin-bottom:14px}
@@ -474,11 +475,14 @@ footer a:hover{color:#fff}
   <!-- 비로그인: 카카오 로그인 -->
   <div id="authGuest" class="auth-card hide">
     <h3>동문 로그인 · 회원가입</h3>
-    <p class="desc">부산대학교 기계동문회 홈페이지는 <b>카카오 계정</b>으로 로그인합니다.<br>처음 로그인하시면 자동으로 회원가입 신청이 시작됩니다.</p>
+    <p class="desc">아이디나 비밀번호를 새로 만들지 않고, 쓰시던 계정으로 로그인합니다.<br>처음 로그인하시면 자동으로 회원가입 신청이 시작됩니다.</p>
     <button class="btn-kakao" id="btnKakao">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.2.76-.75 2.78-.86 3.21-.13.54.2.53.42.39.17-.11 2.72-1.85 3.82-2.6.63.09 1.29.14 1.96.14 5.52 0 10-3.54 10-7.79C22 6.54 17.52 3 12 3z"/></svg>
       카카오로 시작하기
     </button>
+    <button class="btn-kakao lg-n" id="btnNaver" type="button" hidden><b aria-hidden="true">N</b>네이버로 시작하기</button>
+    <button class="btn-kakao lg-g" id="btnGoogle" type="button" hidden><b aria-hidden="true">G</b>구글(지메일)로 시작하기</button>
+    <p id="lgH" class="lg-h" hidden></p>
     <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
     <p class="auth-msg" id="guestMsg"></p>
   </div>
@@ -659,7 +663,7 @@ var CUR=null;
 async function boot(){
   var s=await sb.auth.getSession();
   var session=s.data?s.data.session:null;
-  if(!session){show('authGuest');return}
+  if(!session){show('authGuest');logins();return}
   var uid=session.user.id;
   var r=await sb.from('profiles').select('*').eq('id',uid).maybeSingle();
   var p=r.data;
@@ -746,6 +750,7 @@ async function loadAdmin(){
   var rows=r.data||[];
   var pend=rows.filter(function(x){return x.status==='pending'&&x.name});
   var all=rows.filter(function(x){return x.name});
+  ALLM=pend.concat(all);
   $('admPending').innerHTML=pend.length?pend.map(admRow).join(''):'<p class="desc" style="color:#8A97A5">대기 중인 신청이 없습니다.</p>';
   $('admAll').innerHTML=all.map(function(x){
     var st=STAT[x.status]||STAT.pending;
@@ -785,8 +790,10 @@ async function loadInbox(){
   act('data-dpo','이 초안을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('posts').delete().eq('id',id)});
   act('data-dsu','이 접수 내용을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('submissions').delete().eq('id',id)});
 }
+var ALLM=[];function yn(c){var m=String(c||'').match(/\d{2,4}/);return m?m[0].slice(-2):''}
 function admRow(x){
-  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 카카오:'+esc(x.nickname):'')+'</span></div>'+
+  var dup=(ALLM||[]).some(function(y){return y.id!==x.id&&y.name&&y.name===x.name&&yn(y.cohort)===yn(x.cohort)});
+  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b>'+(dup?'<span style="color:#B3261E;font-weight:700">같은 이름과 학번의 회원이 있습니다. 다른 로그인 방법으로 다시 가입하신 분인지 확인해 주세요.</span>':'')+'<span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 계정 이름 '+esc(x.nickname):'')+'</span></div>'+
     '<div class="acts"><button class="ok" data-approve="'+x.id+'">승인</button><button class="no" data-reject="'+x.id+'">보류</button></div></div>';
 }
 async function setStatus(id,st){
@@ -795,11 +802,21 @@ async function setStatus(id,st){
   loadAdmin();
 }
 
-$('btnKakao').onclick=async function(){
-  $('guestMsg').textContent='';
-  var r=await sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+'/login.html'}});
-  if(r.error)$('guestMsg').textContent='로그인 시작 실패: '+r.error.message;
-};
+// 로그인 방식: 서버에 켜져 있는 것만 단추를 보인다. 켜져 있으면 로그인 화면으로 넘기는 응답(redirect)이 오고, 꺼져 있으면 400이 온다
+var LG=[['btnKakao','kakao','카카오'],['btnNaver','custom:naver','네이버'],['btnGoogle','google','구글']];
+async function sign(p){
+  $('guestMsg').textContent='';try{localStorage.setItem('pnume_lg',p)}catch(e){}
+  var o={redirectTo:location.origin+'/login.html'};if(p==='google')o.queryParams={prompt:'select_account'};
+  var r=await sb.auth.signInWithOAuth({provider:p,options:o});if(r.error)$('guestMsg').textContent='로그인을 시작하지 못했습니다. 다시 눌러 주세요.';
+}
+LG.forEach(function(x){$(x[0]).onclick=function(){sign(x[1])}});
+async function logins(){
+  var L='';try{L=localStorage.getItem('pnume_lg')||''}catch(e){}
+  var on=await Promise.all(LG.slice(1).map(function(x){return fetch('https://uzfocbhtydbxtsginzkb.supabase.co/auth/v1/authorize?provider='+encodeURIComponent(x[1])+'&redirect_to='+encodeURIComponent(location.origin+'/login.html'),{redirect:'manual'}).then(function(r){return r.type==='opaqueredirect'}).catch(function(){return false})}));
+  on.forEach(function(v,i){$(LG[i+1][0]).hidden=!v});if(!on.some(Boolean))return;
+  var u=LG.filter(function(x){return x[1]===L})[0],h=$('lgH');h.textContent=(u?'지난번에는 '+u[2]+'로 로그인하셨습니다. ':'')+'이미 가입하신 분은 가입할 때 쓴 계정으로 로그인해 주세요. 다른 계정을 쓰면 새로 가입하는 것으로 처리될 수 있습니다.';h.hidden=false}
+(function(){var q=new URLSearchParams(location.search),z=new URLSearchParams(location.hash.slice(1)),e=q.get('error')||z.get('error');if(!e)return;history.replaceState(null,'','login.html');
+  $('guestMsg').textContent=e==='access_denied'?'로그인을 취소하셨습니다. 다시 하시려면 단추를 눌러 주세요.':'로그인하지 못했습니다. 다시 눌러 주시고, 계속 안 되면 사무국(051-510-1463)으로 알려 주세요.'})();
 
 $('btnSaveProfile').onclick=async function(){
   var name=$('fName').value.trim(),cohort=$('fCohort').value.trim(),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim();

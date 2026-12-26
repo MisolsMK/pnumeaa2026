@@ -212,7 +212,7 @@ async function rvRoom(){
 }
 
 (async function(){
-  var G='통합기계관은 승인 회원의 공간입니다',T='동문과 교직원이 장비와 경험을 나눕니다. 카카오로 가입하고 운영자의 승인을 받으면 들어오실 수 있습니다.';
+  var G='통합기계관은 승인 회원의 공간입니다',T='동문과 교직원이 장비와 경험을 나눕니다. 간편 로그인으로 가입하고 운영자의 승인을 받으면 들어오실 수 있습니다.';
   if(!signed())return gate(G,T);
   try{await lib();sb=window.supabase.createClient(U,K);var s=(await sb.auth.getSession()).data.session;if(!s)return gate(G,T);
     var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();if(r.error)throw r.error;ME=r.data;
