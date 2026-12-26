@@ -553,7 +553,26 @@ footer a:hover{color:#fff}
     <p class="desc" id="admSv"></p>
     <div id="admSvC"></div>
     <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
-    <h3>AI 연결 설정</h3>
+    <h3 id="a-cmd">AI에게 시키기</h3>
+    <p class="desc">하실 일을 말하듯 적어 주세요. AI가 할 일을 정리해 보여 드리고, <b>확인하신 뒤에만</b> 실행합니다. 팝업, 공지와 동문 소식, 행사 기록, 굿즈를 다룰 수 있습니다.</p>
+    <div class="fld"><textarea id="cmT" maxlength="4000" aria-label="AI에게 시킬 일" placeholder="예) 1월 23일까지 신년 모임 안내 팝업을 띄워 줘. 설문으로 가는 버튼도 넣어 줘."></textarea></div>
+    <div class="cme"><button type="button">설문 참여 부탁 팝업을 2주 동안 띄워 줘</button><button type="button">새해 인사 팝업을 내려 줘</button><button type="button">이 내용을 공지로 올리고 맨 위에 고정해 줘:</button></div>
+    <div class="fld"><label for="cmF">사진 <small>팝업이나 글에 넣을 때만</small></label><input id="cmF" type="file" accept="image/*"></div>
+    <div class="aib"><button class="btn btn-brass" type="button" id="cmG">할 일 정리하기</button></div>
+    <p class="auth-msg" id="cmM" role="status"></p>
+    <div id="cmP"></div>
+    <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
+    <h3 id="a-pop">팝업 관리</h3>
+    <p class="desc">켜 둔 팝업이 여러 개면 첫 화면에서 번갈아 나옵니다. 마지막 날이 지나면 저절로 내려갑니다.</p>
+    <div id="ppL"></div>
+    <div class="aib" style="margin-top:14px"><button class="btn btn-line" type="button" id="ppN">팝업 직접 만들기</button></div>
+    <div id="ppP"></div><p class="auth-msg" id="ppM" role="status"></p>
+    <style>.auth-card textarea#cmT,.opc textarea{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font:inherit;font-size:14.5px;box-sizing:border-box;min-height:104px;resize:vertical}.cme{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cme button{border:1px solid #D6DEE6;border-radius:999px;background:#fff;padding:8px 14px;font:inherit;font-size:13px;color:var(--navy-800);cursor:pointer;text-align:left}.cme button:hover{border-color:var(--brass)}
+.ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:#005AA9;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-set{scroll-margin-top:100px}
+.cmr{background:#F4F7FA;border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.7;margin-bottom:12px;white-space:pre-line}.opc{border:1px solid #D6DEE6;border-radius:12px;padding:16px;margin-bottom:12px}.opc>b{display:block;font-size:15.5px;color:var(--navy-900);margin-bottom:10px}.opc .tg0{font-size:14px;color:var(--ink-soft);margin:-4px 0 10px;overflow-wrap:anywhere}.opc label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}.opc input:not([type=checkbox]),.opc select{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;box-sizing:border-box;background:#fff}.opc .d2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.opc label.ck{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.opc label.ck input{width:17px;height:17px}
+.ppr{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid #EEF1F5;padding:12px 0}.ppr img,.ppr i{width:52px;height:65px;object-fit:cover;border-radius:7px;background:var(--navy-800);display:block}.ppr b{font-size:15px;color:var(--navy-900);display:block}.ppr small{font-size:13px;color:#66727F;display:block;line-height:1.6}.ppr .on{color:#1d7a33;font-weight:700}.ppr div:last-child{display:flex;flex-direction:column;gap:6px}.ppr button{border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ppr button.dl{color:#B33}@media(max-width:480px){.opc .d2{grid-template-columns:1fr}.ppr{grid-template-columns:44px 1fr auto;gap:10px}}</style>
+    <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
+    <h3 id="a-set">AI 연결 설정</h3>
     <p class="desc">Claude API 키와 워크스페이스 정보를 적는 곳입니다. 키는 암호화해 서버에만 두고, 저장한 뒤에는 끝 네 글자만 보입니다. 주 관리자만 바꿀 수 있습니다.</p>
     <div id="aiState" class="ais" role="status">불러오는 중입니다.</div>
     <form id="aiKeyF" autocomplete="off">
@@ -565,7 +584,7 @@ footer a:hover{color:#fff}
       <div class="fld"><label for="aiWi">워크스페이스 ID <small>선택</small></label><input id="aiWi" maxlength="70" placeholder="wrkspc_…" spellcheck="false"></div>
       <div class="fld"><label for="aiMo">모델</label><select id="aiMo"><option value="claude-haiku-5-5">Haiku 5.5 · 빠르고 저렴</option><option value="claude-sonnet-5-5">Sonnet 5.5 · 고른 성능</option><option value="claude-opus-5-5">Opus 5.5 · 길고 복잡한 글</option></select></div>
       <div class="fld"><label for="aiLi">한 달 사용 한도 <small>글 건수</small></label><input id="aiLi" type="number" min="1" max="5000" inputmode="numeric"></div></div>
-      <label class="aic"><input type="checkbox" id="aiEn"> AI 글쓰기 사용</label>
+      <label class="aic"><input type="checkbox" id="aiEn"> AI 기능 사용</label>
       <p class="desc" style="margin:10px 0 14px">API 키는 만들 때 고른 워크스페이스에 묶입니다. 이름과 ID는 어느 워크스페이스의 키인지 알아보려고 적어 두는 칸입니다.</p>
       <div class="aib"><button class="btn btn-brass" type="submit">설정 저장</button><button class="btn btn-line" type="button" id="aiChk">연결 확인</button></div>
     </form>
@@ -694,8 +713,8 @@ function renderStatus(p){
 
 async function loadAdmin(){
   $('adminPanel').classList.remove('hide');
-  loadInbox();loadAi();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  loadInbox();loadAi();loadPop();
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -788,11 +807,77 @@ $('btnLogout1').onclick=doLogout;
 $('btnLogout2').onclick=doLogout;
 
 
+// ---- AI에게 시키기 · 팝업 ----
+var OPN={popup_create:'새 팝업 띄우기',popup_update:'팝업 고치기',popup_on:'팝업 다시 띄우기',popup_off:'팝업 내리기',post_create:'새 글 올리기',post_update:'글 고치기',post_pin:'글을 맨 위에 고정',post_unpin:'글 고정 풀기',post_hide:'글 숨기기',post_show:'숨긴 글 다시 올리기',event_create:'행사 기록 추가',goods_update:'굿즈 고치기'};
+var OPF={popup_create:['title','body','link_url','link_label','starts_at','ends_at','use_image'],popup_update:['title','body','link_url','link_label','starts_at','ends_at','use_image'],post_create:['category','title','body','pinned','use_image'],post_update:['title','body','use_image'],event_create:['title','held_on','place','headcount','summary','body'],goods_update:['price','status','description']};
+var FL={title:'제목',body:'내용',link_url:'버튼을 누르면 갈 곳',link_label:'버튼 글자',starts_at:'띄우는 날',ends_at:'마지막 날',use_image:'고른 사진 넣기',category:'게시판',pinned:'맨 위에 고정',held_on:'날짜',place:'장소',headcount:'참석 인원',summary:'한 줄 소개',price:'값 (원)',status:'상태',description:'설명'};
+var SEL={category:[['notice','공지사항'],['feed','동문 동정'],['news','학부·기계 뉴스'],['cong','경조사']],status:[['idea','의견 받는 중'],['open','신청받는 중'],['soldout','마감'],['hidden','숨김']]};
+var PP=[],NM={};
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function kday(n){return new Date(Date.now()+9*36e5+(n||0)*864e5).toISOString().slice(0,10)}
+function note(id,t,ok){$(id).style.color=ok?'#1d7a33':'#B33';$(id).textContent=t}
+async function shr(f){var bm=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.88)})}
+// 작업 카드: 실행 전에 고칠 수 있음
+function cards(host,ops,cmd,file,msg){
+  host.textContent='';if(!ops.length)return;
+  var C=ops.map(function(o){var d=mk('div','opc');d.appendChild(mk('b',null,OPN[o.type]));
+    if(o.id)d.appendChild(mk('p','tg0','대상: '+(NM[o.id]||'목록에서 찾지 못한 항목')));
+    var box=d,I={};(OPF[o.type]||[]).forEach(function(k){
+      var upd=/_update$/.test(o.type);if(upd&&!(k in o)&&k!=='use_image')return;if(k==='use_image'&&!file&&!o._pick)return;
+      var id='op'+Math.random().toString(36).slice(2),L=mk('label',null,FL[k]),n;L.htmlFor=id;
+      if(k==='use_image'){if(o._pick){n=mk('input');n.type='file';n.accept='image/*';L.textContent='사진 (선택)'}else if(!file)return;else{n=mk('input');n.type='checkbox';n.checked=o.use_image!==false;L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}}
+      else if(k==='pinned'){n=mk('input');n.type='checkbox';n.checked=!!o[k];L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}
+      else if(SEL[k]){n=mk('select');SEL[k].forEach(function(s){var q=mk('option',null,s[1]);q.value=s[0];n.appendChild(q)})}
+      else if(k==='body'||k==='description'){n=mk('textarea')}
+      else{n=mk('input');n.type=/_at$|held_on/.test(k)?'date':/price|headcount/.test(k)?'number':'text';if(k==='title')n.maxLength=o.type.indexOf('popup')?120:80}
+      n.id=id;if(n.type!=='file')n.value=o[k]==null?(k==='starts_at'?kday():''):o[k];I[k]=n;
+      if(k==='starts_at'){box=mk('div','d2');d.appendChild(box)}else if(k!=='ends_at')box=d;
+      var w=(k==='starts_at'||k==='ends_at')?mk('div'):d;w.appendChild(L);w.appendChild(n);if(w!==d)box.appendChild(w);
+      if(k==='link_url')n.placeholder='together.html#survey 또는 https://…';
+    });host.appendChild(d);return {o:o,I:I}});
+  var bar=mk('div','aib'),go=mk('button','btn btn-brass',ops.length>1?'확인했습니다. '+ops.length+'건 실행':'확인했습니다. 실행'),no=mk('button','btn btn-line','그만두기');go.type=no.type='button';bar.appendChild(go);bar.appendChild(no);host.appendChild(bar);
+  no.onclick=function(){host.textContent='';note(msg,'',1)};
+  go.onclick=async function(){
+    go.disabled=true;note(msg,'실행하는 중입니다.',1);var up=null;
+    try{
+      var out=[],need=null;
+      C.forEach(function(c){var r={type:c.o.type};if(c.o.id)r.id=c.o.id;Object.keys(c.I).forEach(function(k){var n=c.I[k];if(k==='use_image'){if(n.type==='file'?n.files[0]:n.checked){need=n.type==='file'?n.files[0]:file;r._im=1}}else r[k]=n.type==='checkbox'?n.checked:n.value.trim()});
+        if(('title' in r)&&r.title.length<2)throw new Error('제목을 적어 주세요.');if(r.type==='popup_create'&&!r.body&&!r._im)throw new Error('팝업 내용이나 사진을 넣어 주세요.');if(r.link_url&&!/^(https:\/\/[^\s"<>]+|[a-z]+\.html(#[A-Za-z0-9-]+)?)$/.test(r.link_url))throw new Error('버튼 주소는 https:// 로 시작하거나 together.html 같은 우리 화면이어야 합니다.');if(r.ends_at&&r.starts_at&&r.ends_at<r.starts_at)throw new Error('마지막 날이 띄우는 날보다 빠릅니다.');out.push(r)});
+      if(need){var n='popup-'+crypto.randomUUID()+'.jpg',q=await sb.storage.from('post-images').upload(n,await shr(need),{contentType:'image/jpeg'});if(q.error)throw q.error;up=n;var u=sb.storage.from('post-images').getPublicUrl(n).data.publicUrl;out.forEach(function(r){if(r._im)r.image_url=u})}
+      out.forEach(function(r){delete r._im});
+      var z=await sb.rpc('admin_apply',{p_command:cmd,p_ops:out});if(z.error)throw new Error(z.error.code==='P0001'?z.error.message:'적은 값을 다시 확인해 주세요. ('+z.error.message+')');
+      up=null;host.textContent='';await loadPop();note(msg,z.data+'건을 실행했습니다. 홈페이지에 바로 반영됩니다.',1);
+    }catch(e){if(up)await sb.storage.from('post-images').remove([up]);go.disabled=false;note(msg,e.message||'실행하지 못했습니다. 다시 시도해 주세요.')}
+  };
+}
+async function loadPop(){
+  var r=await sb.from('popups').select('*').order('created_at',{ascending:false}),w=$('ppL'),t=kday();w.textContent='';PP=r.data||[];
+  var ps=await sb.from('posts').select('id,title').order('published_at',{ascending:false}).limit(60),gs=await sb.from('goods').select('id,name');NM={};PP.forEach(function(p){NM[p.id]=p.title});(ps.data||[]).forEach(function(p){NM[p.id]=p.title});(gs.data||[]).forEach(function(p){NM[p.id]=p.name});
+  if(!PP.length){w.appendChild(mk('p','desc','만들어 둔 팝업이 없습니다.'));return}
+  PP.forEach(function(p){var d=mk('div','ppr'),v=p.image_url?mk('img'):mk('i');if(p.image_url){v.src=p.image_url;v.alt=''}d.appendChild(v);
+    var m=mk('div'),st=!p.active?'내려 둠':p.starts_at>t?'띄울 예정':p.ends_at&&p.ends_at<t?'기간이 끝남':'띄우는 중';m.appendChild(mk('b',null,p.title));m.appendChild(mk('small',st==='띄우는 중'?'on':null,st));m.appendChild(mk('small',null,p.starts_at+' ~ '+(p.ends_at||'기한 없음')));d.appendChild(m);
+    var a=mk('div'),b1=mk('button',null,'고치기'),b2=mk('button',null,p.active?'내리기':'띄우기'),b3=mk('button','dl','지우기');
+    b1.onclick=function(){cards($('ppP'),[{type:'popup_update',id:p.id,title:p.title,body:p.body,link_url:p.link_url||'',link_label:p.link_label||'',starts_at:p.starts_at,ends_at:p.ends_at||'',_pick:1}],'직접 고침',null,'ppM');note('ppM','',1);$('ppP').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    var run=async function(ty){var z=await sb.rpc('admin_apply',{p_command:'직접 조작',p_ops:[{type:ty,id:p.id}]});if(z.error){note('ppM','처리하지 못했습니다: '+z.error.message);return}if(ty==='popup_delete'){var f=(p.image_url||'').split('/post-images/')[1];if(f)await sb.storage.from('post-images').remove([f])}await loadPop();note('ppM','처리했습니다.',1)};
+    b2.onclick=function(){run(p.active?'popup_off':'popup_on')};b3.onclick=function(){if(confirm('「'+p.title+'」 팝업을 지울까요? 되돌릴 수 없습니다.'))run('popup_delete')};
+    [b1,b2,b3].forEach(function(b){b.type='button';a.appendChild(b)});d.appendChild(a);w.appendChild(d)});
+}
+$('ppN').onclick=function(){cards($('ppP'),[{type:'popup_create',starts_at:kday(),ends_at:kday(14),_pick:1}],'직접 만듦',null,'ppM');note('ppM','',1)};
+document.querySelectorAll('.cme button').forEach(function(b){b.onclick=function(){$('cmT').value=b.textContent+(/:$/.test(b.textContent)?'\n':'');$('cmT').focus()}});
+$('cmG').onclick=async function(){
+  var t=$('cmT').value.trim(),f=$('cmF').files[0]||null;if(t.length<4){note('cmM','하실 일을 적어 주세요.');return}
+  $('cmG').disabled=true;$('cmP').textContent='';note('cmM','AI가 할 일을 정리하는 중입니다.',1);
+  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-command',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({text:t,has_image:!!f})}),j=await r.json();
+    if(!r.ok||j.error){note('cmM',j.error||'요청을 처리하지 못했습니다.');return}
+    note('cmM',j.ops.length?'아래 내용을 확인하고 고친 뒤 실행해 주세요.':'',1);cards($('cmP'),j.ops,t,f,'cmM');if(j.reply)$('cmP').insertBefore(mk('div','cmr',j.reply),$('cmP').firstChild);loadAi()}
+  catch(e){note('cmM','연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  finally{$('cmG').disabled=false}
+};
 async function loadAi(){
   var own=CUR.role==='owner',r=await sb.from('ai_settings').select('*').eq('id',1).maybeSingle(),s=r.data;
   if(!s){$('aiState').textContent='설정을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
   var u=await sb.rpc('ai_month_count'),d=function(x){return new Date(x).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})};
-  $('aiState').innerHTML=(s.key_hint?'<b>등록된 키</b> ••••'+esc(s.key_hint)+' · '+esc(d(s.key_set_at)):'<b>등록된 키가 없습니다.</b> 키를 저장하면 AI 글쓰기를 쓸 수 있습니다.')
+  $('aiState').innerHTML=(s.key_hint?'<b>등록된 키</b> ••••'+esc(s.key_hint)+' · '+esc(d(s.key_set_at)):'<b>등록된 키가 없습니다.</b> 키를 저장하면 AI에게 시키기와 AI 글쓰기를 쓸 수 있습니다.')
     +(s.checked_at?'<br><b>연결 '+(s.check_ok?'정상':'안 됨')+'</b> '+esc(s.check_msg)+' · '+esc(d(s.checked_at)):'')+'<br><b>이번 달</b> '+(u.data||0)+' / '+s.monthly_limit+'건'+(s.enabled?'':' · 꺼 두었습니다');
   $('aiWn').value=s.workspace_name||'';$('aiWi').value=s.workspace_id||'';$('aiMo').value=s.model;$('aiLi').value=s.monthly_limit;$('aiEn').checked=s.enabled;
   $('aiKeyD').hidden=!s.key_hint||!own;
@@ -809,7 +894,7 @@ $('aiChk').onclick=aiCheck;
 $('aiKeyF').onsubmit=async function(e){e.preventDefault();var k=$('aiKey').value.trim();if(!k){aiSay('API 키를 붙여 넣어 주세요.');return}
   $('aiKeyS').disabled=true;var r=await sb.rpc('ai_set_key',{p_key:k});$('aiKey').value='';k=null;$('aiKeyS').disabled=false;
   if(r.error){aiSay(r.error.code==='P0001'?r.error.message:'키를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');return}await loadAi();aiCheck()};
-$('aiKeyD').onclick=async function(){if(!confirm('저장한 API 키를 지울까요? 지우면 AI 글쓰기가 멈춥니다.'))return;var r=await sb.rpc('ai_clear_key');if(r.error){aiSay('지우지 못했습니다: '+r.error.message);return}await loadAi();aiSay('키를 지웠습니다. 콘솔에서도 쓰지 않는 키는 폐기해 주세요.',1)};
+$('aiKeyD').onclick=async function(){if(!confirm('저장한 API 키를 지울까요? 지우면 AI 기능이 멈춥니다.'))return;var r=await sb.rpc('ai_clear_key');if(r.error){aiSay('지우지 못했습니다: '+r.error.message);return}await loadAi();aiSay('키를 지웠습니다. 콘솔에서도 쓰지 않는 키는 폐기해 주세요.',1)};
 $('aiSetF').onsubmit=async function(e){e.preventDefault();var i=$('aiWi').value.trim(),n=+$('aiLi').value;
   if(i&&!/^wrkspc_[A-Za-z0-9]{4,60}$/.test(i)){aiSay('워크스페이스 ID는 wrkspc_ 로 시작합니다. 모르시면 비워 두셔도 됩니다.');return}
   if(!(n>=1&&n<=5000)){aiSay('한 달 사용 한도는 1건에서 5,000건 사이로 적어 주세요.');return}
