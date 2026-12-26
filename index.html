@@ -560,6 +560,7 @@ footer a:hover{color:#fff}
       <a class="btn btn-brass" href="members.html">동문 찾기</a>
       <a class="btn btn-ghostw" href="join.html">회원가입 신청</a>
     </div>
+    <div data-openchat hidden style="margin-top:34px"></div>
   </div>
 </section>
 
@@ -858,5 +859,6 @@ fetch(U+'/rest/v1/events?select=title,held_on,place,event_photos(image_url,capti
 }).catch(function(){})})();
 </script>
 <script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
+<script src="assets/member.js" defer></script>
 </body>
 </html>

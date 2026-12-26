@@ -360,6 +360,7 @@ footer a:hover{color:#fff}
 }
 </style>
 <style>@media(min-width:1025px) and (max-width:1240px){.hd{gap:14px}.brand .nm>span{display:none}nav.gnb a{font-size:14px;padding:10px 7px}}</style>
+<style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 </head>
 <body data-page="members.html">
 
@@ -612,7 +613,7 @@ async function boot(){
   if(!p.show_in_directory){$("nudge").classList.remove("hide");$("nudgeT").textContent="아직 명부에 공개하지 않으셨습니다. 공개하면 다른 동문이 찾아올 수 있습니다."}
   else if(!p.photo_path){$("nudge").classList.remove("hide");$("nudgeT").textContent="본인 사진과 홈페이지 링크를 올리면 동문이 더 쉽게 알아봅니다."}
   else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
-  if(location.hash==="#hi")document.querySelector("[data-tab=hi]").click();
+  if(/^#(hi|free|cong)$/.test(location.hash))document.querySelector("[data-tab="+location.hash.slice(1)+"]").click();
 }
 
 
@@ -891,5 +892,6 @@ function filterGi(v){
 }
 </script>
 <script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
+<script src="assets/member.js" defer></script>
 </body>
 </html>

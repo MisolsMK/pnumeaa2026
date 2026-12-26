@@ -360,6 +360,7 @@ footer a:hover{color:#fff}
 }
 </style>
 <style>@media(min-width:1025px) and (max-width:1240px){.hd{gap:14px}.brand .nm>span{display:none}nav.gnb a{font-size:14px;padding:10px 7px}}</style>
+<style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 </head>
 <body data-page="terms.html">
 
@@ -527,6 +528,7 @@ footer a:hover{color:#fff}
       <div class="r"><b>상태</b><span id="meStatus">—</span></div>
     </div>
     <div id="approvedActions" class="hide" style="margin-top:16px">
+      <div data-openchat hidden style="margin-bottom:12px"></div>
       <a class="btn btn-brass" style="width:100%;box-sizing:border-box;text-align:center" href="members.html">동문 찾기로 가기</a>
     </div>
     <button class="btn btn-line" id="btnEditProfile" style="width:100%;box-sizing:border-box;margin-top:10px">✎ 내 정보 수정</button>
@@ -568,9 +570,17 @@ footer a:hover{color:#fff}
     <div class="aib" style="margin-top:14px"><button class="btn btn-line" type="button" id="ppN">팝업 직접 만들기</button></div>
     <div id="ppP"></div><p class="auth-msg" id="ppM" role="status"></p>
     <style>.auth-card textarea#cmT,.opc textarea{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font:inherit;font-size:14.5px;box-sizing:border-box;min-height:104px;resize:vertical}.cme{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cme button{border:1px solid #D6DEE6;border-radius:999px;background:#fff;padding:8px 14px;font:inherit;font-size:13px;color:var(--navy-800);cursor:pointer;text-align:left}.cme button:hover{border-color:var(--brass)}
-.ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:#005AA9;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-set{scroll-margin-top:100px}
+.ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:#005AA9;text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-oc,#a-set{scroll-margin-top:100px}
 .cmr{background:#F4F7FA;border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.7;margin-bottom:12px;white-space:pre-line}.opc{border:1px solid #D6DEE6;border-radius:12px;padding:16px;margin-bottom:12px}.opc>b{display:block;font-size:15.5px;color:var(--navy-900);margin-bottom:10px}.opc .tg0{font-size:14px;color:var(--ink-soft);margin:-4px 0 10px;overflow-wrap:anywhere}.opc label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}.opc input:not([type=checkbox]),.opc select{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;box-sizing:border-box;background:#fff}.opc .d2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.opc label.ck{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.opc label.ck input{width:17px;height:17px}
 .ppr{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid #EEF1F5;padding:12px 0}.ppr img,.ppr i{width:52px;height:65px;object-fit:cover;border-radius:7px;background:var(--navy-800);display:block}.ppr b{font-size:15px;color:var(--navy-900);display:block}.ppr small{font-size:13px;color:#66727F;display:block;line-height:1.6}.ppr .on{color:#1d7a33;font-weight:700}.ppr div:last-child{display:flex;flex-direction:column;gap:6px}.ppr button{border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ppr button.dl{color:#B33}@media(max-width:480px){.opc .d2{grid-template-columns:1fr}.ppr{grid-template-columns:44px 1fr auto;gap:10px}}</style>
+    <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
+    <h3 id="a-oc">카카오톡방 안내</h3>
+    <p class="desc">입장 주소와 참여코드는 가입 승인을 받은 동문께만 보입니다. 방을 새로 만들거나 참여코드를 바꾸면 여기서 고쳐 주세요.</p>
+    <form id="ocF"><div class="fld"><label for="ocU">입장 주소</label><input id="ocU" maxlength="200" placeholder="https://open.kakao.com/o/…" spellcheck="false"></div>
+      <div class="fld"><label for="ocC">참여코드 <small>없으면 비워 두세요</small></label><input id="ocC" maxlength="30" autocomplete="off"></div>
+      <label class="aic"><input type="checkbox" id="ocA"> 홈페이지에 카카오톡방 안내하기</label>
+      <div class="aib" style="margin-top:14px"><button class="btn btn-brass" type="submit">저장</button></div></form>
+    <p class="auth-msg" id="ocM" role="status"></p>
     <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
     <h3 id="a-set">AI 연결 설정</h3>
     <p class="desc">Claude API 키와 워크스페이스 정보를 적는 곳입니다. 키는 암호화해 서버에만 두고, 저장한 뒤에는 끝 네 글자만 보입니다. 주 관리자만 바꿀 수 있습니다.</p>
@@ -655,6 +665,7 @@ async function boot(){
     return
   }
   CUR=p;
+  try{var nx=JSON.parse(sessionStorage.getItem('pnume_next')||'null');sessionStorage.removeItem('pnume_next');if(nx&&p.status==='approved'&&Date.now()-nx[1]<18e5&&/^[a-z]+\.html(#[a-z-]+)?$/.test(nx[0])){location.replace(nx[0]);return}}catch(e){}
   renderStatus(p);
   if(location.hash==='#edit'){history.replaceState(null,'','login.html');$('btnEditProfile').onclick();return}
   if((p.role==='admin'||p.role==='owner')&&p.status==='approved'){loadAdmin()}
@@ -713,8 +724,8 @@ function renderStatus(p){
 
 async function loadAdmin(){
   $('adminPanel').classList.remove('hide');
-  loadInbox();loadAi();loadPop();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  loadInbox();loadAi();loadPop();loadOc();
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -873,6 +884,9 @@ $('cmG').onclick=async function(){
   catch(e){note('cmM','연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
   finally{$('cmG').disabled=false}
 };
+async function loadOc(){var r=(await sb.from('member_links').select('*').eq('key','openchat').maybeSingle()).data;if(!r){note('ocM','안내 정보를 불러오지 못했습니다.');return}$('ocU').value=r.url;$('ocC').value=r.code||'';$('ocA').checked=r.active}
+$('ocF').onsubmit=async function(e){e.preventDefault();var u=$('ocU').value.trim();if(!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9\/_?=&-]+$/.test(u)){note('ocM','입장 주소는 https://open.kakao.com/ 으로 시작합니다.');return}
+  var r=await sb.from('member_links').update({url:u,code:$('ocC').value.trim()||null,active:$('ocA').checked}).eq('key','openchat').select('key');if(r.error||!r.data.length){note('ocM','저장하지 못했습니다'+(r.error?': '+r.error.message:'.'));return}note('ocM','저장했습니다. 승인 회원 화면에 바로 반영됩니다.',1)};
 async function loadAi(){
   var own=CUR.role==='owner',r=await sb.from('ai_settings').select('*').eq('id',1).maybeSingle(),s=r.data;
   if(!s){$('aiState').textContent='설정을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
@@ -1030,5 +1044,6 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
 
 </script>
 <script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
+<script src="assets/member.js" defer></script>
 </body>
 </html>
