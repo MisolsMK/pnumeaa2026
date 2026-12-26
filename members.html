@@ -484,6 +484,13 @@ footer a:hover{color:#fff}
 #hiDlg{border:0;border-radius:16px;padding:28px;width:min(480px,92vw);margin:auto;color:var(--ink)}#hiDlg::backdrop{background:rgba(5,15,26,.6)}#hiDlg h3{font-family:var(--serif);font-size:20px;color:var(--navy-900);margin-bottom:8px}#hiDlg p{font-size:13.5px;color:var(--ink-soft)}
 #hiDlg textarea{width:100%;box-sizing:border-box;border:1px solid #C9D3DD;border-radius:10px;padding:12px;font:inherit;font-size:15px;margin:12px 0;resize:vertical}#hiDlg label{display:flex;gap:8px;font-size:14px;align-items:flex-start;cursor:pointer}#hiDlg .ac{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}#hiE{color:#B3261E!important;min-height:20px;margin-top:8px}
 @media(max-width:760px){.fnd{grid-template-columns:1fr 1fr}.fnd input[type=search]{grid-column:1/-1}}
+.oc{background:#fff;border:1px solid #E3E8EF;border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.oc-m{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap}.oc-t{flex:1 1 300px;min-width:0}
+.oc h4{font-family:var(--serif);font-size:18px;color:var(--navy-900);margin:0 0 5px}.oc p{font-size:14.5px;line-height:1.65;color:var(--ink-soft);margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.oc .cd b{color:var(--navy-900);font-size:16px;letter-spacing:.04em;margin:0 8px}.oc .cd button{color:#005AA9;text-decoration:underline;font-size:14px;padding:6px 2px}
+.oc details{margin-top:14px;border-top:1px dashed #E3E8EF;padding-top:12px;font-size:13.5px;color:#5B6B7B}.oc summary{cursor:pointer;padding:4px 0}
+.oc-f{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;align-items:end;margin-top:10px}.oc-f label{display:block;font-size:13px;color:var(--ink-soft);min-width:0}.oc-f input{display:block;width:100%;box-sizing:border-box;border:1px solid #C9D3DD;border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;margin-top:4px}
+@media(max-width:760px){.oc-m .btn{width:100%}.oc-f{grid-template-columns:1fr}}
 </style>
 
 <!-- 로딩 -->
@@ -509,6 +516,16 @@ footer a:hover{color:#fff}
     <h3 id="mbHello">동문님, 환영합니다</h3>
     <span class="sub" id="mbCount"></span>
   </div>
+  <section class="oc hide" id="oc" aria-labelledby="ocH">
+    <div class="oc-m">
+      <div class="oc-t"><h4 id="ocH">기계동문회 오픈채팅방</h4><p>대화명은 '학번 이름 지역'으로 적어 주십시오. 교직원은 '교직원 이름'으로 적습니다.</p><p class="cd hide" id="ocCd">참여코드<b id="ocC"></b><button type="button" id="ocCp">복사</button></p></div>
+      <a class="btn btn-brass" id="ocGo" target="_blank" rel="noopener noreferrer">오픈채팅방 들어가기</a>
+    </div>
+    <details class="hide" id="ocAdm"><summary>운영자: 링크와 참여코드 고치기</summary>
+      <div class="oc-f"><label>링크<input id="ocU" maxlength="200" inputmode="url" autocomplete="off"></label><label>참여코드<input id="ocK" maxlength="30" autocomplete="off" placeholder="없으면 비워 두기"></label><button class="btn btn-line btn-sm" type="button" id="ocS">저장</button></div>
+      <p id="ocM" role="status" style="font-size:13.5px;margin-top:8px"></p>
+    </details>
+  </section>
   <div class="mb-tabs">
     <button class="on" data-tab="dir">👥 동문 찾기</button>
     <button data-tab="hi">🤝 인사함 <span id="hiN" class="hin hide"></span></button>
@@ -591,13 +608,37 @@ async function boot(){
   }
   $('mbArea').classList.remove('hide');
   $('mbHello').textContent=p.name+' 동문님, 환영합니다';
-  loadDir();loadHi();loadPosts('free');loadPosts('cong');
+  loadChat();loadDir();loadHi();loadPosts('free');loadPosts('cong');
   if(!p.show_in_directory){$("nudge").classList.remove("hide");$("nudgeT").textContent="아직 명부에 공개하지 않으셨습니다. 공개하면 다른 동문이 찾아올 수 있습니다."}
   else if(!p.photo_path){$("nudge").classList.remove("hide");$("nudgeT").textContent="본인 사진과 홈페이지 링크를 올리면 동문이 더 쉽게 알아봅니다."}
   else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
   if(location.hash==="#hi")document.querySelector("[data-tab=hi]").click();
 }
 
+
+/* 오픈채팅방: 링크와 참여코드는 DB(member_links)에만 두고, 승인 회원만 읽을 수 있다 */
+function showChat(x){
+  var ok=x&&/^https:\/\/open\.kakao\.com\//.test(x.url||'');
+  $('oc').classList.toggle('hide',!ok);if(!ok)return;
+  $('ocGo').href=x.url;$('ocC').textContent=x.code||'';$('ocCd').classList.toggle('hide',!x.code);
+  $('ocU').value=x.url;$('ocK').value=x.code||'';
+}
+async function loadChat(){
+  var r=await sb.from('member_links').select('url,code').eq('key','openchat').maybeSingle();
+  if(r.error||!r.data)return;
+  showChat(r.data);
+  if(ME.role==='owner'||ME.role==='admin')$('ocAdm').classList.remove('hide');
+}
+$('ocCp').onclick=async function(){var b=this;try{await navigator.clipboard.writeText($('ocC').textContent);b.textContent='복사했습니다'}catch(e){b.textContent='길게 눌러 복사해 주세요'}setTimeout(function(){b.textContent='복사'},2000)};
+$('ocS').onclick=async function(){
+  var u=$('ocU').value.trim(),k=$('ocK').value.trim(),m=$('ocM');
+  if(!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9\/_?=&-]+$/.test(u)){m.textContent='https://open.kakao.com/ 으로 시작하는 링크를 넣어 주세요.';return}
+  this.disabled=true;
+  var r=await sb.from('member_links').update({url:u,code:k||null}).eq('key','openchat').select('url,code').maybeSingle();
+  this.disabled=false;
+  if(r.error||!r.data){m.textContent='저장하지 못했습니다. 잠시 뒤 다시 해 주세요.';return}
+  showChat(r.data);m.textContent='저장했습니다.';
+};
 
 async function imgUpload(inp){
   var f=inp&&inp.files&&inp.files[0];
