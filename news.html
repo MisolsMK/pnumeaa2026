@@ -417,8 +417,8 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="crumb">홈 / <b>공지·동문소식</b></div>
     <h1>공지·동문소식</h1>
-    <p class="pd">공식 소식과 동문 근황, 경조사와 자유게시판, 지역 모임까지 한곳에서 보실 수 있습니다.</p>
-    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#mnews" data-pane="mnews" class="" onclick="showPane('mnews',this);return false;">학부·기계 뉴스</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 <span class="lkx">🔒</span></a><a href="#free" data-pane="free" class="" onclick="showPane('free',this);return false;">자유게시판 <span class="lkx">🔒</span></a><a href="#region" data-pane="region" class="" onclick="showPane('region',this);return false;">지역 모임</a></div>
+    <p class="pd">공식 소식과 동문 근황, 경조사와 자유게시판, 지역 모임과 소모임까지 한곳에서 보실 수 있습니다.</p>
+    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#mnews" data-pane="mnews" class="" onclick="showPane('mnews',this);return false;">학부·기계 뉴스</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 <span class="lkx">🔒</span></a><a href="#free" data-pane="free" class="" onclick="showPane('free',this);return false;">자유게시판 <span class="lkx">🔒</span></a><a href="#region" data-pane="region" class="" onclick="showPane('region',this);return false;">지역 모임</a><a href="#club" data-pane="club" class="" onclick="showPane('club',this);return false;">소모임</a></div>
   </div>
 </section>
 <style>
@@ -522,6 +522,12 @@ footer a:hover{color:#fff}
   <section class="pane" id="region">
     <div class="pane-head"><h2 class="sec-title">지역 모임</h2><p class="sec-desc">사는 곳, 일하는 곳 가까이에서 만나는 동문 모임입니다. 지역을 골라 일정과 이야기를 보세요.</p></div>
     <div data-region></div>
+  </section>
+
+  <!-- 소모임 -->
+  <section class="pane" id="club">
+    <div class="pane-head"><h2 class="sec-title">소모임</h2><p class="sec-desc">산과 골프, 같은 학번으로 이어진 동문들의 모임입니다. 만들고 싶은 모임이 있으면 사무국(<span style="white-space:nowrap">051-510-1463</span>)으로 알려 주세요.</p></div>
+    <div data-region="club"></div>
   </section>
 
 </div>

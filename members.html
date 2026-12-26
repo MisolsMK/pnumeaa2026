@@ -533,6 +533,7 @@ footer a:hover{color:#fff}
     <button data-tab="free">💬 자유게시판</button>
     <button data-tab="cong">🎊 경조사 소식</button>
     <button data-tab="region">📍 지역 모임</button>
+    <button data-tab="club">⛰ 소모임</button>
   </div>
 
   <div class="mb-pane on" id="pane-dir">
@@ -577,6 +578,7 @@ footer a:hover{color:#fff}
   </div>
 
   <div class="mb-pane" id="pane-region"><div class="mb-card" data-region></div></div>
+  <div class="mb-pane" id="pane-club"><div class="mb-card" data-region="club"></div></div>
 </div>
 
 <dialog id="fcDlg" aria-labelledby="fcN"><img id="fcI" alt=""><p id="fcN"></p><button class="btn btn-line btn-sm" type="button" id="fcX">닫기</button></dialog>
@@ -616,7 +618,7 @@ async function boot(){
   if(!p.show_in_directory){$("nudge").classList.remove("hide");$("nudgeT").textContent="아직 명부에 공개하지 않으셨습니다. 공개하면 다른 동문이 찾아올 수 있습니다."}
   else if(!p.photo_path){$("nudge").classList.remove("hide");$("nudgeT").textContent="본인 사진과 홈페이지 링크를 올리면 동문이 더 쉽게 알아봅니다."}
   else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
-  if(/^#(hi|free|cong|region)$/.test(location.hash))document.querySelector("[data-tab="+location.hash.slice(1)+"]").click();
+  if(/^#(hi|free|cong|region|club)$/.test(location.hash))document.querySelector("[data-tab="+location.hash.slice(1)+"]").click();
 }
 
 

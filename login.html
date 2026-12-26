@@ -725,7 +725,7 @@ function renderStatus(p){
 async function loadAdmin(){
   $('adminPanel').classList.remove('hide');
   loadInbox();loadAi();loadPop();loadOc();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="members.html#club">소모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
