@@ -58,7 +58,7 @@ async function plate(cv){
 }
 function drawPlate(){
   var w=el('section','mh-p'),c=el('canvas'),r=el('div'),m=el('p','cm');m.setAttribute('role','status');
-  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 1000번부터 가입을 승인받은 순서로 이어집니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
+  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 1번부터 가입을 승인받은 순서로 드립니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
     el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);plate(c);return w}
 
 /* ---------- 틀 ---------- */
