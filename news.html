@@ -360,7 +360,7 @@ footer a:hover{color:#fff}
 }
 </style>
 <style>.post.open p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}</style>
-<style>@media(min-width:1025px) and (max-width:1240px){.hd{gap:14px}.brand .nm>span{display:none}nav.gnb a{font-size:14px;padding:10px 7px}}</style>
+<style>@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 <style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 </head>
 <body data-page="news.html">
@@ -385,6 +385,7 @@ footer a:hover{color:#fff}
       <a class="" href="events.html">행사·갤러리</a>
       <a class="" href="support.html">장학·후원</a>
       <a class="" href="members.html">회원 마당 <span class="lk">●</span></a>
+      <a class="" href="mech.html">통합기계관 <span class="lk">●</span></a>
       <a class="" href="fee.html">회비 안내</a>
       <a class="" href="together.html">참여하기</a>
       </nav>
@@ -403,6 +404,7 @@ footer a:hover{color:#fff}
     <a class="m" href="events.html" >행사·갤러리</a>
     <a class="m" href="support.html" >장학·후원</a>
     <a class="m" href="members.html" >회원 마당 <small>회원 전용</small></a>
+    <a class="m" href="mech.html">통합기계관 <small>회원 전용</small></a>
     <a class="m" href="fee.html" >회비 안내</a>
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
     <div class="auth">
@@ -564,6 +566,7 @@ footer a:hover{color:#fff}
           <li><a href="#" onclick="openLogin(event)">로그인</a></li>
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
+          <li><a href="mech.html">통합기계관 (회원 전용)</a></li>
           <li><a href="support.html">장학·후원</a></li>
           <li><a href="hall.html">명예의 전당</a></li>
         </ul>
@@ -684,6 +687,7 @@ get('posts?category=eq.news&select=title,source,link_url,body,image_url,publishe
 }).catch(function(){});
 })();
 </script>
+<script src="assets/media.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -710,7 +714,7 @@ var BP={cong:0,free:0},BN=100;
 function be(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 async function board(cat){
   var ul=document.getElementById(cat+'B'),more=document.getElementById(cat+'M'),f=BP[cat]*BN;
-  var r=await sb.from('member_posts').select('id,title,body,image_url,author_name,author_cohort,created_at').eq('category',cat).order('created_at',{ascending:false}).range(f,f+BN-1);
+  var r=await sb.from('member_posts').select('id,title,body,image_url,image_path,author_name,author_cohort,created_at').eq('category',cat).order('created_at',{ascending:false}).range(f,f+BN-1);
   document.getElementById(cat+'L').hidden=true;document.getElementById(cat+'L').style.display='none';document.getElementById(cat+'W').hidden=false;ul.hidden=false;
   if(r.error){ul.textContent='';ul.appendChild(be('li',null,'글을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.')).style.padding='20px 22px';return}
   if(!f)ul.textContent='';
@@ -720,8 +724,8 @@ async function board(cat){
     a.appendChild(be('span','pin b',g?g[1]:cat==='cong'?'경조사':'이야기'));a.appendChild(be('h5',null,g?p.title.slice(g[0].length):p.title));
     var m=be('span','meta');m.appendChild(be('span',null,(p.author_name||'동문')+(p.author_cohort?' '+p.author_cohort:'')));m.appendChild(be('span',null,new Date(p.created_at).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}).replace(/-/g,'.')));a.appendChild(m);
     a.onclick=function(e){e.preventDefault();a.setAttribute('aria-expanded',String(li.classList.toggle('open')))};li.appendChild(a);
-    var bd=be('div','bd',p.body||(p.image_url?'':'내용이 없습니다.'));if(p.image_url){var im=be('img');im.src=p.image_url;im.loading='lazy';im.alt=p.title;bd.appendChild(im)}li.appendChild(bd);ul.appendChild(li)});
-  more.hidden=r.data.length<BN;more.onclick=function(){BP[cat]++;board(cat)};
+    var bd=be('div','bd',p.body||(p.image_url||p.image_path?'':'내용이 없습니다.'));if(p.image_url||p.image_path){var im=be('img');if(p.image_path)im.setAttribute('data-mm',p.image_path);else im.src=p.image_url;im.loading='lazy';im.alt=p.title;bd.appendChild(im)}li.appendChild(bd);ul.appendChild(li)});
+  MM.paint(sb,ul);more.hidden=r.data.length<BN;more.onclick=function(){BP[cat]++;board(cat)};
 }
 function locks(h,p){['cong','free'].forEach(function(c){var L=document.getElementById(c+'L');L.querySelector('h3').textContent=h;L.querySelector('p').textContent=p;L.querySelector('.cta').innerHTML='<a class="btn btn-brass" href="login.html">마이페이지</a>'})}
 async function init(){

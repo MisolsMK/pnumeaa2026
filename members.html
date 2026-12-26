@@ -359,7 +359,7 @@ footer a:hover{color:#fff}
   .band{padding:28px 24px}
 }
 </style>
-<style>@media(min-width:1025px) and (max-width:1240px){.hd{gap:14px}.brand .nm>span{display:none}nav.gnb a{font-size:14px;padding:10px 7px}}</style>
+<style>@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 <style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 </head>
 <body data-page="members.html">
@@ -384,6 +384,7 @@ footer a:hover{color:#fff}
       <a class="" href="events.html">행사·갤러리</a>
       <a class="" href="support.html">장학·후원</a>
       <a class="on" href="members.html">회원 마당 <span class="lk">●</span></a>
+      <a class="" href="mech.html">통합기계관 <span class="lk">●</span></a>
       <a class="" href="fee.html">회비 안내</a>
       <a class="" href="together.html">참여하기</a>
       </nav>
@@ -402,6 +403,7 @@ footer a:hover{color:#fff}
     <a class="m" href="events.html" >행사·갤러리</a>
     <a class="m" href="support.html" >장학·후원</a>
     <a class="m on" href="members.html" >회원 마당 <small>회원 전용</small></a>
+    <a class="m" href="mech.html">통합기계관 <small>회원 전용</small></a>
     <a class="m" href="fee.html" >회비 안내</a>
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
     <div class="auth">
@@ -519,7 +521,7 @@ footer a:hover{color:#fff}
   </div>
   <section class="oc hide" id="oc" aria-labelledby="ocH">
     <div class="oc-m">
-      <div class="oc-t"><h4 id="ocH">기계동문회 오픈채팅방</h4><p>대화명은 '학번 이름 지역'으로 적어 주십시오. 교직원은 '교직원 이름'으로 적습니다.</p><p class="cd hide" id="ocCd">참여코드<b id="ocC"></b><button type="button" id="ocCp">복사</button></p></div>
+      <div class="oc-t"><h4 id="ocH">기계동문회 오픈채팅방</h4><p>대화명은 '학번 이름 지역'으로 적어 주십시오. 교직원은 '교수 홍길동', '조교 김철수'처럼 직함과 이름을 적습니다.</p><p class="cd hide" id="ocCd">참여코드<b id="ocC"></b><button type="button" id="ocCp">복사</button></p></div>
       <a class="btn btn-brass" id="ocGo" target="_blank" rel="noopener noreferrer">오픈채팅방 들어가기</a>
     </div>
     <details class="hide" id="ocAdm"><summary>운영자: 링크와 참여코드 고치기</summary>
@@ -583,6 +585,7 @@ footer a:hover{color:#fff}
 
 <dialog id="fcDlg" aria-labelledby="fcN"><img id="fcI" alt=""><p id="fcN"></p><button class="btn btn-line btn-sm" type="button" id="fcX">닫기</button></dialog>
 <dialog id="hiDlg" aria-labelledby="hiT"><h3 id="hiT"></h3><p id="hiP"></p><textarea id="hiM" rows="5" maxlength="500" aria-label="인사말"></textarea><label><input type="checkbox" id="hiS"> <span id="hiSL"></span></label><p id="hiE" role="alert"></p><div class="ac"><button class="btn btn-line btn-sm" id="hiX" type="button">닫기</button><button class="btn btn-brass btn-sm" id="hiGo" type="button">보내기</button></div></dialog>
+<script src="assets/media.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -649,17 +652,7 @@ $('ocS').onclick=async function(){
 async function imgUpload(inp){
   var f=inp&&inp.files&&inp.files[0];
   if(!f)return null;
-  if(!/^image\//.test(f.type))throw new Error('이미지 파일만 올릴 수 있습니다');
-  var bmp=await createImageBitmap(f);
-  var s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
-  var w=Math.round(bmp.width*s),h=Math.round(bmp.height*s);
-  var c=document.createElement('canvas');c.width=w;c.height=h;
-  c.getContext('2d').drawImage(bmp,0,0,w,h);
-  var blob=await new Promise(function(r){c.toBlob(r,'image/jpeg',0.85)});
-  var path=(window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2))+'.jpg';
-  var up=await sb.storage.from('post-images').upload(path,blob,{contentType:'image/jpeg'});
-  if(up.error)throw new Error('사진 업로드 실패: '+up.error.message);
-  return sb.storage.from('post-images').getPublicUrl(path).data.publicUrl;
+  return MM.put(sb,ME.id,await MM.shrink(f));
 }
 var DIR=[],PU={},SF=false;
 function lks(x){var L=[['홈페이지',x.homepage],['SNS',x.link_sns],['링크',x.link_etc]].filter(function(l){return /^https?:\/\/[^\s"'<>]+$/i.test(l[1]||'')});
@@ -717,11 +710,12 @@ $('hiGo').onclick=async function(){
 async function loadHi(){
   var r=await sb.rpc('my_greetings_v2');
   if(r.error){$('hiIn').innerHTML='<div class="mb-empty">인사함을 불러오지 못했습니다.</div>';return}
+  var tp={},tr=await sb.rpc('my_greeting_topics');(tr.data||[]).forEach(function(z){tp[z.id]=z.topic});
   var d=r.data||[],I=d.filter(function(x){return x.direction==='in'}),O=d.filter(function(x){return x.direction==='out'}),n=I.filter(function(x){return x.status==='pending'}).length;
   $('hiN').textContent=n;$('hiN').classList.toggle('hide',!n);
   var row=function(x){var inn=x.direction==='in',jb=[x.other_company,x.other_title].filter(Boolean).join(' · ');
     var st=x.status==='pending'?(inn?'':'답을 기다리고 있습니다.'):x.status==='accepted'?'':(inn?'정중히 사양했습니다.':'이번에는 연결되지 않았습니다.');
-    return '<div class="hi"><div class="hw"><b>'+esc(x.other_name)+'</b> '+esc(x.other_cohort||'')+(jb?' · '+esc(jb):'')+' · '+fd(x.created_at)+'</div><div class="ms">'+esc(x.message)+'</div>'+
+    return '<div class="hi"><div class="hw"><b>'+esc(x.other_name)+'</b> '+esc(x.other_cohort||'')+(jb?' · '+esc(jb):'')+' · '+fd(x.created_at)+(tp[x.id]?' · <b>'+esc(tp[x.id])+'</b>':'')+'</div><div class="ms">'+esc(x.message)+'</div>'+
       (x.status==='accepted'?'<div class="rp"><b>'+(inn?'내 답':esc(x.other_name)+(x.other_kind==='staff'?'님의 답':' 동문의 답'))+'</b>\n'+esc(x.reply||'반갑습니다.')+'</div>':'')+
       (x.other_phone?'<div>전화번호 <a class="tel" href="tel:'+esc(String(x.other_phone).replace(/[^0-9+]/g,''))+'">'+esc(x.other_phone)+'</a></div>':'')+(x.other_email&&/^[^\s@"'<>]+@[^\s@"'<>]+$/.test(x.other_email)?'<div>이메일 <a class="tel" href="mailto:'+esc(x.other_email)+'">'+esc(x.other_email)+'</a></div>':'')+(st?'<div class="st">'+st+'</div>':'')+
       (inn&&x.status==='pending'?'<div class="ac"><button class="btn btn-brass btn-sm" data-ok="'+x.id+'" data-nm="'+esc(x.other_name).replace(/"/g,'&quot;')+'" data-sf="'+(x.other_kind==='staff'?1:'')+'">답하기</button><button class="btn btn-line btn-sm" data-no="'+x.id+'">사양하기</button></div>':
@@ -742,11 +736,11 @@ async function loadPosts(cat,append){
   if(!append&&!rows.length){box.innerHTML='<div class="mb-empty">'+(cat==='free'?'첫 번째 글을 남겨보세요':'등록된 경조사 소식이 없습니다')+'</div>';return}
   var html=rows.map(function(x){
     var mine=ME&&(x.author_id===ME.id||ME.role==='admin'||ME.role==='owner');
-    var media=x.image_url?'<img src="'+esc(x.image_url)+'" loading="lazy" style="max-width:100%;max-height:480px;border-radius:10px;margin-top:9px;display:block">':'';
-    return '<div class="mb-row" data-open><div class="l1"><b>'+(x.image_url?'📷 ':'')+esc(x.title)+'</b>'+
+    var media=(x.image_path||x.image_url)?'<img '+(x.image_path?'data-mm':'src')+'="'+esc(x.image_path||x.image_url)+'" alt="" loading="lazy" style="max-width:100%;max-height:480px;border-radius:10px;margin-top:9px;display:block">':'';
+    return '<div class="mb-row" data-open><div class="l1"><b>'+(x.image_path||x.image_url?'📷 ':'')+esc(x.title)+'</b>'+
       '<span class="meta">'+esc(x.author_name)+' '+esc(x.author_cohort||'')+' · '+fd(x.created_at)+
-      (mine?' · <button class="del" data-del="'+x.id+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
-      ((x.body||x.image_url)?'<div class="bd">'+(x.body?esc(x.body):'')+media+'</div>':'')+'</div>';
+      (mine?' · <button class="del" data-del="'+x.id+'" data-ph="'+esc(x.image_path||'')+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
+      ((x.body||x.image_path||x.image_url)?'<div class="bd">'+(x.body?esc(x.body):'')+media+'</div>':'')+'</div>';
   }).join('');
   var more=rows.length===PSZ?'<div class="mb-more"><button data-more="'+cat+'">이전 글 더 보기</button></div>':'';
   if(append){
@@ -756,6 +750,7 @@ async function loadPosts(cat,append){
   }else{
     box.innerHTML='<div class="mb-list">'+html+'</div>'+more;
   }
+  MM.paint(sb,box);
   box.querySelectorAll('.mb-row').forEach(function(rw){
     rw.onclick=function(e){if(e.target.closest('button'))return;rw.classList.toggle('open')};
   });
@@ -764,6 +759,7 @@ async function loadPosts(cat,append){
       if(!confirm('이 글을 삭제할까요?'))return;
       var rr=await sb.from('member_posts').delete().eq('id',b.getAttribute('data-del'));
       if(rr.error){alert('삭제 실패: '+rr.error.message);return}
+      await MM.drop(sb,b.getAttribute('data-ph'));
       loadPosts(b.getAttribute('data-cat'));
     };
   });
@@ -790,8 +786,8 @@ document.querySelectorAll('[data-write]').forEach(function(b){
     try{ if($(cat+'Img')&&$(cat+'Img').files.length){msg.style.color='#7A8794';msg.textContent='사진 올리는 중…';imgUrl=await imgUpload($(cat+'Img'));} }
     catch(e){msg.style.color='#B33';msg.textContent=e.message;return}
     msg.style.color='#B33';msg.textContent='';
-    var r=await sb.from('member_posts').insert({category:cat,title:t,body:bd||null,author_id:ME.id,image_url:imgUrl});
-    if(r.error){msg.textContent='등록 실패: '+r.error.message;return}
+    var r=await sb.from('member_posts').insert({category:cat,title:t,body:bd||null,author_id:ME.id,image_path:imgUrl});
+    if(r.error){await MM.drop(sb,imgUrl);msg.textContent='등록 실패: '+r.error.message;return}
     $(cat+'Title').value='';$(cat+'Body').value='';if($(cat+'Img'))$(cat+'Img').value='';
     loadPosts(cat);
   };
@@ -836,6 +832,7 @@ boot();
           <li><a href="#" onclick="openLogin(event)">로그인</a></li>
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
+          <li><a href="mech.html">통합기계관 (회원 전용)</a></li>
           <li><a href="support.html">장학·후원</a></li>
           <li><a href="hall.html">명예의 전당</a></li>
         </ul>

@@ -359,7 +359,7 @@ footer a:hover{color:#fff}
   .band{padding:28px 24px}
 }
 </style>
-<style>@media(min-width:1025px) and (max-width:1240px){.hd{gap:14px}.brand .nm>span{display:none}nav.gnb a{font-size:14px;padding:10px 7px}}</style>
+<style>@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 <style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 </head>
 <body data-page="privacy.html">
@@ -384,6 +384,7 @@ footer a:hover{color:#fff}
       <a class="" href="events.html">행사·갤러리</a>
       <a class="" href="support.html">장학·후원</a>
       <a class="" href="members.html">회원 마당 <span class="lk">●</span></a>
+      <a class="" href="mech.html">통합기계관 <span class="lk">●</span></a>
       <a class="" href="fee.html">회비 안내</a>
       <a class="" href="together.html">참여하기</a>
       </nav>
@@ -402,6 +403,7 @@ footer a:hover{color:#fff}
     <a class="m" href="events.html" >행사·갤러리</a>
     <a class="m" href="support.html" >장학·후원</a>
     <a class="m" href="members.html" >회원 마당 <small>회원 전용</small></a>
+    <a class="m" href="mech.html">통합기계관 <small>회원 전용</small></a>
     <a class="m" href="fee.html" >회비 안내</a>
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
     <div class="auth">
@@ -436,13 +438,14 @@ footer a:hover{color:#fff}
         <tr><td><b>필수</b></td><td>카카오 계정 정보(이메일, 닉네임), 성명(실명), 구분(동문·교직원), 학번·기수(교직원은 직함)</td><td>회원 식별, 동문·교직원 여부 확인(가입 승인), 공지 전달</td></tr>
         <tr><td><b>선택</b></td><td>연락처(전화번호), 연락 이메일, 현재 소속, 직함, 경력 소개, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일, 본인 사진, 홈페이지·SNS 등 링크, 카카오 프로필 사진</td><td>가입 승인 확인, 동문 명부(공개 동의자에 한함), 동문 교류</td></tr>
         <tr><td><b>인사 건네기</b></td><td>인사말과 답장, 연락처 전달 여부, 보낸 일시</td><td>회원 사이의 인사 전달. 받는 동문에게 보낸 동문의 성명·기수·소속·직함이 함께 전달되며, 연락처(전화번호·연락 이메일)는 본인이 고른 때에만 상대에게 표시. 주고받은 회원이 지우면 바로 파기</td></tr>
+        <tr><td><b>통합기계관</b></td><td>명판 번호(승인 순번)와 승인 일시, 회원이 올린 장비 정보·현장 노트·제보 내용과 사진, 장비 문의</td><td>회원 사이의 장비·경험 공유. 승인 회원에게만 표시. 올린 분의 성명과 학번(교직원은 직함)이 장비와 현장 노트에 함께 표시되며, 이름을 숨긴 현장 노트는 검토하는 운영자에게만 이름을 표시. 본인이 지우거나 탈퇴하면 파기(등록된 제보는 제보자 정보만 파기)</td></tr>
         <tr><td><b>행사 기록</b></td><td>행사 사진(참석자가 찍힌 사진 포함)</td><td>동문회 활동 기록과 소개. 본인이 요청하면 지체 없이 삭제</td></tr>
         <tr><td><b>제보·신청</b></td><td>성명, 학번, 연락처, 작성 내용 (참여하기 화면에서 동의한 경우)</td><td>소식·기업 소개·기별 연락 담당·사업 참여·경조사 접수 확인과 회신. 처리가 끝나면 지체 없이 파기</td></tr>
         <tr><td><b>굿즈 신청</b></td><td>성명, 학번(선택), 연락처, 택배를 고른 경우 주소, 신청 내용</td><td>입금 안내와 굿즈 전달. 전달과 정산이 끝나면 지체 없이 파기</td></tr>
         <tr><td><b>설문</b></td><td>무기명 응답 (행사·시기·요일·지역·참가비·학번대·의견)</td><td>행사 계획 수립. 개인을 식별하는 정보는 받지 않음</td></tr>
         <tr><td><b>자동 수집</b></td><td>접속 기록(IP, 일시), 쿠키, 서비스 이용 기록</td><td>서비스 운영·보안, 부정 이용 방지</td></tr>
       </table>
-      <p>수집 방법: 홈페이지 회원가입 화면, 마이페이지 정보 수정, 행사 신청 화면, 참여하기 화면, 굿즈 신청 화면.</p>
+      <p>수집 방법: 홈페이지 회원가입 화면, 마이페이지 정보 수정, 행사 신청 화면, 참여하기 화면, 통합기계관 화면, 굿즈 신청 화면.</p>
 
       <h3>제2조 (개인정보의 처리 목적)</h3>
       <ol>
@@ -547,6 +550,7 @@ footer a:hover{color:#fff}
           <li><a href="#" onclick="openLogin(event)">로그인</a></li>
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
+          <li><a href="mech.html">통합기계관 (회원 전용)</a></li>
           <li><a href="support.html">장학·후원</a></li>
           <li><a href="hall.html">명예의 전당</a></li>
         </ul>

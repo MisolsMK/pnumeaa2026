@@ -1,0 +1,173 @@
+// 통합기계관(회원 전용). 이 파일은 누구나 열 수 있으므로 회원 자료나 주소를 적지 않습니다.
+// 로그인하지 않았거나 승인 전이면 자료를 요청하지 않습니다. 서버도 승인 회원에게만 답합니다.
+(function(){
+var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('[data-mech]');if(!H)return;
+var sb=null,ME=null,ADM=false,D={eq:[],nt:[],wk:[]},F={},CUR='';
+var RG=['서울','경기·인천','부산','울산·경남','대구·경북','대전·충청','광주·전라','강원·제주','해외'];
+var CAT=['가공','측정','시험','해석·소프트웨어','기타'],MODE=['대여','위탁 가공','시험 대행','견학'];
+var STG=['설계','제작·가공','조립·시공','시험·검증','운전·정비','관리·소통'];
+var IND=['자동차·모빌리티','조선·해양','에너지·발전','기계·설비','로봇·자동화','반도체·전자','소재·부품','항공·우주·방산','의료기기·바이오','IT·AI','건설·플랜트','교육·연구','공공기관','기타'];
+var THM=['조선·해양','자동차·철도','항공·우주·방산','에너지·발전','건설·플랜트','기계·로봇','반도체·전자','의료·바이오','생활·기타'];
+var SD=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
+var ROOM={equipment:['장비 품앗이','동문 회사의 가공·측정·시험 장비를 서로 빌리고 맡깁니다.','영국 대학들이 연구 장비를 한곳에서 찾게 모은 equipment.data(2013)'],
+  notes:['현장 노트','현장에서 겪은 문제와 배운 점을 정해진 틀로 남깁니다.','일본 JST 실패지식 데이터베이스(2003), 미국 NASA 교훈 시스템'],
+  works:['우리가 만든 것들','동문이 참여한 기계, 설비, 제품을 연대와 지역으로 모읍니다.','미국기계학회(ASME)의 기계공학 기념물 제도(1971)']};
+
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function btn(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function lnk(c,x,h){var a=el('a',c,x);a.href=h;return a}
+function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i])p.appendChild(arguments[i]);return p}
+function inp(type,v,max,ph){var n=type==='area'?el('textarea'):el('input');if(type!=='area')n.type=type;if(max)n.maxLength=max;if(v!=null)n.value=v;if(ph)n.placeholder=ph;return n}
+function sel(o,v,first){var n=el('select');if(first!=null){var z=el('option',null,first);z.value='';n.appendChild(z)}o.forEach(function(x){var q=el('option',null,x);q.value=x;n.appendChild(q)});n.value=v||(first!=null?'':o[0]);return n}
+function fld(l,n,hint){var L=el('label','cf');add(L,el('span',null,l),n,hint&&el('small',null,hint));return L}
+function chk(t,on){var L=el('label','ck'),i=el('input');i.type='checkbox';i.checked=!!on;add(L,i,el('span',null,t));L.i=i;return L}
+function say(m,t,ok){m.textContent=t;m.className='cm'+(ok?' ok':'')}
+function err(e){return (e&&e.message)||'처리하지 못했습니다. 잠시 뒤 다시 시도해 주세요.'}
+function val(n){return n.value.trim()||null}
+function pic(path,alt){var i=el('img','ph');i.setAttribute('data-mm',path);i.alt=alt;i.loading='lazy';return i}
+function signed(){try{return Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})}catch(e){return false}}
+function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)})}
+
+/* ---------- 문 앞 ---------- */
+function gate(title,text,label){H.textContent='';var g=el('div','mh-g'),c=el('div','ca');
+  add(c,lnk('btn btn-brass',label||'로그인','login.html'),label?null:lnk('btn btn-line','가입 안내','join.html'));
+  add(g,el('h2',null,title),el('p',null,text),c);H.appendChild(g);
+  var l=el('ul','mh-r');add(l,room('명판 회원증','승인 순서대로 번호가 새겨진 내 명판을 받습니다.'));Object.keys(ROOM).forEach(function(k){l.appendChild(room(ROOM[k][0],ROOM[k][1]))});H.appendChild(l)}
+function room(n,t){return add(el('li'),el('b',null,n),el('span',null,t))}
+
+/* ---------- 1단계: 명판 ---------- */
+function model(p){if(p.kind==='staff'&&p.staff_title)return ['직함',p.staff_title];var m=String(p.cohort||'').match(/\d{2,4}/);return ['형식',m?'ME-'+m[0].slice(-2):'ME']}
+async function plate(cv){
+  var p=ME,no=String(p.member_no).padStart(4,'0'),d=new Date(new Date(p.approved_at).getTime()+9*36e5),W=1200,Q=675,x=cv.getContext('2d'),mo=model(p);
+  try{await Promise.all([document.fonts.load('700 60px "Noto Serif KR"',p.name+mo[1]+'부산대학교기계동문회'),document.fonts.load('700 30px "Pretendard Variable"','제조번호성명승인형식직함0123456789ME-')])}catch(e){}
+  cv.width=W;cv.height=Q;var g=x.createLinearGradient(0,0,W,Q);[[0,'#D9AE68'],[.3,'#EBCB92'],[.52,'#C9994C'],[.75,'#E3BD7E'],[1,'#B98739']].forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.fillRect(0,0,W,Q);
+  // 결 가공 자국
+  for(var y=0,s=7;y<Q;y+=2){s=(s*16807)%2147483647;x.fillStyle=(s%2?'rgba(255,255,255,':'rgba(70,40,0,')+(s%100)/1800+')';x.fillRect(0,y,W,1)}
+  var INK='#2A1C08';x.strokeStyle=INK;x.lineWidth=5;x.strokeRect(34,34,W-68,Q-68);x.lineWidth=1.5;x.strokeRect(46,46,W-92,Q-92);
+  [[80,80],[W-80,80],[80,Q-80],[W-80,Q-80]].forEach(function(c,i){var r=x.createRadialGradient(c[0]-6,c[1]-7,2,c[0],c[1],20);r.addColorStop(0,'#FFF3D6');r.addColorStop(.55,'#B98A42');r.addColorStop(1,'#5F4216');x.fillStyle=r;x.beginPath();x.arc(c[0],c[1],19,0,7);x.fill();x.strokeStyle='rgba(42,28,8,.75)';x.lineWidth=4;var a=.5+i*.8;x.beginPath();x.moveTo(c[0]-11*Math.cos(a),c[1]-11*Math.sin(a));x.lineTo(c[0]+11*Math.cos(a),c[1]+11*Math.sin(a));x.stroke()});
+  function t(s,X,Y,f,al,max){x.font=f;x.textAlign=al||'left';x.fillStyle='rgba(255,246,222,.55)';x.fillText(s,X+1.5,Y+2,max);x.fillStyle=INK;x.fillText(s,X,Y,max)}
+  var SE='"Noto Serif KR",serif',SA='"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif';
+  t('부산대학교 기계동문회',W/2,118,'700 46px '+SE,'center');t('PUSAN NATIONAL UNIVERSITY  MECHANICAL ENGINEERING',W/2,160,'600 23px '+SA,'center');
+  x.strokeStyle=INK;x.lineWidth=2.5;x.beginPath();x.moveTo(120,196);x.lineTo(W-120,196);x.stroke();
+  function cell(l,v,X,Y,w,f){x.lineWidth=1.8;x.strokeStyle=INK;x.strokeRect(X,Y,w,176);t(l,X+22,Y+40,'700 24px '+SA);t(v,X+22,Y+128,f,'left',w-44)}
+  cell('성명',p.name,120,226,560,'700 72px '+SE);cell(mo[0],mo[1],680,226,400,'700 64px '+SE);
+  cell('제조번호',no,120,402,560,'700 76px '+SA);cell('승인',d.getUTCFullYear()+'. '+(d.getUTCMonth()+1)+'.',680,402,400,'700 54px '+SA);
+  cv.setAttribute('role','img');cv.setAttribute('aria-label','내 명판. 성명 '+p.name+', '+mo[0]+' '+mo[1]+', 제조번호 '+no+', 승인 '+d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월');
+}
+function drawPlate(){
+  var w=el('section','mh-p'),c=el('canvas'),r=el('div'),m=el('p','cm');m.setAttribute('role','status');
+  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 가입을 승인받은 순서입니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
+    el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);plate(c);return w}
+
+/* ---------- 틀 ---------- */
+var BODY,TABS;
+function shell(){
+  H.textContent='';if(ME.member_no)H.appendChild(drawPlate());
+  TABS=el('div','mh-t');TABS.setAttribute('role','group');TABS.setAttribute('aria-label','방 고르기');BODY=el('div','mh-b');add(H,TABS,BODY);
+}
+function waiting(){return D.nt.concat(D.wk).filter(function(x){return x.status==='review'})}
+function tabs(){TABS.textContent='';Object.keys(ROOM).concat(ADM?['review']:[]).forEach(function(k){var n=k==='review'?waiting().length:0,b=btn('',k==='review'?'검토 대기'+(n?' '+n:''):ROOM[k][0],function(){go(k)});b.setAttribute('aria-pressed',String(k===CUR));TABS.appendChild(b)})}
+function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();({equipment:eqRoom,notes:ntRoom,works:wkRoom,review:rvRoom})[k]()}
+async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[]}}
+async function again(){await load();go(CUR)}
+function head(k,label,f){BODY.textContent='';var h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM[k][0]),el('p',null,ROOM[k][1]));add(h,l,btn('btn btn-brass',label,function(){f(fb)}));add(BODY,h,fb);return fb}
+function foot(k){BODY.appendChild(el('p','src','어디서 배웠나: '+ROOM[k][2]))}
+function filt(key,defs,draw){F[key]=F[key]||{};var w=el('div','mh-f');defs.forEach(function(d){var s=sel(d[1],F[key][d[0]],d[2]);s.setAttribute('aria-label',d[2]);s.onchange=function(){F[key][d[0]]=s.value;draw()};w.appendChild(s)});return w}
+function none(t){return el('p','no',t)}
+function st(x){return x.status==='review'?el('span','tag w','검토 중'):x.status==='returned'?el('span','tag r','돌려받음'):x.status==='paused'?el('span','tag w','쉬는 중'):null}
+function para(l,t){if(!t)return null;var d=el('div','pa');add(d,el('b',null,l),el('p',null,t));return d}
+function own(x,table,edit,img){var c=el('div','ow');if(x.mine)c.appendChild(btn('txb','고치기',edit));if(x.mine||ADM)c.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」을(를) 지울까요? 되돌릴 수 없습니다.'))return;var r=await sb.from(table).delete().eq('id',x.id).select('id');if(r.error||!r.data.length){alert(r.error?err(r.error):'지우지 못했습니다.');return}if(img)await MM.drop(sb,img);again()}));return c.childNodes.length?c:null}
+// 저장: 새 사진을 올리고, 저장에 실패하면 새 사진을, 성공하면 옛 사진을 지운다
+async function save(table,x,row,file,col,s,m,done){s.disabled=true;say(m,'올리는 중입니다.',1);var up=null;
+  try{if(file&&file.files[0]){up=await MM.put(sb,ME.id,await MM.shrink(file.files[0]));row[col]=up}
+    var r=x?await sb.from(table).update(row).eq('id',x.id).select('id'):await sb.from(table).insert(row).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('저장하지 못했습니다.');
+    if(up&&x&&x[col])await MM.drop(sb,x[col]);await again();if(done){var n=el('p','cm ok',done);n.setAttribute('role','status');BODY.insertBefore(n,BODY.children[1])}}
+  catch(e){if(up)await MM.drop(sb,up);s.disabled=false;say(m,/row-level|check constraint/.test(err(e))?'적은 내용을 다시 확인해 주세요.':err(e))}}
+function box(fb,title,parts,ok,run){fb.textContent='';var b=el('div','bx'),m=el('p','cm'),a=el('div','ca'),s=btn('btn btn-brass',ok,function(){run(s,m)});m.setAttribute('role','status');add(a,s,btn('btn btn-line','닫기',function(){fb.textContent=''}));b.appendChild(el('h3',null,title));parts.forEach(function(p){if(p)b.appendChild(p)});add(b,a,m);fb.appendChild(b);b.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function two(){var w=el('div','c2');[].forEach.call(arguments,function(n){w.appendChild(n)});return w}
+function photo(x,col){var f=inp('file');f.accept='image/*';f.L=fld(x&&x[col]?'사진 바꾸기 (선택)':'사진 1장 (선택)',f,'직접 찍었거나 써도 된다고 허락받은 사진만 올려 주세요.');return f}
+
+/* ---------- 2단계: 장비 품앗이 ---------- */
+function eqRoom(){
+  var fb=head('equipment','내 장비 올리기',function(h){eqForm(h)}),L=el('div','mh-c');
+  if(D.eq.length)BODY.appendChild(filt('eq',[['c',CAT,'모든 분류'],['r',RG,'모든 지역'],['m',MODE,'모든 방식']],draw));add(BODY,L);foot('equipment');draw();
+  function draw(){var f=F.eq||{};L.textContent='';var a=D.eq.filter(function(x){return (!f.c||x.category===f.c)&&(!f.r||x.region===f.r)&&(!f.m||x.modes.indexOf(f.m)>-1)});
+    if(!a.length)L.appendChild(none(D.eq.length?'조건에 맞는 장비가 없습니다. 조건을 줄여 보세요.':'아직 올라온 장비가 없습니다. 쓰지 않는 시간이 있는 장비를 먼저 올려 주세요.'));
+    a.forEach(function(x){var c=el('article','cd'),t=el('div','tg');if(x.photo_path)c.appendChild(pic(x.photo_path,x.title+' 사진'));add(t,el('span','tag',x.category));x.modes.forEach(function(m){t.appendChild(el('span','tag b',m))});add(t,st(x));
+      add(c,t,el('h3',null,x.title),x.spec&&el('p',null,x.spec),el('p','me',[x.org,x.region].filter(Boolean).join(' · ')),x.note&&el('p',null,x.note),el('p','me','올린 분: '+x.owner_name+(x.owner_cohort?' '+x.owner_cohort:'')));
+      if(x.mine){var w=own(x,'equipment',function(){eqForm(fb,x)},x.photo_path);w.insertBefore(btn('txb',x.status==='open'?'잠시 쉬기':'다시 열기',async function(){var r=await sb.from('equipment').update({status:x.status==='open'?'paused':'open'}).eq('id',x.id);if(r.error)alert(err(r.error));again()}),w.firstChild);c.appendChild(w)}
+      else{var h=el('div');add(c,x.status==='open'&&btn('btn btn-line','문의하기',function(){eqAsk(h,x)}),h,own(x,'equipment',null,x.photo_path))}
+      L.appendChild(c)});MM.paint(sb,L)}
+}
+function eqAsk(h,x){var t=inp('area','',500,'예) 가로 300mm 시편의 평면도를 재고 싶습니다. 2월 첫 주에 가능할지요.'),ct=[ME.phone,ME.contact_email].filter(Boolean).join(', '),k=ct?chk('내 연락처('+ct+')도 알려 줍니다'):el('p','me','연락처를 함께 알리려면 마이페이지에 전화번호나 연락 이메일을 먼저 적어 주세요.');
+  box(h,'문의하기',[fld('문의 내용',t),k,el('p','me','회원 마당의 인사함으로 전해집니다. 답도 인사함에서 보실 수 있습니다.')],'보내기',async function(s,m){if(t.value.trim().length<2){say(m,'문의 내용을 적어 주세요.');return}s.disabled=true;var r=await sb.rpc('ask_equipment',{p_equipment:x.id,p_message:t.value.trim(),p_share:!!(k.i&&k.i.checked)});if(r.error){s.disabled=false;say(m,err(r.error));return}
+    h.textContent='';var d=el('p','cm ok','보냈습니다. ');d.setAttribute('role','status');d.appendChild(lnk('','인사함 열기','members.html#hi'));h.appendChild(d)})}
+function eqForm(h,x){var o=x||{},t=inp('text',o.title,60,'예) 3차원 측정기'),c=sel(CAT,o.category),r=sel(RG,o.region||ME.region,'고르세요'),g=inp('text',x?o.org:ME.company,60),p=inp('text',o.spec,200,'예) 측정 범위 700×1000×600mm'),n=inp('area',o.note,500,'쓸 수 있는 시간, 비용, 준비할 것'),f=photo(o,'photo_path'),
+  M=MODE.map(function(m){return chk(m,(o.modes||[]).indexOf(m)>-1)}),mw=el('fieldset','ckf'),a1=chk('회사 장비라면 회사의 허락을 받았습니다.',!!x),a2=chk('안전 교육, 사용료, 보험은 장비 주인의 규정을 따르며, 동문회는 당사자 사이의 일에 책임지지 않는다는 것을 알고 있습니다.',!!x);
+  mw.appendChild(el('legend',null,'가능한 방식'));M.forEach(function(k){mw.appendChild(k)});
+  box(h,x?'장비 고치기':'내 장비 올리기',[fld('장비 이름',t),two(fld('분류',c),fld('지역',r)),fld('회사나 기관 (선택)',g),fld('사양 (선택)',p),mw,fld('알려 둘 것 (선택)',n),f.L,a1,a2,el('p','me','성함과 학번(직함)이 승인 회원에게 함께 보입니다.')],x?'저장':'올리기',function(s,m){
+    var md=MODE.filter(function(_,i){return M[i].i.checked});if(t.value.trim().length<2)return say(m,'장비 이름을 적어 주세요.');if(!r.value)return say(m,'지역을 골라 주세요.');if(!md.length)return say(m,'가능한 방식을 하나 이상 골라 주세요.');if(!a1.i.checked||!a2.i.checked)return say(m,'확인 사항 두 가지를 읽고 표시해 주세요.');
+    var row={title:t.value.trim(),category:c.value,region:r.value,org:val(g),spec:val(p),modes:md,note:val(n)};if(!x)row.agreed=true;save('equipment',x,row,f,'photo_path',s,m,x?'고쳤습니다.':'올렸습니다.')})}
+
+/* ---------- 3단계: 현장 노트 ---------- */
+function who(x){return x.author_name?x.author_name+(x.author_cohort?' '+x.author_cohort:''):x.industry+' 분야 회원'}
+function ntBody(x){var d=el('div','nb');add(d,para('상황',x.situation),para('원인',x.cause),para('배운 점',x.lesson),x.advice&&add(el('p','adv'),el('b',null,'다음에는 이렇게 '),document.createTextNode(x.advice)));return d}
+function ntRoom(){
+  var fb=head('notes','노트 쓰기',function(h){ntForm(h)}),L=el('div','mh-l'),V=D.nt.filter(function(x){return x.status==='published'||x.mine});
+  if(V.length)BODY.appendChild(filt('nt',[['s',STG,'모든 단계'],['i',IND,'모든 산업']],draw));add(BODY,L);foot('notes');draw();
+  function draw(){var f=F.nt||{};L.textContent='';var a=V.filter(function(x){return (!f.s||x.stage===f.s)&&(!f.i||x.industry===f.i)});
+    if(!a.length)L.appendChild(none(V.length?'조건에 맞는 노트가 없습니다. 조건을 줄여 보세요.':'아직 게시된 노트가 없습니다. 오래된 이야기일수록 편하게 나눌 수 있습니다. 첫 노트를 남겨 주세요.'));
+    a.forEach(function(x){var d=el('details','it'),s=el('summary'),t=el('div','tg');add(t,el('span','tag',x.stage),el('span','tag b',x.industry),el('span','tag b',x.era),st(x));add(s,t,el('h3',null,x.title),el('span','me',who(x)+(x.mine&&x.anonymous?' (이름을 숨긴 내 글)':'')+' · '+x.created_on.replace(/-/g,'. ')));
+      add(d,s,x.status==='returned'&&el('p','ret','운영자의 말: '+x.review_note),ntBody(x),own(x,'field_notes',function(){ntForm(fb,x)}));L.appendChild(d)})}
+}
+function ntForm(h,x){var o=x||{},E=[];for(var y=Math.floor(new Date().getFullYear()/10)*10;y>=1960;y-=10)E.push(y+'년대');
+  var t=inp('text',o.title,80,'예) 열팽창을 놓친 지그 설계'),s1=sel(STG,o.stage),i=sel(IND,o.industry||(IND.indexOf(ME.field)>-1?ME.field:'')||null,'고르세요'),e=sel(E,o.era),a=inp('area',o.situation,2000,'어떤 일을 하던 중이었고 무엇이 잘못되었는지'),c=inp('area',o.cause,2000),l=inp('area',o.lesson,2000),v=inp('text',o.advice,200,'예) 도면을 내기 전에 사용 온도부터 적는다'),n=chk('이름을 숨기고 올립니다. 검토하는 운영자에게만 이름이 보입니다.',o.anonymous);
+  box(h,x?'노트 고치기':'노트 쓰기',[el('p','me','회사와 제품, 사람을 알아볼 수 있는 표현과 영업비밀은 빼 주세요. 누구를 탓하는 글이 아니라 다음 사람을 돕는 글입니다. 운영자가 살펴본 뒤 게시합니다.'),fld('제목',t),two(fld('단계',s1),fld('산업',i)),fld('있었던 때',e),fld('상황',a),fld('원인 (선택)',c),fld('배운 점',l),fld('다음에는 이렇게, 한 줄 (선택)',v),n],x?'다시 검토받기':'검토 요청하기',function(s,m){
+    if(t.value.trim().length<2)return say(m,'제목을 적어 주세요.');if(!i.value)return say(m,'산업을 골라 주세요.');if(a.value.trim().length<10)return say(m,'상황을 열 자 이상 적어 주세요.');if(l.value.trim().length<5)return say(m,'배운 점을 다섯 자 이상 적어 주세요.');
+    save('field_notes',x,{title:t.value.trim(),stage:s1.value,industry:i.value,era:e.value,situation:a.value.trim(),cause:val(c),lesson:l.value.trim(),advice:val(v),anonymous:n.i.checked},null,null,s,m,'검토를 요청했습니다. 운영자가 확인하면 게시됩니다.')})}
+
+/* ---------- 4단계: 우리가 만든 것들 ---------- */
+function yrs(x){return x.year_from+(x.year_to&&x.year_to!==x.year_from?'~'+x.year_to:'')}
+function wkBody(x){var d=el('div','nb'),s=el('div','pa');if(x.image_path)d.appendChild(pic(x.image_path,x.title+' 사진'));add(d,para('무엇인가',x.summary),para('동문이 맡은 일',x.role_note),para('참여한 분',x.people));s.appendChild(el('b',null,'확인한 자료'));x.source_urls.forEach(function(u){if(!/^https?:\/\//.test(u))return;var a=lnk('',u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0],u);a.title=u;a.target='_blank';a.rel='noopener noreferrer nofollow';var p=el('p');p.appendChild(a);s.appendChild(p)});d.appendChild(s);return d}
+function wkItem(x,fb){var d=el('details','it'),s=el('summary'),t=el('div','tg');add(t,x.no&&el('span','tag n','제 '+x.no+' 호'),el('span','tag',x.theme),st(x));add(s,t,el('h3',null,x.title),el('span','me',[yrs(x),x.sido,x.place_name].filter(Boolean).join(' · ')));
+  add(d,s,x.status==='returned'&&el('p','ret','운영자의 말: '+x.review_note),wkBody(x),fb&&own(x,'works',function(){wkForm(fb,x)},x.image_path));d.addEventListener('toggle',function(){if(d.open)MM.paint(sb,d)});return d}
+function wkRoom(){
+  var fb=head('works','제보하기',function(h){wkForm(h)}),L=el('div','mh-l'),V=D.wk.filter(function(x){return x.status==='published'||x.mine}),G=F.g||'연대순',w=el('div','mh-s');
+  if(V.length){w.setAttribute('role','group');w.setAttribute('aria-label','모아 보기');['연대순','지역별','주제별'].forEach(function(g){var b=btn('',g,function(){F.g=g;wkRoom()});b.setAttribute('aria-pressed',String(g===G));w.appendChild(b)});BODY.appendChild(w)}
+  BODY.appendChild(L);foot('works');if(!V.length)L.appendChild(none('아직 등록된 것이 없습니다. 동문이 참여한 기계나 설비, 제품을 알려 주시면 자료를 확인해 번호를 붙여 올립니다.'));
+  var key=function(x){return G==='연대순'?Math.floor(x.year_from/10)*10+'년대':G==='지역별'?x.sido:x.theme},ks=V.map(key).filter(function(v,i,a){return a.indexOf(v)===i}),ord=G==='지역별'?SD:G==='주제별'?THM:null;
+  ks.sort(function(a,b){return ord?ord.indexOf(a)-ord.indexOf(b):a<b?-1:1}).forEach(function(k){var a=V.filter(function(x){return key(x)===k});L.appendChild(el('h3','gh',k+' '+a.length+'건'));a.forEach(function(x){L.appendChild(wkItem(x,fb))})});
+}
+function wkForm(h,x){var o=x||{},t=inp('text',o.title,80,'예) ○○대교 현수 케이블 가설 장비'),a=inp('number',o.year_from),b=inp('number',o.year_to),th=sel(THM,o.theme,x?null:'고르세요'),sd=sel(SD,o.sido,x?null:'고르세요'),pl=inp('text',o.place_name,60),su=inp('area',o.summary,1000),ro=inp('area',o.role_note,1000,'예) 1990년대 졸업 동문 두 명이 구동부 설계에 참여'),pe=inp('text',o.people,200),pk=chk('위에 적은 분들께 이름을 실어도 된다는 동의를 받았습니다.',o.people_ok),so=inp('area',(o.source_urls||[]).join('\n'),1500,'https://'),f=photo(o,'image_path');so.rows=3;a.min=b.min=1946;a.max=b.max=2100;
+  box(h,x?'제보 고치기':'제보하기',[el('p','me','회사나 기관이 공개한 자료로 확인되는 것만 싣습니다. 방산과 원전은 회사가 공개를 허락한 내용만 적어 주세요. 개인의 공은 “참여”로 적습니다.'),fld('이름',t),two(fld('시작한 해',a),fld('마친 해 (선택)',b)),two(fld('주제',th),fld('지역',sd)),fld('장소 (선택)',pl),fld('무엇인가',su),fld('동문이 맡은 일',ro),fld('참여한 분 (선택)',pe),pk,fld('확인할 수 있는 자료 주소',so,'한 줄에 하나씩, 세 개까지 적습니다.'),f.L],x?'다시 확인받기':'제보하기',function(s,m){
+    var u=so.value.split(/\s+/).filter(Boolean);if(t.value.trim().length<2)return say(m,'이름을 적어 주세요.');if(!(+a.value>=1946&&+a.value<=2100))return say(m,'시작한 해를 네 자리로 적어 주세요.');if(b.value&&+b.value<+a.value)return say(m,'마친 해가 시작한 해보다 빠릅니다.');if(!th.value||!sd.value)return say(m,'주제와 지역을 골라 주세요.');if(su.value.trim().length<10)return say(m,'무엇인지 열 자 이상 적어 주세요.');if(ro.value.trim().length<5)return say(m,'동문이 맡은 일을 적어 주세요.');if(pe.value.trim()&&!pk.i.checked)return say(m,'참여한 분의 동의를 받았는지 표시해 주세요.');if(!u.length||u.length>3||u.some(function(z){return !/^https?:\/\/[^\s"'<>\\]+$/.test(z)}))return say(m,'https:// 로 시작하는 자료 주소를 한 개에서 세 개까지 적어 주세요.');
+    save('works',x,{title:t.value.trim(),year_from:+a.value,year_to:b.value?+b.value:null,theme:th.value,sido:sd.value,place_name:val(pl),summary:su.value.trim(),role_note:ro.value.trim(),people:val(pe),people_ok:pk.i.checked,source_urls:u},f,'image_path',s,m,'제보해 주셔서 고맙습니다. 운영자가 자료를 확인하면 번호를 붙여 올립니다.')})}
+
+/* ---------- 운영자: 검토 대기, 옛 공개 사진 옮기기 ---------- */
+async function rvRoom(){
+  BODY.textContent='';var h=el('div','mh-h'),l=el('div');add(l,el('h2',null,'검토 대기'),el('p',null,'회원이 올린 노트와 제보를 확인하고 게시하거나 돌려보냅니다. 처리한 기록이 남습니다.'));add(h,l);BODY.appendChild(h);
+  var W=waiting(),mv=el('div');BODY.appendChild(mv);if(!W.length)BODY.appendChild(none('검토할 글이 없습니다.'));
+  W.forEach(function(x){var nt=!!x.situation,b=el('div','bx'),n=inp('text','',500),m=el('p','cm'),a=el('div','ca');m.setAttribute('role','status');
+    add(b,add(el('div','tg'),el('span','tag',nt?'현장 노트':'우리가 만든 것들'),nt&&x.anonymous&&el('span','tag w','이름 숨김')),el('h3',null,x.title),el('p','me',nt?[x.stage,x.industry,x.era,'쓴 분: '+who(x)].join(' · '):[yrs(x),x.sido,x.place_name,x.theme,'제보: '+(x.submitter||'탈퇴 회원')].filter(Boolean).join(' · ')),nt?ntBody(x):wkBody(x),fld('돌려보낼 때 전할 말',n));
+    var run=async function(ok){if(!ok&&!n.value.trim())return say(m,'돌려보내는 까닭을 적어 주세요.');[].forEach.call(a.children,function(z){z.disabled=true});var r=await sb.rpc('mech_review',{p_kind:nt?'note':'work',p_id:x.id,p_ok:ok,p_note:ok?null:n.value.trim()});if(r.error){[].forEach.call(a.children,function(z){z.disabled=false});return say(m,err(r.error))}again()};
+    add(a,btn('btn btn-brass','게시',function(){run(true)}),btn('btn btn-line','돌려보내기',function(){run(false)}));add(b,a,m);BODY.appendChild(b)});MM.paint(sb,BODY);
+  var q=await sb.from('member_posts').select('id,title,image_url').like('image_url','%/public/post-images/%');if(q.error||!q.data.length)return;
+  var b=el('div','bx'),m=el('p','cm');m.setAttribute('role','status');add(b,el('h3',null,'회원 게시판의 옛 사진 '+q.data.length+'장 옮기기'),el('p','me','예전에 올린 사진은 주소를 알면 로그인하지 않아도 열립니다. 승인 회원만 볼 수 있는 저장소로 옮기고 옛 파일을 지웁니다.'));
+  q.data.forEach(function(p){b.appendChild(el('p',null,p.title))});var s=btn('btn btn-brass','옮기기',async function(){s.disabled=true;var ok=0;
+    try{for(var i=0;i<q.data.length;i++){var p=q.data[i],old=p.image_url.split('/post-images/')[1];say(m,(i+1)+' / '+q.data.length+' 옮기는 중입니다.',1);var g=await fetch(p.image_url);if(!g.ok)throw new Error('옛 사진을 읽지 못했습니다.');var n=await MM.put(sb,ME.id,await MM.shrink(await g.blob())),r=await sb.rpc('admin_move_post_image',{p_id:p.id,p_path:n});if(r.error){await MM.drop(sb,n);throw r.error}var z=await sb.storage.from('post-images').remove([decodeURIComponent(old)]);if(z.error)throw z.error;ok++}
+      mv.textContent='';var d=el('p','cm ok','사진 '+ok+'장을 옮겼습니다.');d.setAttribute('role','status');mv.appendChild(d)}catch(e){s.disabled=false;say(m,err(e))}});add(b,s,m);mv.appendChild(b);
+}
+
+(async function(){
+  var G='통합기계관은 승인 회원의 공간입니다',T='동문과 교직원이 장비와 경험을 나눕니다. 카카오로 가입하고 운영자의 승인을 받으면 들어오실 수 있습니다.';
+  if(!signed())return gate(G,T);
+  try{await lib();sb=window.supabase.createClient(U,K);var s=(await sb.auth.getSession()).data.session;if(!s)return gate(G,T);
+    var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();if(r.error)throw r.error;ME=r.data;
+    if(!ME||!ME.name)return gate('가입 정보를 마저 적어 주세요','성명과 학번(교직원은 직함)을 적으면 운영자가 확인한 뒤 승인합니다.','마이페이지');
+    if(ME.status==='rejected')return gate('가입 승인이 보류되었습니다','회원 확인이 어려운 경우입니다. 사무국(051-510-1463)으로 문의해 주세요.','마이페이지');
+    if(ME.status!=='approved')return gate('가입 승인을 기다리고 계십니다','승인되면 이 자리에서 명판과 방이 열립니다.','마이페이지');
+    ADM=ME.role==='admin'||ME.role==='owner';await load();shell();var h=location.hash.slice(1);go(ROOM[h]||(h==='review'&&ADM)?h:'equipment');
+    window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(k!==CUR&&(ROOM[k]||(k==='review'&&ADM)))go(k)})}
+  catch(e){H.textContent='';H.appendChild(el('p','no','자료를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'))}
+})();
+})();
