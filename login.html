@@ -89,12 +89,12 @@ nav.gnb a .lk{font-size:11px;color:var(--brass-deep);vertical-align:2px;margin-l
 /* 서브페이지 히어로 */
 .phero{background:var(--navy-800);color:#fff;position:relative;overflow:hidden}
 .phero .mark-bg{position:absolute;right:-70px;bottom:-110px;width:430px;opacity:.07;pointer-events:none}
-.phero .wrap{position:relative;padding:52px 24px 0}
+.phero .wrap{position:relative;padding:22px 24px 0}
 .phero .crumb{font-size:12.5px;color:#8FA3B8;display:flex;gap:8px;align-items:center}
 .phero .crumb b{color:var(--brass)}
-.phero h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:700;margin:12px 0 6px}
+.phero h1{font-family:var(--serif);font-size:clamp(25px,3vw,33px);font-weight:700;line-height:1.4;margin:4px 0 2px}
 .phero p.pd{color:#B7C5D4;font-size:15px;max-width:640px}
-.subtabs{display:flex;gap:2px;margin-top:30px;overflow-x:auto;scrollbar-width:none}
+.subtabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
 .subtabs::-webkit-scrollbar{display:none}
 .subtabs a{flex-shrink:0;font-size:15px;font-weight:700;color:#9FB0C2;padding:14px 20px;border-bottom:3px solid transparent}
 .subtabs a.on{color:#fff;border-color:var(--brass)}
@@ -417,7 +417,7 @@ footer a:hover{color:#fff}
     <div class="crumb">홈 / <b>로그인 · 마이페이지</b></div>
     <h1>로그인 · 마이페이지</h1>
     <p class="pd">카카오 계정으로 간편하게 로그인하고, 운영자 승인 후 회원 전용 서비스를 이용하세요.</p>
-    <div style="height:34px"></div>
+    <div style="height:24px"></div>
   </div>
 </section>
 <div class="wrap">
@@ -725,7 +725,7 @@ function renderStatus(p){
 async function loadAdmin(){
   $('adminPanel').classList.remove('hide');
   loadInbox();loadAi();loadPop();loadOc();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -990,6 +990,7 @@ boot();
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="support.html">장학·후원</a></li>
+          <li><a href="hall.html">명예의 전당</a></li>
         </ul>
       </div>
     </div>

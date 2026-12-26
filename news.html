@@ -89,12 +89,12 @@ nav.gnb a .lk{font-size:11px;color:var(--brass-deep);vertical-align:2px;margin-l
 /* 서브페이지 히어로 */
 .phero{background:var(--navy-800);color:#fff;position:relative;overflow:hidden}
 .phero .mark-bg{position:absolute;right:-70px;bottom:-110px;width:430px;opacity:.07;pointer-events:none}
-.phero .wrap{position:relative;padding:52px 24px 0}
+.phero .wrap{position:relative;padding:22px 24px 0}
 .phero .crumb{font-size:12.5px;color:#8FA3B8;display:flex;gap:8px;align-items:center}
 .phero .crumb b{color:var(--brass)}
-.phero h1{font-family:var(--serif);font-size:clamp(26px,3.6vw,38px);font-weight:700;margin:12px 0 6px}
+.phero h1{font-family:var(--serif);font-size:clamp(25px,3vw,33px);font-weight:700;line-height:1.4;margin:4px 0 2px}
 .phero p.pd{color:#B7C5D4;font-size:15px;max-width:640px}
-.subtabs{display:flex;gap:2px;margin-top:30px;overflow-x:auto;scrollbar-width:none}
+.subtabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
 .subtabs::-webkit-scrollbar{display:none}
 .subtabs a{flex-shrink:0;font-size:15px;font-weight:700;color:#9FB0C2;padding:14px 20px;border-bottom:3px solid transparent}
 .subtabs a.on{color:#fff;border-color:var(--brass)}
@@ -417,8 +417,8 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="crumb">홈 / <b>공지·동문소식</b></div>
     <h1>공지·동문소식</h1>
-    <p class="pd">공식 소식과 동문 근황, 경조사와 자유게시판까지 한곳에서 보실 수 있습니다.</p>
-    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#mnews" data-pane="mnews" class="" onclick="showPane('mnews',this);return false;">학부·기계 뉴스</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 <span class="lkx">🔒</span></a><a href="#free" data-pane="free" class="" onclick="showPane('free',this);return false;">자유게시판 <span class="lkx">🔒</span></a></div>
+    <p class="pd">공식 소식과 동문 근황, 경조사와 자유게시판, 지역 모임까지 한곳에서 보실 수 있습니다.</p>
+    <div class="subtabs"><a href="#notice" data-pane="notice" class="on" onclick="showPane('notice',this);return false;">공지사항</a><a href="#feed" data-pane="feed" class="" onclick="showPane('feed',this);return false;">동문 동정</a><a href="#mnews" data-pane="mnews" class="" onclick="showPane('mnews',this);return false;">학부·기계 뉴스</a><a href="#cong" data-pane="cong" class="" onclick="showPane('cong',this);return false;">경조사 <span class="lkx">🔒</span></a><a href="#free" data-pane="free" class="" onclick="showPane('free',this);return false;">자유게시판 <span class="lkx">🔒</span></a><a href="#region" data-pane="region" class="" onclick="showPane('region',this);return false;">지역 모임</a></div>
   </div>
 </section>
 <style>
@@ -518,6 +518,12 @@ footer a:hover{color:#fff}
     <div style="text-align:center;margin-top:18px"><button class="btn btn-line" type="button" id="freeM" hidden>이전 글 더 보기</button></div>
   </section>
 
+  <!-- 지역 모임 -->
+  <section class="pane" id="region">
+    <div class="pane-head"><h2 class="sec-title">지역 모임</h2><p class="sec-desc">사는 곳, 일하는 곳 가까이에서 만나는 동문 모임입니다. 지역을 골라 일정과 이야기를 보세요.</p></div>
+    <div data-region></div>
+  </section>
+
 </div>
 
 
@@ -553,6 +559,7 @@ footer a:hover{color:#fff}
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="support.html">장학·후원</a></li>
+          <li><a href="hall.html">명예의 전당</a></li>
         </ul>
       </div>
     </div>
@@ -742,5 +749,7 @@ init();
 </script>
 <script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
 <script src="assets/member.js" defer></script>
+<script src="assets/community.js" defer></script>
+<script>(function(){var s=document.querySelector('.subtabs');if(!s)return;function v(){var a=s.querySelector('a.on');if(a)s.scrollLeft=a.offsetLeft-s.offsetLeft-(s.clientWidth-a.offsetWidth)/2}window.addEventListener('load',v);s.addEventListener('click',function(){setTimeout(v,0)});window.addEventListener('hashchange',function(){setTimeout(v,0)})})();</script>
 </body>
 </html>
