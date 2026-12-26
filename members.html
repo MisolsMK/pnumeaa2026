@@ -367,7 +367,7 @@ footer a:hover{color:#fff}
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a href="#" onclick="openLogin(event)">로그인</a><span class="dot"></span>
+    <a href="login.html">로그인</a><span class="dot"></span>
     <a href="join.html">회원가입</a><span class="dot"></span>
     <a href="#footer">문의하기</a>
   </div>
@@ -459,6 +459,7 @@ footer a:hover{color:#fff}
 .mb-row .l1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .mb-row .l1 b{font-size:14.5px;color:var(--navy-900);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mb-row.open .l1 b{white-space:normal}
+@media(max-width:680px){.mb-row .l1{flex-direction:column;gap:3px}.mb-row .l1 b{max-width:100%}.mb-row .l1 .meta{white-space:normal}}
 .mb-row .l1 .meta{font-size:12.5px;color:#97A4B3;flex:none}
 .mb-row .bd{display:none;font-size:13.5px;color:var(--ink-soft);white-space:pre-line;margin-top:9px;line-height:1.7;padding-top:9px;border-top:1px dashed #EEF1F5}
 .mb-row.open .bd{display:block}
@@ -586,6 +587,7 @@ footer a:hover{color:#fff}
 <dialog id="fcDlg" aria-labelledby="fcN"><img id="fcI" alt=""><p id="fcN"></p><button class="btn btn-line btn-sm" type="button" id="fcX">닫기</button></dialog>
 <dialog id="hiDlg" aria-labelledby="hiT"><h3 id="hiT"></h3><p id="hiP"></p><textarea id="hiM" rows="5" maxlength="500" aria-label="인사말"></textarea><label><input type="checkbox" id="hiS"> <span id="hiSL"></span></label><p id="hiE" role="alert"></p><div class="ac"><button class="btn btn-line btn-sm" id="hiX" type="button">닫기</button><button class="btn btn-brass btn-sm" id="hiGo" type="button">보내기</button></div></dialog>
 <script src="assets/media.js"></script>
+<script src="assets/club.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 (function(){
@@ -739,8 +741,8 @@ async function loadPosts(cat,append){
     var media=(x.image_path||x.image_url)?'<img '+(x.image_path?'data-mm':'src')+'="'+esc(x.image_path||x.image_url)+'" alt="" loading="lazy" style="max-width:100%;max-height:480px;border-radius:10px;margin-top:9px;display:block">':'';
     return '<div class="mb-row" data-open><div class="l1"><b>'+(x.image_path||x.image_url?'📷 ':'')+esc(x.title)+'</b>'+
       '<span class="meta">'+esc(x.author_name)+' '+esc(x.author_cohort||'')+' · '+fd(x.created_at)+
-      (mine?' · <button class="del" data-del="'+x.id+'" data-ph="'+esc(x.image_path||'')+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
-      ((x.body||x.image_path||x.image_url)?'<div class="bd">'+(x.body?esc(x.body):'')+media+'</div>':'')+'</div>';
+      '<span data-tc="'+x.id+'"></span>'+(ME&&x.author_id===ME.id?' · <button class="del" data-ed="'+x.id+'">고치기</button>':'')+(x.edited_at?' · 고침':'')+(mine?' · <button class="del" data-del="'+x.id+'" data-ph="'+esc(x.image_path||'')+'" data-cat="'+cat+'">삭제</button>':'')+'</span></div>'+
+      '<div class="bd">'+(x.body?esc(x.body):'')+media+'<div data-edit="'+x.id+'"></div><div data-talk="'+x.id+'"></div></div></div>';
   }).join('');
   var more=rows.length===PSZ?'<div class="mb-more"><button data-more="'+cat+'">이전 글 더 보기</button></div>':'';
   if(append){
@@ -750,9 +752,10 @@ async function loadPosts(cat,append){
   }else{
     box.innerHTML='<div class="mb-list">'+html+'</div>'+more;
   }
-  MM.paint(sb,box);
+  MM.paint(sb,box);CLUB.talk(sb,ME,box);
+  rows.forEach(function(x){var b=box.querySelector('[data-ed="'+x.id+'"]');if(b)b.onclick=function(){b.closest('.mb-row').classList.add('open');CLUB.edit(sb,x,box.querySelector('[data-edit="'+x.id+'"]'),function(){loadPosts(cat)})}});
   box.querySelectorAll('.mb-row').forEach(function(rw){
-    rw.onclick=function(e){if(e.target.closest('button'))return;rw.classList.toggle('open')};
+    rw.onclick=function(e){if(e.target.closest('button,a,.bd'))return;rw.classList.toggle('open')};
   });
   box.querySelectorAll('[data-del]').forEach(function(b){
     b.onclick=async function(){
@@ -829,7 +832,7 @@ boot();
       <div>
         <h6>회원 서비스</h6>
         <ul>
-          <li><a href="#" onclick="openLogin(event)">로그인</a></li>
+          <li><a href="login.html">로그인</a></li>
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="mech.html">통합기계관 (회원 전용)</a></li>
@@ -848,27 +851,10 @@ boot();
     </div>
   </div>
 </footer>
-<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
-  <div class="dim" onclick="closeLogin()"></div>
-  <div class="box">
-    <button class="x" aria-label="닫기" onclick="closeLogin()">×</button>
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjMDA1YWE5Ii8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="">
-    <h3 id="lmTitle">동문 로그인</h3>
-    <p class="note">승인된 동문 회원만 이용할 수 있습니다</p>
-    <label for="lm-email">이메일</label>
-    <input id="lm-email" type="email" placeholder="example@email.com" autocomplete="username">
-    <label for="lm-pw">비밀번호</label>
-    <input id="lm-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button class="btn btn-brass" onclick="alert('회원 서비스(로그인·명부·게시판)는 현재 구축 중입니다. 오픈 소식은 공지사항으로 안내드립니다.')">로그인</button>
-    <p class="join">아직 회원이 아니신가요? <a href="join.html">회원가입 신청</a></p>
-    <div class="approve">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않습니다.</span></div>
-  </div>
-</div>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
 function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
-function closeLogin(){document.getElementById('loginModal').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLogin();toggleDrawer(false);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){toggleDrawer(false);}});
 function showPane(id,btn){
   document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
   document.querySelectorAll('.subtabs a').forEach(function(t){t.classList.remove('on')});

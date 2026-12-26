@@ -387,7 +387,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
 #phDlg[open]{display:flex;align-items:center;justify-content:center}
 #phDlg figure{margin:0;text-align:center}#phI{max-width:92vw;max-height:80vh;border-radius:8px;margin:0 auto}#phC{margin-top:12px;font-size:14.5px}
 #phDlg .dx{color:#fff}#phDlg .pv,#phDlg .nx{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:72px;font-size:42px;color:#fff;background:rgba(5,15,26,.45);border-radius:10px;z-index:2}.pv{left:10px}.nx{right:10px}
-#eDel[hidden],#tabMg[hidden]{display:none}
+#eDel[hidden],#tabMg[hidden],#eSgW[hidden]{display:none}
 .mg{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.mgc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
 .mgc h3{font-family:var(--serif);font-size:19px;color:var(--navy-800);margin-bottom:6px}.mgc label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 5px}.mgc label small{font-weight:400;color:var(--ink-soft)}
 .mgc input,.mgc select,.mgc textarea{width:100%;border:1px solid #C9D3DD;border-radius:9px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff;box-sizing:border-box}
@@ -403,7 +403,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a href="#" onclick="openLogin(event)">로그인</a><span class="dot"></span>
+    <a href="login.html">로그인</a><span class="dot"></span>
     <a href="join.html">회원가입</a><span class="dot"></span>
     <a href="#footer">문의하기</a>
   </div>
@@ -465,8 +465,9 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
     <div class="pane-head">
       <span class="eyebrow">Upcoming</span>
       <h2 class="sec-title">다가오는 행사</h2>
-      <p class="sec-desc">날짜가 정해지면 공지사항에서 신청을 받습니다.</p>
+      <p class="sec-desc">날짜가 정해지면 이 자리에서 참가 신청을 받습니다.</p>
     </div>
+    <div id="evUp"></div>
     <div class="grid2">
       <div class="evbig">
         <span class="tag">사전 안내</span>
@@ -486,7 +487,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
         <h3>재경 기계동문회 분기 정기모임</h3>
         <div class="meta">
           <span>📅 2027년부터 분기마다 1회 정기모임 운영 예정</span>
-          <span>🏛 수도권 거주 동문 대상 · 일정은 공지사항으로 안내</span>
+          <span>🏛 수도권 거주 동문 대상 · 날짜가 정해지면 이 화면에서 신청</span>
           <span>👥 문의 — 재경 사무국장 조민국 (사무국 051-510-1463)</span>
         </div>
         <div class="dd" style="color:var(--brass-deep)">분기 1회</div>
@@ -515,21 +516,25 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
   <section class="pane" id="manage">
     <div class="pane-head">
       <span class="eyebrow">Admin</span>
-      <h2 class="sec-title">행사 기록 관리</h2>
-      <p class="sec-desc">운영자에게만 보이는 화면입니다. 저장하면 행사 안내와 갤러리에 바로 나옵니다.</p>
+      <h2 class="sec-title">행사 관리</h2>
+      <p class="sec-desc">운영자에게만 보이는 화면입니다. 날짜가 오늘 이후면 "다가오는 행사"에, 지나면 "지난 행사"에 나옵니다.</p>
     </div>
     <div class="mg" id="mgBox">
       <form id="evForm" class="mgc">
-        <h3>행사 기록</h3>
+        <h3>행사 등록과 기록</h3>
         <label for="eSel">고칠 행사</label><select id="eSel"></select>
         <label for="eT">행사 이름</label><input id="eT" maxlength="100" required>
         <div class="two"><div><label for="eD">날짜</label><input id="eD" type="date" required></div><div><label for="eH">참석 인원</label><input id="eH" type="number" min="0" max="5000" inputmode="numeric"></div></div>
+        <div class="two"><div><label for="eTi">시간 <small>예) 18:00부터</small></label><input id="eTi" maxlength="60"></div><div><label for="eF">참가비 <small>예) 30,000원</small></label><input id="eF" maxlength="100"></div></div>
         <label for="eP">장소</label><input id="eP" maxlength="100">
+        <label for="eSg">참가 신청</label><select id="eSg"><option value="">받지 않음</option><option value="1">승인 회원에게 받음</option></select>
+        <div class="two" id="eSgW"><div><label for="eU">신청 마감일 <small>비우면 행사 날까지</small></label><input id="eU" type="date"></div><div><label for="eC">정원 <small>비우면 제한 없음</small></label><input id="eC" type="number" min="1" max="5000" inputmode="numeric"></div></div>
         <label for="eS">한 줄 소개</label><input id="eS" maxlength="200">
         <label for="eB">자세한 기록</label><textarea id="eB" rows="8" maxlength="6000"></textarea>
         <label for="eSt">공개</label><select id="eSt"><option value="published">공개</option><option value="draft">비공개 (운영자만)</option></select>
         <div class="row"><button class="btn btn-brass" type="submit">저장</button><button class="btn btn-line" type="button" id="eDel" hidden>이 행사 지우기</button></div>
         <p class="mgm" id="eM" role="status"></p>
+        <div id="eL"></div>
       </form>
       <form id="phForm" class="mgc">
         <h3>사진 올리기</h3>
@@ -576,7 +581,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
       <div>
         <h6>회원 서비스</h6>
         <ul>
-          <li><a href="#" onclick="openLogin(event)">로그인</a></li>
+          <li><a href="login.html">로그인</a></li>
           <li><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="mech.html">통합기계관 (회원 전용)</a></li>
@@ -595,27 +600,10 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
     </div>
   </div>
 </footer>
-<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
-  <div class="dim" onclick="closeLogin()"></div>
-  <div class="box">
-    <button class="x" aria-label="닫기" onclick="closeLogin()">×</button>
-    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjMDA1YWE5Ii8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="">
-    <h3 id="lmTitle">동문 로그인</h3>
-    <p class="note">승인된 동문 회원만 이용할 수 있습니다</p>
-    <label for="lm-email">이메일</label>
-    <input id="lm-email" type="email" placeholder="example@email.com" autocomplete="username">
-    <label for="lm-pw">비밀번호</label>
-    <input id="lm-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
-    <button class="btn btn-brass" onclick="alert('회원 서비스(로그인·명부·게시판)는 현재 구축 중입니다. 오픈 소식은 공지사항으로 안내드립니다.')">로그인</button>
-    <p class="join">아직 회원이 아니신가요? <a href="join.html">회원가입 신청</a></p>
-    <div class="approve">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않습니다.</span></div>
-  </div>
-</div>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
 function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
-function closeLogin(){document.getElementById('loginModal').classList.remove('open');document.body.style.overflow='';}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLogin();toggleDrawer(false);}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){toggleDrawer(false);}});
 function showPane(id,btn){
   document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
   document.querySelectorAll('.subtabs a').forEach(function(t){t.classList.remove('on')});
@@ -636,10 +624,11 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
 
 
 </script>
+<script src="assets/club.js"></script>
 <script>
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
-var EV=[],SET=[],AT=0,sb=null;
+var EV=[],SET=[],AT=0,sb=null,CL=null,ME=null;
 var WANT=location.hash==='#manage';if(WANT)showPane('upcoming',document.querySelector('[data-pane=upcoming]'));
 function $(i){return document.getElementById(i)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -654,7 +643,7 @@ $('phDlg').addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);
 ['evDlg','phDlg'].forEach(function(i){var d=$(i);d.querySelector('.dx').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
 function open(e){var b=$('edIn');b.textContent='';b.appendChild(el('p','mt',meta(e)));var h=el('h2',null,e.title);h.id='edT';b.appendChild(h);var bd=el('p','bd');(e.body||e.summary||'').split(/(https:\/\/pnume\.me\/[\w.#\/-]*)/).forEach(function(t,i){if(i%2){var a=el('a',null,'강연 내용 보기');a.href=t;a.style.cssText='color:#005AA9;font-weight:700;text-decoration:underline';bd.appendChild(a)}else bd.appendChild(document.createTextNode(t))});b.appendChild(bd);if(e.ph.length)b.appendChild(grid(e));$('evDlg').showModal();$('evDlg').scrollTop=0}
 function draw(){
-  var pub=EV.filter(function(e){return e.status==='published'}),L=$('evList'),G=$('galList');L.textContent='';G.textContent='';
+  var pub=EV.filter(function(e){return e.status==='published'&&e.held_on<CLUB.day()}),L=$('evList'),G=$('galList');L.textContent='';G.textContent='';
   if(!pub.length)L.appendChild(el('p','evn','아직 올린 행사 기록이 없습니다.'));
   var n=pub.reduce(function(a,e){return a+(e.headcount||0)},0);
   if(pub.length)$('evSum').textContent='지난 행사 '+pub.length+'건을 모았습니다. 인원을 기록한 자리만 더해도 연인원 '+n+'명이 함께했습니다. 행사를 누르면 자세한 기록과 사진을 보실 수 있습니다.';
@@ -671,7 +660,7 @@ function load(){
   var h={apikey:K};
   var p=sb?sb.from('events').select('*,event_photos(*)').order('held_on',{ascending:false}).then(function(r){if(r.error)throw r.error;return r.data})
     :fetch(U+'/rest/v1/events?select=*,event_photos(*)&order=held_on.desc',{headers:h}).then(function(r){if(!r.ok)throw 0;return r.json()});
-  return p.then(function(d){EV=d;EV.forEach(function(e){e.ph=(e.event_photos||[]).sort(function(a,b){return a.sort-b.sort||(a.created_at<b.created_at?-1:1)})});draw();var m=/^#e-([0-9a-f]{8})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);var x=EV.filter(function(e){return e.id.indexOf(m[1])===0&&e.status==='published'})[0];if(x)open(x)}})
+  return p.then(function(d){EV=d;EV.forEach(function(e){e.ph=(e.event_photos||[]).sort(function(a,b){return a.sort-b.sort||(a.created_at<b.created_at?-1:1)})});draw();CLUB.upcoming($('evUp'),EV,CL,ME);var m=/^#e-([0-9a-f]{8})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);var x=EV.filter(function(e){return e.id.indexOf(m[1])===0&&e.status==='published'})[0];if(x)open(x)}})
    .catch(function(){$('evList').textContent='';$('evList').appendChild(el('p','evn','행사 기록을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'));$('galList').textContent=''});
 }
 // ---- 운영자 ----
@@ -682,18 +671,20 @@ function sels(keepE,keepP){
   if(keepE!=null)a.value=keepE;if(keepP)b.value=keepP;fill();thumbs();
 }
 function cur(i){return EV.filter(function(e){return e.id===$(i).value})[0]}
-function fill(){var e=cur('eSel')||{};$('eT').value=e.title||'';$('eD').value=e.held_on||'';$('eH').value=e.headcount==null?'':e.headcount;$('eP').value=e.place||'';$('eS').value=e.summary||'';$('eB').value=e.body||'';$('eSt').value=e.status||'published';$('eDel').hidden=!e.id}
+function fill(){var e=cur('eSel')||{};$('eT').value=e.title||'';$('eD').value=e.held_on||'';$('eH').value=e.headcount==null?'':e.headcount;$('eP').value=e.place||'';$('eS').value=e.summary||'';$('eB').value=e.body||'';$('eSt').value=e.status||'published';$('eTi').value=e.time_text||'';$('eF').value=e.fee_text||'';$('eSg').value=e.signup?'1':'';$('eU').value=e.signup_until||'';$('eC').value=e.capacity==null?'':e.capacity;$('eSgW').hidden=!e.signup;siL(e);$('eDel').hidden=!e.id}
+function siL(e){var h=$('eL');h.textContent='';if(!e.id)return;h.className='cb';var b=el('button','btn btn-line','신청자 보기'),d=el('div');b.type='button';b.style.marginTop='12px';b.onclick=function(){CLUB.heads(sb,e,d)};h.appendChild(b);
+  if(e.held_on<CLUB.day()){var x=el('button','txb d','신청자 정보 지우기');x.type='button';x.style.marginLeft='14px';x.onclick=async function(){if(!confirm('「'+e.title+'」 신청자 정보를 모두 지울까요? 정산이 끝난 뒤에 지워 주세요. 되돌릴 수 없습니다.'))return;var r=await sb.from('event_signups').delete().eq('event_id',e.id);if(r.error){say('eM','지우지 못했습니다: '+r.error.message,1);return}d.textContent='';say('eM','신청자 정보를 지웠습니다.')};h.appendChild(x)}h.appendChild(d)}
 function thumbs(){var g=$('mgp'),e=cur('pSel');g.textContent='';if(!e)return;e.ph.forEach(function(p){var d=el('div'),im=el('img');im.src=th(p.image_url);im.alt=p.caption||'';d.appendChild(im);d.appendChild(el('span',null,p.caption||'설명 없음'));var b=el('button',null,'지우기');b.type='button';b.style.display='block';b.onclick=async function(){if(!confirm('이 사진을 갤러리에서 지울까요?'))return;var r=await sb.from('event_photos').delete().eq('id',p.id);if(r.error){say('pM','지우지 못했습니다: '+r.error.message,1);return}var m=p.image_url.split('/post-images/')[1];if(m)await sb.storage.from('post-images').remove([m]);await load();sels($('eSel').value,e.id);say('pM','사진을 지웠습니다.')};d.appendChild(b);g.appendChild(d)})}
 async function shrink(f){var bm=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.84)})}
 async function admin(){
   if(!Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))return;
   await new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)});
   var c=window.supabase.createClient(U,K),s=(await c.auth.getSession()).data.session;if(!s)return;
-  var p=(await c.from('profiles').select('role,status').eq('id',s.user.id).maybeSingle()).data;
-  if(!p||p.status!=='approved'||(p.role!=='admin'&&p.role!=='owner'))return;
+  var p=(await c.from('profiles').select('id,role,status').eq('id',s.user.id).maybeSingle()).data;
+  if(!p)return;ME=p;CL=c;if(p.status!=='approved'||(p.role!=='admin'&&p.role!=='owner')){CLUB.upcoming($('evUp'),EV,CL,ME);return}
   sb=c;await load();sels();$('tabMg').hidden=false;if(WANT)$('tabMg').click();
-  $('eSel').onchange=function(){fill();say('eM','')};$('pSel').onchange=function(){thumbs();say('pM','')};
-  $('evForm').onsubmit=async function(ev){ev.preventDefault();var id=$('eSel').value,row={title:$('eT').value.trim(),held_on:$('eD').value,headcount:$('eH').value===''?null:+$('eH').value,place:$('eP').value.trim()||null,summary:$('eS').value.trim()||null,body:$('eB').value.trim()||null,status:$('eSt').value};say('eM','저장하는 중입니다.');
+  $('eSel').onchange=function(){fill();say('eM','')};$('eSg').onchange=function(){$('eSgW').hidden=!this.value};$('pSel').onchange=function(){thumbs();say('pM','')};
+  $('evForm').onsubmit=async function(ev){ev.preventDefault();var id=$('eSel').value,row={title:$('eT').value.trim(),held_on:$('eD').value,headcount:$('eH').value===''?null:+$('eH').value,place:$('eP').value.trim()||null,summary:$('eS').value.trim()||null,body:$('eB').value.trim()||null,status:$('eSt').value,time_text:$('eTi').value.trim()||null,fee_text:$('eF').value.trim()||null,signup:$('eSg').value==='1',signup_until:$('eSg').value&&$('eU').value||null,capacity:$('eSg').value&&$('eC').value?+$('eC').value:null};if(row.signup&&row.signup_until&&row.signup_until>row.held_on){say('eM','신청 마감일이 행사 날보다 늦습니다.',1);return}say('eM','저장하는 중입니다.');
     var r=id?await sb.from('events').update(row).eq('id',id).select('id'):await sb.from('events').insert(row).select('id');
     if(r.error||!r.data.length){say('eM','저장하지 못했습니다'+(r.error?': '+r.error.message:'.'),1);return}await load();sels(r.data[0].id,r.data[0].id);say('eM','저장했습니다. 오른쪽에서 사진을 올리실 수 있습니다.')};
   $('eDel').onclick=async function(){var e=cur('eSel');if(!e||!confirm('「'+e.title+'」 기록과 사진 '+e.ph.length+'장을 지울까요? 되돌릴 수 없습니다.'))return;var r=await sb.from('events').delete().eq('id',e.id);if(r.error){say('eM','지우지 못했습니다: '+r.error.message,1);return}var m=e.ph.map(function(p){return p.image_url.split('/post-images/')[1]}).filter(Boolean);if(m.length)await sb.storage.from('post-images').remove(m);await load();sels('');say('eM','지웠습니다.')};
