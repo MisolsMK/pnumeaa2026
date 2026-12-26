@@ -2,7 +2,7 @@
 // 로그인하지 않았거나 승인 전이면 자료를 요청하지 않습니다. 서버도 승인 회원에게만 답합니다.
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('[data-mech]');if(!H)return;
-var sb=null,ME=null,ADM=false,D={eq:[],nt:[],wk:[],mt:[],av:[],cs:[],st:{}},F={},CUR='';
+var sb=null,ME=null,ADM=false,D={eq:[],nt:[],wk:[],mt:[],av:[],cs:[],st:{},ct:[]},F={},CUR='';
 var RG=['서울','경기·인천','부산','울산·경남','대구·경북','대전·충청','광주·전라','강원·제주','해외'];
 var CAT=['가공','측정','시험','해석·소프트웨어','기타'],MODE=['대여','위탁 가공','시험 대행','견학'];
 var STG=['설계','제작·가공','조립·시공','시험·검증','운전·정비','관리·소통'];
@@ -36,26 +36,49 @@ function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j
 function gate(title,text,label){H.textContent='';var g=el('div','mh-g'),c=el('div','ca');
   add(c,lnk('btn btn-brass',label||'로그인','login.html'),label?null:lnk('btn btn-line','가입 안내','join.html'));
   add(g,el('h2',null,title),el('p',null,text),c);H.appendChild(g);
-  var l=el('ul','mh-r');add(l,room('명판 회원증','승인 순서대로 번호가 새겨진 내 명판을 받습니다.'));Object.keys(ROOM).forEach(function(k){l.appendChild(room(ROOM[k][0],ROOM[k][1]))});H.appendChild(l)}
+  var l=el('ul','mh-r');add(l,room('동문기업 인증','기술력이 검증된 동문기업에 드리는 명판과 인증 기업을 봅니다.'));Object.keys(ROOM).forEach(function(k){l.appendChild(room(ROOM[k][0],ROOM[k][1]))});H.appendChild(l)}
 function room(n,t){return add(el('li'),el('b',null,n),el('span',null,t))}
 
-/* ---------- 1단계: 명판 ---------- */
-function drawPlate(){
-  var w=el('section','mh-p'),c=el('canvas'),r=el('div'),m=el('p','cm');m.setAttribute('role','status');
-  add(r,el('h2',null,'내 명판'),el('p',null,'회원마다 하나뿐인 번호를 새겼습니다. 번호는 1번부터 가입을 승인받은 순서로 드립니다.'),el('p',null,'왼쪽 유성기어의 잇수는 번호에 따라 정해지고, 실제로 맞물려 돌아가는 치수로 그렸습니다. 명판을 누르면 기어가 돕니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
-    el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);PLATE.mount(c,ME);return w}
+/* ---------- 동문기업 인증 ---------- */
+// 표에는 인증된 기업과 시안만 보이고, 준비 중인 기업은 운영자에게만 보인다(서버가 가른다)
+var CN=null,CX=null;
+function no4(n){return String(n).padStart(4,'0')}
+function ymd(d){var p=d.split('-');return +p[0]+'년 '+ +p[1]+'월 '+ +p[2]+'일'}
+function certs(){
+  CX.textContent='';var L=D.ct,c=L.filter(function(x){return x.no===CN})[0]||L.filter(function(x){return x.status==='certified'})[0]||L[0];
+  var w=el('div','mh-p'),r=el('div'),fb=el('div');CX.appendChild(w);CX.appendChild(fb);
+  if(c){CN=c.no;var v=el('div','pv'),k=el('canvas');v.appendChild(k);w.appendChild(v);CERT.draw(k,c).catch(function(){v.textContent='';v.appendChild(el('p','no','명판을 그리지 못했습니다. 새로 고쳐 주세요.'))})}
+  add(r,el('h2',null,'동문기업 인증'),el('p',null,'기술력이 검증된 동문기업에 드리는 명판입니다. 마이크로미터의 눈금은 인증번호를 100으로 나눈 값입니다.'));
+  if(c&&c.status==='certified')add(r,para('기술 근거',c.basis),para('인증일',ymd(c.cert_on)));
+  else add(r,el('p','nt',c?'지금 보시는 명판은 시안입니다. '+c.company+'도 아직 인증받은 것이 아닙니다. 인증 기준과 심사 절차를 정한 뒤 시작합니다.':'인증 기준과 심사 절차를 정한 뒤 시작합니다.'));
+  if(L.length>1){var s=el('div','mh-s');s.setAttribute('role','group');s.setAttribute('aria-label','기업 고르기');L.forEach(function(x){var b=btn('',no4(x.no)+' '+x.company+(x.status==='certified'?'':x.status==='ended'?' (끝남)':x.sample?' (시안)':' (준비 중)'),function(){CN=x.no;certs()});b.setAttribute('aria-pressed',String(x===c));s.appendChild(b)});r.appendChild(s)}
+  if(ADM){var a=el('div','ca'),m=el('p','cm');m.setAttribute('role','status');
+    add(a,btn('btn btn-brass','기업 등록',function(){certForm(fb,null)}),c&&btn('btn btn-line','고치기',function(){certForm(fb,c)}),c&&btn('btn btn-line','그림으로 저장',function(){w.querySelector('canvas').toBlob(function(b){var z=el('a');z.href=URL.createObjectURL(b);z.download='동문기업 인증 명판 '+no4(c.no)+(c.status==='certified'?'':' 시안')+'.png';z.click();setTimeout(function(){URL.revokeObjectURL(z.href)},5000);say(m,'저장했습니다.',1)},'image/png')}));add(r,a,m)}
+  w.appendChild(r)}
+var CTS={preparing:'준비 중 (운영자만 봄)',certified:'인증 (승인 회원이 봄)',ended:'끝남 (운영자만 봄)'};
+function certForm(fb,x){
+  var co=inp('text',x&&x.company,30),rp=inp('text',x&&x.rep,20),ch=inp('text',x&&x.cohort,4,'예: 99학번'),fd=inp('text',x&&x.field,24,'예: 정밀 금형'),bs=inp('area',x&&x.basis,200,'예: 특허 등록 번호, 기업부설연구소 인정'),rv=inp('date',x&&x.reviewed_on),on=inp('date',x&&x.cert_on),ss=el('select');
+  Object.keys(CTS).forEach(function(k){var o=el('option',null,CTS[k]);o.value=k;ss.appendChild(o)});ss.value=x?x.status:'preparing';
+  box(fb,x?no4(x.no)+' '+x.company+' 고치기':'인증 기업 등록',[el('p','me',x?'인증번호는 바꿀 수 없습니다.':'인증번호는 1번부터 차례로 붙습니다.'),two(fld('회사 이름',co),fld('분야',fd)),two(fld('대표 동문 성명',rp,'본인의 동의를 받고 적어 주세요.'),fld('학번',ch)),fld('기술 근거',bs,'서류로 확인한 것만 적어 주세요. 인증하면 회원에게 보입니다.'),two(fld('심사를 마친 날',rv),fld('인증일',on)),fld('상태',ss)],'저장',async function(s,m){
+    var h=ch.value.trim().replace(/^(\d{2})$/,'$1학번'),row={company:co.value.trim(),rep:rp.value.trim(),cohort:h,field:fd.value.trim(),basis:val(bs),reviewed_on:rv.value||null,cert_on:on.value||null,status:ss.value};
+    if(!row.company||!row.rep||!row.field)return say(m,'회사 이름, 분야, 대표 동문을 적어 주세요.');
+    if(!/^\d{2}학번$/.test(h))return say(m,'학번은 99학번처럼 두 자리로 적어 주세요.');
+    if(row.status==='certified'&&!(row.basis&&row.reviewed_on&&row.cert_on))return say(m,'인증하려면 기술 근거, 심사를 마친 날, 인증일이 모두 있어야 합니다.');
+    s.disabled=true;var r=x?await sb.from('certs').update(row).eq('id',x.id).select('no'):await sb.from('certs').insert(row).select('no');
+    if(r.error||!r.data.length){s.disabled=false;return say(m,r.error?err(r.error):'저장하지 못했습니다.')}
+    CN=r.data[0].no;var q=await sb.from('certs').select('*').order('no');if(q.error){s.disabled=false;return say(m,err(q.error))}D.ct=q.data;certs();var n=CX.querySelector('.cm');if(n)say(n,'저장했습니다.',1)})}
 
 /* ---------- 틀 ---------- */
 var BODY,TABS;
 function shell(){
-  H.textContent='';if(ME.member_no)H.appendChild(drawPlate());
+  H.textContent='';CX=el('section','mh-ct');H.appendChild(CX);certs();
   TABS=el('div','mh-t');TABS.setAttribute('role','group');TABS.setAttribute('aria-label','방 고르기');BODY=el('div','mh-b');add(H,TABS,BODY);
 }
 function waiting(){return D.nt.concat(D.wk).filter(function(x){return x.status==='review'})}
 function applied(){return D.av.filter(function(x){return x.status==='applied'})}
 function tabs(){TABS.textContent='';Object.keys(ROOM).concat(ADM?['review']:[]).forEach(function(k){var n=k==='review'?waiting().length+applied().length:k==='consult'?D.cs.filter(function(x){return x.role==='waiting'||fresh(x)}).length:0,b=btn('',(k==='review'?'검토 대기':ROOM[k][0])+(n?' '+n:''),function(){go(k)});b.setAttribute('aria-pressed',String(k===CUR));TABS.appendChild(b)})}
 function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();({equipment:eqRoom,notes:ntRoom,works:wkRoom,mentor:mtRoom,consult:csRoom,review:rvRoom})[k]()}
-async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list'),sb.rpc('mentor_list'),sb.rpc('advisor_list'),sb.rpc('consult_list'),sb.rpc('consult_state')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[],mt:r[3].data||[],av:r[4].data||[],cs:r[5].data||[],st:r[6].data||{}}}
+async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list'),sb.rpc('mentor_list'),sb.rpc('advisor_list'),sb.rpc('consult_list'),sb.rpc('consult_state'),sb.from('certs').select('*').order('no')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[],mt:r[3].data||[],av:r[4].data||[],cs:r[5].data||[],st:r[6].data||{},ct:r[7].data||[]}}
 async function again(){await load();go(CUR)}
 function head(k,label,f){BODY.textContent='';var h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM[k][0]),el('p',null,ROOM[k][1]));add(h,l,btn('btn btn-brass',label,function(){f(fb)}));add(BODY,h,fb);return fb}
 function foot(k){BODY.appendChild(el('p','src','어디서 배웠나: '+ROOM[k][2]))}
@@ -218,7 +241,7 @@ async function rvRoom(){
     var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();if(r.error)throw r.error;ME=r.data;
     if(!ME||!ME.name)return gate('가입 정보를 마저 적어 주세요','성명과 학번(교직원은 직함)을 적으면 운영자가 확인한 뒤 승인합니다.','마이페이지');
     if(ME.status==='rejected')return gate('가입 승인이 보류되었습니다','회원 확인이 어려운 경우입니다. 사무국(051-510-1463)으로 문의해 주세요.','마이페이지');
-    if(ME.status!=='approved')return gate('가입 승인을 기다리고 계십니다','승인되면 이 자리에서 명판과 방이 열립니다.','마이페이지');
+    if(ME.status!=='approved')return gate('가입 승인을 기다리고 계십니다','승인되면 이 자리에서 방이 열립니다.','마이페이지');
     ADM=ME.role==='admin'||ME.role==='owner';await load();shell();var h=location.hash.slice(1);go(ROOM[h]||(h==='review'&&ADM)?h:'equipment');
     window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(k!==CUR&&(ROOM[k]||(k==='review'&&ADM)))go(k)})}
   catch(e){H.textContent='';H.appendChild(el('p','no','자료를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'))}
