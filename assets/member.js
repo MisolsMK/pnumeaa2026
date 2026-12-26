@@ -24,6 +24,6 @@ function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j
   var p=(await sb.from('profiles').select('status').eq('id',s.user.id).maybeSingle()).data;if(!p||p.status!=='approved')return guest(true);
   var r=(await sb.from('member_links').select('url,code,active').eq('key','openchat').maybeSingle()).data;
   if(!r||!r.active||!/^https:\/\/open\.kakao\.com\//.test(r.url))return;
-  draw('동문 카카오톡방에 들어오세요',["대화명은 '학번 이름 지역'으로 적어 주세요. 예) 05 홍길동 창원. 교직원은 '교직원 이름'으로 적습니다.",'주소는 아는 동문께만 전해 주시고, 공개된 곳에는 올리지 말아 주세요.'],r.url,'카카오톡방 들어가기',true,r.code);
+  draw('동문 카카오톡방에 들어오세요',["대화명은 '학번 이름 지역'으로 적어 주세요. 예) 05 홍길동 창원. 교직원은 '교수 홍길동', '조교 김철수'처럼 직함과 이름을 적습니다.",'주소는 아는 동문께만 전해 주시고, 공개된 곳에는 올리지 말아 주세요.'],r.url,'카카오톡방 들어가기',true,r.code);
 })().catch(function(){});
 })();

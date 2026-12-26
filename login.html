@@ -436,6 +436,7 @@ footer a:hover{color:#fff}
 .pht{display:flex;gap:18px;align-items:center;margin-bottom:18px}.pht canvas{width:128px;height:128px;border-radius:50%;background:#EEF2F6;flex:none;touch-action:none}.pht canvas.mv{cursor:grab}
 .pht .r1{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pht .r1 label{margin:0;cursor:pointer}.pht small{display:block;font-size:12.5px;color:#66727F;margin-top:8px;line-height:1.6}
 .pht input[type=file]{position:absolute;opacity:0;width:1px;height:1px}.pht input[type=file]:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}.pht input[type=range]{width:100%;margin-top:10px;accent-color:var(--navy-800)}
+.fld .kd{display:flex;gap:10px}.fld .kd label{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;border:1px solid #D6DEE6;border-radius:9px;padding:10px 12px;font-size:14.5px;font-weight:600;cursor:pointer;background:#fff}.fld .kd input{width:auto;padding:0;border:0;margin:0;accent-color:var(--navy-800)}.fld .kd label:has(input:checked){border-color:var(--navy-800);background:#F3F6FA}.fld .hn{display:block;margin-top:6px;font-size:12.5px;color:#66727F;line-height:1.6;word-break:keep-all}
 .pht .x{color:#B3261E;text-decoration:underline;font-size:13px;padding:6px}
 .me-ph{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:6px auto 12px}.me-rows a{color:#005AA9;text-decoration:underline;overflow-wrap:anywhere}
 .fld label{display:block;font-size:13px;font-weight:700;color:var(--navy-900);margin-bottom:6px}
@@ -476,7 +477,7 @@ footer a:hover{color:#fff}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.2.76-.75 2.78-.86 3.21-.13.54.2.53.42.39.17-.11 2.72-1.85 3.82-2.6.63.09 1.29.14 1.96.14 5.52 0 10-3.54 10-7.79C22 6.54 17.52 3 12 3z"/></svg>
       카카오로 시작하기
     </button>
-    <div class="auth-note">🛡 <span>가입 후 운영자가 동문 여부(성명·기수)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
+    <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
     <p class="auth-msg" id="guestMsg"></p>
   </div>
 
@@ -488,9 +489,12 @@ footer a:hover{color:#fff}
       <div style="flex:1;min-width:0"><div class="r1"><label><input type="file" id="phF" accept="image/*"><span class="btn btn-line btn-sm">사진 고르기</span></label><button type="button" class="x" id="phX" hidden>사진 지우기</button></div>
       <div id="phZw" hidden><input type="range" id="phZ" min="1" max="3" step="0.01" value="1" aria-label="사진 크기"></div>
       <small id="phH">본인 사진을 올려 주세요. 승인된 동문만 볼 수 있습니다. (선택)</small></div></div>
+    <div class="fld"><label id="fKdL">구분</label><div class="kd" role="radiogroup" aria-labelledby="fKdL"><label><input type="radio" name="fKind" value="alumni" checked> 동문</label><label><input type="radio" name="fKind" value="staff"> 교직원</label></div></div>
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
-    <div class="fld"><label>학번 / 기수 <small>(예: 99학번)</small></label><input id="fCohort" maxlength="20" placeholder="99학번"></div>
+    <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
+    <div class="fld"><label>학번 / 기수 <small id="fCoS">(예: 99학번)</small></label><input id="fCohort" maxlength="20" placeholder="99학번"></div>
     <div class="fld"><label>연락처 <small>(선택 — 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
+    <div class="fld"><label for="fEmail">연락 이메일 <small>(선택 — 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
     <div class="fld"><label>현재 소속 <small>(선택 — 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
     <div class="fld"><label>직함 / 직책 <small>(선택)</small></label><input id="fTitle" maxlength="40" placeholder="예: 대표이사"></div>
     <div class="fld"><label>경력 소개 <small>(선택 — 동문 명부에 함께 표시됩니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
@@ -501,7 +505,7 @@ footer a:hover{color:#fff}
     <div class="fld"><label for="fField">분야 <small>(선택)</small></label><select id="fField" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>자동차·모빌리티</option><option>조선·해양</option><option>에너지·발전</option><option>기계·설비</option><option>로봇·자동화</option><option>반도체·전자</option><option>소재·부품</option><option>항공·우주·방산</option><option>의료기기·바이오</option><option>IT·AI</option><option>건설·플랜트</option><option>교육·연구</option><option>공공기관</option><option>금융·투자</option><option>특허·법률</option><option>경영·창업</option><option>기타</option></select></div>
     <div class="fld"><label for="fOffer">도와드릴 수 있는 일 <small>(선택)</small></label><textarea id="fOffer" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 의료기기 인허가 상담, 후배 진로 상담"></textarea></div>
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 동문에게 내 소개를 공개합니다. 성명, 기수, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 연락처는 나오지 않습니다.</span></label>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 회원에게 내 소개를 공개합니다. 성명, 기수, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnLogout1">로그아웃</button></div>
@@ -514,8 +518,10 @@ footer a:hover{color:#fff}
     <img class="me-ph hide" id="mePh" alt="내 사진">
     <div class="me-rows">
       <div class="r"><b>성명</b><span id="meName">—</span></div>
+      <div class="r"><b>구분</b><span id="meKind">—</span></div>
       <div class="r"><b>학번/기수</b><span id="meCohort">—</span></div>
       <div class="r"><b>연락처</b><span id="mePhone">—</span></div>
+      <div class="r"><b>연락 이메일</b><span id="meEmail">—</span></div>
       <div class="r"><b>현재 소속</b><span id="meCompany">—</span></div>
       <div class="r"><b>직함</b><span id="meTitle">—</span></div>
       <div class="r"><b>경력</b><span id="meCareer" style="white-space:pre-line">—</span></div>
@@ -538,7 +544,7 @@ footer a:hover{color:#fff}
   <!-- 관리자: 승인 관리 -->
   <div id="adminPanel" class="auth-card hide">
     <h3>🛡 운영자 — 가입 승인 관리</h3>
-    <p class="desc">승인 대기 중인 가입 신청입니다. 동문 여부 확인 후 승인해 주세요.</p>
+    <p class="desc">승인 대기 중인 가입 신청입니다. 동문·교직원 여부 확인 후 승인해 주세요.</p>
     <div id="admPending"></div>
     <p class="desc" style="margin-top:18px"><b>전체 회원</b></p>
     <div id="admAll"></div>
@@ -659,7 +665,7 @@ async function boot(){
     p=r2.data;
   }
   if(!p){show('authGuest');$('guestMsg').textContent='프로필을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';return}
-  if(!p.name||!p.cohort){
+  if(!p.name||(p.kind==='staff'?!p.staff_title:!p.cohort)){
     show('authProfile');
     fillForm(p);
     return
@@ -689,9 +695,13 @@ $('phX').onclick=function(){PH.im=null;PH.isNew=false;PH.del=true;$('phF').value
 (function(){var c=$('phV'),d=null;c.onpointerdown=function(e){if(!PH.isNew)return;d=[e.clientX,e.clientY,PH.x,PH.y];c.setPointerCapture(e.pointerId)};c.onpointermove=function(e){if(!d)return;var k=480/c.clientWidth;PH.x=d[2]+(e.clientX-d[0])*k;PH.y=d[3]+(e.clientY-d[1])*k;phDraw()};c.onpointerup=c.onpointercancel=function(){d=null}})();
 function link(id,nm){var v=$(id).value.trim();if(!v)return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;var u;try{u=new URL(v)}catch(e){throw new Error(nm+' 주소를 확인해 주세요.')}
   if(!/^https?:$/.test(u.protocol)||u.hostname.indexOf('.')<0||u.username||/["'<>\\\s]/.test(u.href)||u.href.length>300)throw new Error(nm+' 주소를 확인해 주세요.');return u.href}
+function lab(p){return p&&p.kind==='staff'&&p.staff_title?p.staff_title+' '+(p.name||''):(p&&p.name)||''}
+function setKind(k){[].forEach.call(document.querySelectorAll('[name=fKind]'),function(r){r.checked=r.value===k});$('fStW').classList.toggle('hide',k!=='staff');$('fCoS').textContent=k==='staff'?'(선택 — 동문이면 적어 주세요)':'(예: 99학번)'}
+[].forEach.call(document.querySelectorAll('[name=fKind]'),function(r){r.onchange=function(){setKind(r.value)}});
 function fillForm(p){
   if(p.name)$('fName').value=p.name;
   if(p.cohort)$('fCohort').value=p.cohort;
+  setKind(p.kind==='staff'?'staff':'alumni');$('fStaff').value=p.staff_title||'';$('fEmail').value=p.contact_email||'';
   if(p.phone)$('fPhone').value=p.phone;
   if(p.company)$('fCompany').value=p.company;
   if(p.job_title)$('fTitle').value=p.job_title;
@@ -704,9 +714,9 @@ function fillForm(p){
 function renderStatus(p){
   show('authStatus');
   var st=STAT[p.status]||STAT.pending;
-  $('meName').textContent=p.name||'—';
+  $('meName').textContent=lab(p)||'—';$('meKind').textContent=p.kind==='staff'?'교직원':'동문';
   $('meCohort').textContent=p.cohort||'—';
-  $('mePhone').textContent=p.phone||'—';
+  $('mePhone').textContent=p.phone||'—';$('meEmail').textContent=p.contact_email||'—';
   $('meCompany').textContent=p.company||'—';
   $('meTitle').textContent=p.job_title||'—';
   $('meCareer').textContent=p.career||'—';
@@ -715,8 +725,8 @@ function renderStatus(p){
   $('meRegion').textContent=p.region||'—';$('meField').textContent=p.field||'—';$('meOffer').textContent=p.offer||'—';$('meSeek').textContent=p.seek||'—';
   $('meDir').textContent=p.show_in_directory===true?'공개':'비공개';
   $('meStatus').innerHTML='<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+(ROLE[p.role]?' <span class="stat-badge" style="background:#E8EEF7;color:#2F5496">'+ROLE[p.role]+'</span>':'');
-  var line={pending:'가입 신청이 접수되었습니다. 운영자가 동문 여부를 확인한 뒤 승인해 드립니다. (보통 1~3일)',
-            approved:(p.name?esc(p.name)+' 동문님, ':'')+'환영합니다! 회원 전용 서비스를 이용하실 수 있습니다.',
+  var line={pending:'가입 신청이 접수되었습니다. 운영자가 '+(p.kind==='staff'?'교직원':'동문')+' 여부를 확인한 뒤 승인해 드립니다. (보통 1~3일)',
+            approved:(p.name?esc(lab(p))+(p.kind==='staff'?'님, ':' 동문님, '):'')+'환영합니다! 회원 전용 서비스를 이용하실 수 있습니다.',
             rejected:'가입 승인이 보류되었습니다. 동문 확인이 어려운 경우입니다 — 사무국으로 문의해 주세요.'}[p.status];
   $('statusLine').innerHTML=line;
   $('approvedActions').classList.toggle('hide',p.status!=='approved');
@@ -742,7 +752,7 @@ async function loadAdmin(){
         ?' <button class="del-role" data-role="'+x.id+'" data-to="member" style="border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:#B33">부 관리자 해제</button>'
         :' <button class="del-role" data-role="'+x.id+'" data-to="admin" style="border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit">부 관리자 지정</button>';
     }
-    return '<div class="adm-row"><div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.cohort||'')+(x.phone?' · '+esc(x.phone):'')+'</span></div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+'</span></div>';
+    return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+'</span></div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+'</span></div>';
   }).join('');
   document.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-approve'),'approved')}});
   document.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-reject'),'rejected')}});
@@ -772,7 +782,7 @@ async function loadInbox(){
   act('data-dsu','이 접수 내용을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('submissions').delete().eq('id',id)});
 }
 function admRow(x){
-  return '<div class="adm-row"><div class="who"><b>'+esc(x.name)+'</b><span>'+esc(x.cohort||'')+(x.phone?' · '+esc(x.phone):'')+(x.nickname?' · 카카오:'+esc(x.nickname):'')+'</span></div>'+
+  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 카카오:'+esc(x.nickname):'')+'</span></div>'+
     '<div class="acts"><button class="ok" data-approve="'+x.id+'">승인</button><button class="no" data-reject="'+x.id+'">보류</button></div></div>';
 }
 async function setStatus(id,st){
@@ -788,15 +798,18 @@ $('btnKakao').onclick=async function(){
 };
 
 $('btnSaveProfile').onclick=async function(){
-  var name=$('fName').value.trim(),cohort=$('fCohort').value.trim(),phone=$('fPhone').value.trim();
-  if(!name||!cohort){$('profileMsg').textContent='성명과 학번/기수는 필수입니다.';return}
+  var name=$('fName').value.trim(),cohort=$('fCohort').value.trim(),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim();
+  if(!name){$('profileMsg').textContent='성명은 필수입니다.';return}
+  if(kind==='staff'){if(!stt||stt.length>12||/[<>"'\\\/&]/.test(stt)){$('profileMsg').textContent='교직원은 직함을 적어 주세요. 예: 교수, 조교 (12자까지, 기호 없이)';return}}
+  else if(!cohort){$('profileMsg').textContent='성명과 학번/기수는 필수입니다.';return}
+  if(em&&(em.length>254||!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(em))){$('profileMsg').textContent='연락 이메일 주소를 확인해 주세요. 예: name@example.com';return}
   var ln;try{ln={homepage:link('fHome','홈페이지'),link_sns:link('fSns','SNS'),link_etc:link('fEtc','그 밖의 링크')}}catch(e){$('profileMsg').textContent=e.message;return}
   var btn=$('btnSaveProfile');btn.disabled=true;$('profileMsg').textContent='저장하는 중입니다.';
   var s=await sb.auth.getSession();var uid=s.data.session.user.id,path=PH.old,up=null,st=sb.storage.from('member-photos');
   var fail=async function(m){btn.disabled=false;$('profileMsg').textContent=m;if(up)await st.remove([up])};
   if(PH.del)path=null;
   if(PH.isNew){phDraw();var blob=await new Promise(function(r){$('phV').toBlob(r,'image/jpeg',.86)});var n=uid+'/'+crypto.randomUUID()+'.jpg';var q=await st.upload(n,blob,{contentType:'image/jpeg'});if(q.error)return fail('사진을 올리지 못했습니다: '+q.error.message);up=path=n}
-  var r=await sb.from('profiles').update({name:name,cohort:cohort,phone:phone||null,
+  var r=await sb.from('profiles').update({name:name,cohort:cohort||null,kind:kind,staff_title:kind==='staff'?stt:null,contact_email:em||null,phone:phone||null,
     company:$('fCompany').value.trim()||null,job_title:$('fTitle').value.trim()||null,
     career:$('fCareer').value.trim()||null,region:$('fRegion').value||null,field:$('fField').value||null,offer:$('fOffer').value.trim()||null,seek:$('fSeek').value.trim()||null,
     photo_path:path,homepage:ln.homepage,link_sns:ln.link_sns,link_etc:ln.link_etc,show_in_directory:$('fDir').checked}).eq('id',uid);
@@ -1017,7 +1030,7 @@ boot();
     <input id="lm-pw" type="password" placeholder="비밀번호" autocomplete="current-password">
     <button class="btn btn-brass" onclick="alert('회원 서비스(로그인·명부·게시판)는 현재 구축 중입니다. 오픈 소식은 공지사항으로 안내드립니다.')">로그인</button>
     <p class="join">아직 회원이 아니신가요? <a href="join.html">회원가입 신청</a></p>
-    <div class="approve">🛡 <span>가입 후 운영자가 동문 여부(성명·기수)를 확인하여 승인합니다. 주민등록번호는 수집하지 않습니다.</span></div>
+    <div class="approve">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않습니다.</span></div>
   </div>
 </div>
 <script>
