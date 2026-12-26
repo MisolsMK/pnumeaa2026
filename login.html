@@ -553,6 +553,25 @@ footer a:hover{color:#fff}
     <p class="desc" id="admSv"></p>
     <div id="admSvC"></div>
     <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
+    <h3>AI 연결 설정</h3>
+    <p class="desc">Claude API 키와 워크스페이스 정보를 적는 곳입니다. 키는 암호화해 서버에만 두고, 저장한 뒤에는 끝 네 글자만 보입니다. 주 관리자만 바꿀 수 있습니다.</p>
+    <div id="aiState" class="ais" role="status">불러오는 중입니다.</div>
+    <form id="aiKeyF" autocomplete="off">
+      <div class="fld"><label for="aiKey">API 키 <small>ANTHROPIC_API_KEY · sk-ant- 로 시작</small></label><input id="aiKey" type="password" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" maxlength="400" placeholder="여기에 붙여 넣으세요"></div>
+      <div class="aib"><button class="btn btn-brass" type="submit" id="aiKeyS">키 저장</button><button class="btn btn-line" type="button" id="aiKeyD" hidden>키 지우기</button><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">키 만드는 곳</a></div>
+    </form>
+    <form id="aiSetF">
+      <div class="ai2"><div class="fld"><label for="aiWn">워크스페이스 이름</label><input id="aiWn" maxlength="60" placeholder="예) 기계동문회 홈페이지"></div>
+      <div class="fld"><label for="aiWi">워크스페이스 ID <small>선택</small></label><input id="aiWi" maxlength="70" placeholder="wrkspc_…" spellcheck="false"></div>
+      <div class="fld"><label for="aiMo">모델</label><select id="aiMo"><option value="claude-haiku-5-5">Haiku 5.5 · 빠르고 저렴</option><option value="claude-sonnet-5-5">Sonnet 5.5 · 고른 성능</option><option value="claude-opus-5-5">Opus 5.5 · 길고 복잡한 글</option></select></div>
+      <div class="fld"><label for="aiLi">한 달 사용 한도 <small>글 건수</small></label><input id="aiLi" type="number" min="1" max="5000" inputmode="numeric"></div></div>
+      <label class="aic"><input type="checkbox" id="aiEn"> AI 글쓰기 사용</label>
+      <p class="desc" style="margin:10px 0 14px">API 키는 만들 때 고른 워크스페이스에 묶입니다. 이름과 ID는 어느 워크스페이스의 키인지 알아보려고 적어 두는 칸입니다.</p>
+      <div class="aib"><button class="btn btn-brass" type="submit">설정 저장</button><button class="btn btn-line" type="button" id="aiChk">연결 확인</button></div>
+    </form>
+    <p class="auth-msg" id="aiSetM" role="status"></p>
+    <style>.ais{background:#F4F7FA;border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.7;margin-bottom:16px}.ais b{color:var(--navy-900)}.aib{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.aib a{font-size:13.5px;color:#005AA9;text-decoration:underline}.aib [hidden]{display:none}.ai2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.ai2 select{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 10px;font:inherit;font-size:14.5px;background:#fff}.aic{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700}.aic input{width:18px;height:18px}@media(max-width:560px){.ai2{grid-template-columns:1fr}}</style>
+    <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
     <h3>✨ AI 글쓰기</h3>
     <p class="desc">공지문·보도자료·카카오톡 메시지 등 <b>원문을 그대로 붙여넣으면</b> AI(Claude)가 게시판 글로 정리합니다. 내용을 확인·수정한 뒤 등록하세요.</p>
     <div class="fld"><label>게시 분류</label>
@@ -675,8 +694,8 @@ function renderStatus(p){
 
 async function loadAdmin(){
   $('adminPanel').classList.remove('hide');
-  loadInbox();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
+  loadInbox();loadAi();
+  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
   if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
@@ -769,6 +788,34 @@ $('btnLogout1').onclick=doLogout;
 $('btnLogout2').onclick=doLogout;
 
 
+async function loadAi(){
+  var own=CUR.role==='owner',r=await sb.from('ai_settings').select('*').eq('id',1).maybeSingle(),s=r.data;
+  if(!s){$('aiState').textContent='설정을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
+  var u=await sb.rpc('ai_month_count'),d=function(x){return new Date(x).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})};
+  $('aiState').innerHTML=(s.key_hint?'<b>등록된 키</b> ••••'+esc(s.key_hint)+' · '+esc(d(s.key_set_at)):'<b>등록된 키가 없습니다.</b> 키를 저장하면 AI 글쓰기를 쓸 수 있습니다.')
+    +(s.checked_at?'<br><b>연결 '+(s.check_ok?'정상':'안 됨')+'</b> '+esc(s.check_msg)+' · '+esc(d(s.checked_at)):'')+'<br><b>이번 달</b> '+(u.data||0)+' / '+s.monthly_limit+'건'+(s.enabled?'':' · 꺼 두었습니다');
+  $('aiWn').value=s.workspace_name||'';$('aiWi').value=s.workspace_id||'';$('aiMo').value=s.model;$('aiLi').value=s.monthly_limit;$('aiEn').checked=s.enabled;
+  $('aiKeyD').hidden=!s.key_hint||!own;
+  ['aiKey','aiKeyS','aiWn','aiWi','aiMo','aiLi','aiEn'].forEach(function(i){$(i).disabled=!own});$('aiSetF').querySelector('[type=submit]').disabled=!own;
+}
+function aiSay(t,ok){var m=$('aiSetM');m.style.color=ok?'#1d7a33':'#B33';m.textContent=t}
+async function aiCheck(){
+  aiSay('연결을 확인하는 중입니다.',1);$('aiChk').disabled=true;
+  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({action:'check'})}),j=await r.json();
+    await loadAi();aiSay(j.message||j.error||'확인하지 못했습니다.',!!j.ok)}
+  catch(e){aiSay('연결을 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  $('aiChk').disabled=false}
+$('aiChk').onclick=aiCheck;
+$('aiKeyF').onsubmit=async function(e){e.preventDefault();var k=$('aiKey').value.trim();if(!k){aiSay('API 키를 붙여 넣어 주세요.');return}
+  $('aiKeyS').disabled=true;var r=await sb.rpc('ai_set_key',{p_key:k});$('aiKey').value='';k=null;$('aiKeyS').disabled=false;
+  if(r.error){aiSay(r.error.code==='P0001'?r.error.message:'키를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');return}await loadAi();aiCheck()};
+$('aiKeyD').onclick=async function(){if(!confirm('저장한 API 키를 지울까요? 지우면 AI 글쓰기가 멈춥니다.'))return;var r=await sb.rpc('ai_clear_key');if(r.error){aiSay('지우지 못했습니다: '+r.error.message);return}await loadAi();aiSay('키를 지웠습니다. 콘솔에서도 쓰지 않는 키는 폐기해 주세요.',1)};
+$('aiSetF').onsubmit=async function(e){e.preventDefault();var i=$('aiWi').value.trim(),n=+$('aiLi').value;
+  if(i&&!/^wrkspc_[A-Za-z0-9]{4,60}$/.test(i)){aiSay('워크스페이스 ID는 wrkspc_ 로 시작합니다. 모르시면 비워 두셔도 됩니다.');return}
+  if(!(n>=1&&n<=5000)){aiSay('한 달 사용 한도는 1건에서 5,000건 사이로 적어 주세요.');return}
+  var r=await sb.rpc('ai_save_settings',{p_workspace_name:$('aiWn').value,p_workspace_id:i,p_model:$('aiMo').value,p_enabled:$('aiEn').checked,p_limit:n});
+  if(r.error){aiSay('저장하지 못했습니다: '+r.error.message);return}await loadAi();aiSay('설정을 저장했습니다.',1)};
+
 var AI_TAG=null,AI_SRC=null;
 $('aiGen').onclick=async function(){
   var raw=$('aiRaw').value.trim(),msg=$('aiMsg');
@@ -832,6 +879,8 @@ boot();
           <li><a href="fee.html">회비 안내</a></li>
           <li><a href="together.html">참여하기</a></li>
           <li><a href="newsletter.html">뉴스레터</a></li>
+          <li><a href="seminar.html">기술·산업 세미나</a></li>
+          <li><a href="goods.html">동문회 굿즈</a></li>
           <li><a href="http://loveme.pusan.ac.kr" target="_blank" rel="noopener">기존 사이트·자료실</a></li>
         </ul>
       </div>

@@ -463,11 +463,11 @@ footer a:hover{color:#fff}
     <div class="two">
       <form id="svForm" novalidate>
         <fieldset><legend>참여하고 싶은 행사 <small>여러 개 선택</small></legend><div class="chips"><label><input type="checkbox" name="events" value="golf"><span>골프대회</span></label><label><input type="checkbox" name="events" value="hike"><span>등반대회</span></label><label><input type="checkbox" name="events" value="assembly"><span>정기총회·만찬</span></label><label><input type="checkbox" name="events" value="family"><span>가족 나들이</span></label><label><input type="checkbox" name="events" value="seminar"><span>기술 세미나</span></label><label><input type="checkbox" name="events" value="company"><span>동문 기업 탐방</span></label></div></fieldset>
-        <fieldset><legend>편한 시기</legend><div class="chips"><label><input type="radio" name="season" value="mar-apr"><span>3~4월</span></label><label><input type="radio" name="season" value="may-jun"><span>5~6월</span></label><label><input type="radio" name="season" value="sep-oct"><span>9~10월</span></label><label><input type="radio" name="season" value="nov"><span>11월</span></label><label><input type="radio" name="season" value="any"><span>상관없음</span></label></div></fieldset>
-        <fieldset><legend>편한 요일</legend><div class="chips"><label><input type="radio" name="dayslot" value="weekday-eve"><span>평일 저녁</span></label><label><input type="radio" name="dayslot" value="friday"><span>금요일 낮</span></label><label><input type="radio" name="dayslot" value="saturday"><span>토요일</span></label><label><input type="radio" name="dayslot" value="sunday"><span>일요일</span></label><label><input type="radio" name="dayslot" value="any"><span>상관없음</span></label></div></fieldset>
-        <fieldset><legend>주로 계신 지역</legend><div class="chips"><label><input type="radio" name="region" value="busan"><span>부산·울산·경남</span></label><label><input type="radio" name="region" value="seoul"><span>서울·수도권</span></label><label><input type="radio" name="region" value="other"><span>그 밖의 지역</span></label></div></fieldset>
-        <fieldset><legend>알맞은 참가비 <small>골프 제외, 1인</small></legend><div class="chips"><label><input type="radio" name="fee" value="30k"><span>3만 원까지</span></label><label><input type="radio" name="fee" value="50k"><span>5만 원까지</span></label><label><input type="radio" name="fee" value="100k"><span>10만 원까지</span></label><label><input type="radio" name="fee" value="any"><span>행사에 따라</span></label></div></fieldset>
-        <fieldset><legend>학번대</legend><div class="chips"><label><input type="radio" name="cohort_band" value="60-70"><span>60~70학번대</span></label><label><input type="radio" name="cohort_band" value="80"><span>80학번대</span></label><label><input type="radio" name="cohort_band" value="90"><span>90학번대</span></label><label><input type="radio" name="cohort_band" value="00"><span>00학번대</span></label><label><input type="radio" name="cohort_band" value="10+"><span>10학번 이후</span></label></div></fieldset>
+        <fieldset><legend>편한 시기 <small>여러 개 선택</small></legend><div class="chips"><label><input type="checkbox" name="season" value="mar-apr"><span>3~4월</span></label><label><input type="checkbox" name="season" value="may-jun"><span>5~6월</span></label><label><input type="checkbox" name="season" value="sep-oct"><span>9~10월</span></label><label><input type="checkbox" name="season" value="nov"><span>11월</span></label><label><input type="checkbox" name="season" value="any"><span>상관없음</span></label></div></fieldset>
+        <fieldset><legend>편한 요일 <small>여러 개 선택</small></legend><div class="chips"><label><input type="checkbox" name="dayslot" value="weekday-eve"><span>평일 저녁</span></label><label><input type="checkbox" name="dayslot" value="friday"><span>금요일 낮</span></label><label><input type="checkbox" name="dayslot" value="saturday"><span>토요일</span></label><label><input type="checkbox" name="dayslot" value="sunday"><span>일요일</span></label><label><input type="checkbox" name="dayslot" value="any"><span>상관없음</span></label></div></fieldset>
+        <fieldset><legend>주로 계신 지역 <small>여러 개 선택</small></legend><div class="chips"><label><input type="checkbox" name="region" value="busan"><span>부산·울산·경남</span></label><label><input type="checkbox" name="region" value="seoul"><span>서울·수도권</span></label><label><input type="checkbox" name="region" value="other"><span>그 밖의 지역</span></label></div></fieldset>
+        <fieldset><legend>알맞은 참가비 <small>여러 개 선택 · 골프 제외, 1인</small></legend><div class="chips"><label><input type="checkbox" name="fee" value="30k"><span>3만 원</span></label><label><input type="checkbox" name="fee" value="50k"><span>5만 원</span></label><label><input type="checkbox" name="fee" value="100k"><span>10만 원</span></label><label><input type="checkbox" name="fee" value="any"><span>행사에 따라</span></label></div></fieldset>
+        <fieldset><legend>학번대 <small>하나만 선택</small></legend><div class="chips"><label><input type="radio" name="cohort_band" value="60-70"><span>60~70학번대</span></label><label><input type="radio" name="cohort_band" value="80"><span>80학번대</span></label><label><input type="radio" name="cohort_band" value="90"><span>90학번대</span></label><label><input type="radio" name="cohort_band" value="00"><span>00학번대</span></label><label><input type="radio" name="cohort_band" value="10+"><span>10학번 이후</span></label></div></fieldset>
         <div class="fd"><label class="lb" for="svC">바라는 점 <small>선택 · 이름이나 연락처는 적지 말아 주세요</small></label><textarea id="svC" maxlength="300"></textarea></div>
         <button class="btn btn-brass" style="width:100%" type="submit">설문 보내기</button>
         <p class="msg" id="svMsg" role="status"></p>
@@ -524,6 +524,8 @@ footer a:hover{color:#fff}
           <li><a href="fee.html">회비 안내</a></li>
           <li><a href="together.html">참여하기</a></li>
           <li><a href="newsletter.html">뉴스레터</a></li>
+          <li><a href="seminar.html">기술·산업 세미나</a></li>
+          <li><a href="goods.html">동문회 굿즈</a></li>
           <li><a href="http://loveme.pusan.ac.kr" target="_blank" rel="noopener">기존 사이트·자료실</a></li>
         </ul>
       </div>
@@ -591,14 +593,14 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
 <script>
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
-var L={"events": [["golf", "골프대회"], ["hike", "등반대회"], ["assembly", "정기총회·만찬"], ["family", "가족 나들이"], ["seminar", "기술 세미나"], ["company", "동문 기업 탐방"]], "season": [["mar-apr", "3~4월"], ["may-jun", "5~6월"], ["sep-oct", "9~10월"], ["nov", "11월"], ["any", "상관없음"]], "dayslot": [["weekday-eve", "평일 저녁"], ["friday", "금요일 낮"], ["saturday", "토요일"], ["sunday", "일요일"], ["any", "상관없음"]]};
+var L={"events": [["golf", "골프대회"], ["hike", "등반대회"], ["assembly", "정기총회·만찬"], ["family", "가족 나들이"], ["seminar", "기술 세미나"], ["company", "동문 기업 탐방"]], "season": [["mar-apr", "3~4월"], ["may-jun", "5~6월"], ["sep-oct", "9~10월"], ["nov", "11월"], ["any", "상관없음"]], "region": [["busan", "부산·울산·경남"], ["seoul", "서울·수도권"], ["other", "그 밖의 지역"]], "fee": [["30k", "3만 원"], ["50k", "5만 원"], ["100k", "10만 원"], ["any", "행사에 따라"]], "dayslot": [["weekday-eve", "평일 저녁"], ["friday", "금요일 낮"], ["saturday", "토요일"], ["sunday", "일요일"], ["any", "상관없음"]]};
 function $(i){return document.getElementById(i)}
 function post(p,b){return fetch(U+p,{method:'POST',headers:{apikey:K,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)}).then(function(r){if(r.ok)return r;return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.code==='P0001'?j.message:'보내지 못했습니다. 잠시 뒤 다시 시도하시거나 사무국(051-510-1463)으로 알려 주세요.')})})}
 function bars(){
   fetch(U+'rpc/survey_summary',{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-    $('svTotal').textContent=d.total?('동문 '+d.total+'분이 답해 주셨습니다.'):'아직 응답이 없습니다. 첫 번째로 답해 주세요.';
+    $('svTotal').textContent=d.total?('동문 '+d.total+'분이 답해 주셨습니다. 여러 개를 고를 수 있어 합계는 응답 수보다 클 수 있습니다.'):'아직 응답이 없습니다. 첫 번째로 답해 주세요.';
     var w=$('svBars');w.textContent='';if(!d.total)return;
-    [['events','참여하고 싶은 행사'],['season','편한 시기'],['dayslot','편한 요일']].forEach(function(g){
+    [['events','참여하고 싶은 행사'],['season','편한 시기'],['dayslot','편한 요일'],['region','계신 지역'],['fee','알맞은 참가비']].forEach(function(g){
       var h=document.createElement('h4');h.textContent=g[1];w.appendChild(h);
       L[g[0]].forEach(function(o){var n=(d[g[0]]||{})[o[0]]||0,r=document.createElement('div');r.className='svb';
         var a=document.createElement('span');a.textContent=o[1];var b=document.createElement('div'),i=document.createElement('i');i.style.width=(100*n/d.total)+'%';b.appendChild(i);
@@ -610,11 +612,12 @@ function done(){$('svForm').innerHTML='<h3 style="font-family:var(--serif);font-
 var KEY='pnume_sv_events-2027';
 try{if(localStorage.getItem(KEY))done()}catch(e){}
 bars();
+$('svForm').addEventListener('change',function(e){var x=e.target;if(x.type!=='checkbox'||!x.checked)return;this.querySelectorAll('[name='+x.name+']:checked').forEach(function(o){if(o!==x&&(x.value==='any'||o.value==='any'))o.checked=false})});
 $('svForm').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,m=$('svMsg');
   var ev=[].map.call(f.querySelectorAll('[name=events]:checked'),function(x){return x.value});
   var b={survey:'events-2027',events:ev},miss=ev.length?null:'참여하고 싶은 행사';
-  [['season','편한 시기'],['dayslot','편한 요일'],['region','지역'],['fee','참가비'],['cohort_band','학번대']].forEach(function(q){var c=f.querySelector('[name='+q[0]+']:checked');if(c)b[q[0]]=c.value;else if(!miss)miss=q[1]});
+  [['season','편한 시기'],['dayslot','편한 요일'],['region','지역'],['fee','참가비'],['cohort_band','학번대']].forEach(function(q){var c=[].map.call(f.querySelectorAll('[name='+q[0]+']:checked'),function(x){return x.value});if(c.length)b[q[0]]=q[0]==='cohort_band'?c[0]:c;else if(!miss)miss=q[1]});
   if(miss){m.textContent="'"+miss+"' 항목을 골라 주세요.";return}
   b.comment=$('svC').value.trim()||null;
   var bt=f.querySelector('[type=submit]');bt.disabled=true;m.textContent='';
