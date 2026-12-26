@@ -2,7 +2,7 @@
 // 로그인하지 않았거나 승인 전이면 자료를 요청하지 않습니다. 서버도 승인 회원에게만 답합니다.
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('[data-mech]');if(!H)return;
-var sb=null,ME=null,ADM=false,D={eq:[],nt:[],wk:[]},F={},CUR='';
+var sb=null,ME=null,ADM=false,D={eq:[],nt:[],wk:[],mt:[]},F={},CUR='';
 var RG=['서울','경기·인천','부산','울산·경남','대구·경북','대전·충청','광주·전라','강원·제주','해외'];
 var CAT=['가공','측정','시험','해석·소프트웨어','기타'],MODE=['대여','위탁 가공','시험 대행','견학'];
 var STG=['설계','제작·가공','조립·시공','시험·검증','운전·정비','관리·소통'];
@@ -11,7 +11,9 @@ var THM=['조선·해양','자동차·철도','항공·우주·방산','에너�
 var SD=['서울','부산','대구','인천','광주','대전','울산','세종','경기','강원','충북','충남','전북','전남','경북','경남','제주','해외'];
 var ROOM={equipment:['장비 품앗이','동문 회사의 가공·측정·시험 장비를 서로 빌리고 맡깁니다.','영국 대학들이 연구 장비를 한곳에서 찾게 모은 equipment.data(2013)'],
   notes:['현장 노트','현장에서 겪은 문제와 배운 점을 정해진 틀로 남깁니다.','일본 JST 실패지식 데이터베이스(2003), 미국 NASA 교훈 시스템'],
-  works:['우리가 만든 것들','동문이 참여한 기계, 설비, 제품을 연대와 지역으로 모읍니다.','미국기계학회(ASME)의 기계공학 기념물 제도(1971)']};
+  works:['우리가 만든 것들','동문이 참여한 기계, 설비, 제품을 연대와 지역으로 모읍니다.','미국기계학회(ASME)의 기계공학 기념물 제도(1971)'],
+  mentor:['선배 상담','진로와 기술, 창업을 두고 선배와 이야기합니다.','미국 조지아텍 동문회 Mentor Jackets, 링크드인 동문 도구(2011)']};
+var TOP=['진로·취업','이직·경력 전환','기술·전공','대학원·유학','창업','해외 근무'];
 
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f){var b=el('button',c,x);b.type='button';b.onclick=f;return b}
@@ -56,7 +58,7 @@ async function plate(cv){
 }
 function drawPlate(){
   var w=el('section','mh-p'),c=el('canvas'),r=el('div'),m=el('p','cm');m.setAttribute('role','status');
-  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 가입을 승인받은 순서입니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
+  add(r,el('h2',null,'내 명판'),el('p',null,'기계마다 붙는 명판처럼, 회원마다 하나뿐인 번호를 새겼습니다. 번호는 1000번부터 가입을 승인받은 순서로 이어집니다.'),btn('btn btn-brass','그림으로 저장',function(){c.toBlob(function(b){var a=el('a');a.href=URL.createObjectURL(b);a.download='기계동문회 명판 '+String(ME.member_no).padStart(4,'0')+'.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);say(m,'저장했습니다. 이 명판은 회원님께만 보입니다.',1)},'image/png')}),m,
     el('p','src','어디서 배웠나: 캐나다 아이언 링(1925), 미국 Order of the Engineer(1970)'));add(w,c,r);plate(c);return w}
 
 /* ---------- 틀 ---------- */
@@ -67,8 +69,8 @@ function shell(){
 }
 function waiting(){return D.nt.concat(D.wk).filter(function(x){return x.status==='review'})}
 function tabs(){TABS.textContent='';Object.keys(ROOM).concat(ADM?['review']:[]).forEach(function(k){var n=k==='review'?waiting().length:0,b=btn('',k==='review'?'검토 대기'+(n?' '+n:''):ROOM[k][0],function(){go(k)});b.setAttribute('aria-pressed',String(k===CUR));TABS.appendChild(b)})}
-function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();({equipment:eqRoom,notes:ntRoom,works:wkRoom,review:rvRoom})[k]()}
-async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[]}}
+function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();({equipment:eqRoom,notes:ntRoom,works:wkRoom,mentor:mtRoom,review:rvRoom})[k]()}
+async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list'),sb.rpc('mentor_list')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[],mt:r[3].data||[]}}
 async function again(){await load();go(CUR)}
 function head(k,label,f){BODY.textContent='';var h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM[k][0]),el('p',null,ROOM[k][1]));add(h,l,btn('btn btn-brass',label,function(){f(fb)}));add(BODY,h,fb);return fb}
 function foot(k){BODY.appendChild(el('p','src','어디서 배웠나: '+ROOM[k][2]))}
@@ -142,6 +144,35 @@ function wkForm(h,x){var o=x||{},t=inp('text',o.title,80,'예) ○○대교 현�
   box(h,x?'제보 고치기':'제보하기',[el('p','me','회사나 기관이 공개한 자료로 확인되는 것만 싣습니다. 방산과 원전은 회사가 공개를 허락한 내용만 적어 주세요. 개인의 공은 “참여”로 적습니다.'),fld('이름',t),two(fld('시작한 해',a),fld('마친 해 (선택)',b)),two(fld('주제',th),fld('지역',sd)),fld('장소 (선택)',pl),fld('무엇인가',su),fld('동문이 맡은 일',ro),fld('참여한 분 (선택)',pe),pk,fld('확인할 수 있는 자료 주소',so,'한 줄에 하나씩, 세 개까지 적습니다.'),f.L],x?'다시 확인받기':'제보하기',function(s,m){
     var u=so.value.split(/\s+/).filter(Boolean);if(t.value.trim().length<2)return say(m,'이름을 적어 주세요.');if(!(+a.value>=1946&&+a.value<=2100))return say(m,'시작한 해를 네 자리로 적어 주세요.');if(b.value&&+b.value<+a.value)return say(m,'마친 해가 시작한 해보다 빠릅니다.');if(!th.value||!sd.value)return say(m,'주제와 지역을 골라 주세요.');if(su.value.trim().length<10)return say(m,'무엇인지 열 자 이상 적어 주세요.');if(ro.value.trim().length<5)return say(m,'동문이 맡은 일을 적어 주세요.');if(pe.value.trim()&&!pk.i.checked)return say(m,'참여한 분의 동의를 받았는지 표시해 주세요.');if(!u.length||u.length>3||u.some(function(z){return !/^https?:\/\/[^\s"'<>\\]+$/.test(z)}))return say(m,'https:// 로 시작하는 자료 주소를 한 개에서 세 개까지 적어 주세요.');
     save('works',x,{title:t.value.trim(),year_from:+a.value,year_to:b.value?+b.value:null,theme:th.value,sido:sd.value,place_name:val(pl),summary:su.value.trim(),role_note:ro.value.trim(),people:val(pe),people_ok:pk.i.checked,source_urls:u},f,'image_path',s,m,'제보해 주셔서 고맙습니다. 운영자가 자료를 확인하면 번호를 붙여 올립니다.')})}
+
+/* ---------- 5단계: 진로 지도와 선배 상담 ---------- */
+var CS={region:null,field:null,func:null},CN=0;
+async function career(h){ // 이름 없는 집계. 5명 미만은 서버가 숫자를 내어 주지 않고, 나머지도 5명 단위로 내립니다.
+  var my=++CN,r=await sb.rpc('career_stats',{p_region:CS.region,p_field:CS.field,p_func:CS.func}),d=r.data;if(my!==CN||!h.isConnected)return;h.textContent='';
+  if(r.error){h.appendChild(none('진로 지도를 불러오지 못했습니다.'));return}
+  if(!d.open){if(ADM)h.appendChild(el('p','adm','운영자에게만 보이는 안내: 진로 지도는 승인 회원이 100명이 되면 저절로 열립니다. 지금 '+d.members+'명입니다. 적은 수로 그리면 누구인지 드러나기 때문입니다.'));return}
+  var w=el('section','cr'),on=[CS.region,CS.field,CS.func].filter(Boolean),t=el('div','mh-h'),l=el('div');add(l,el('h2',null,'동문 진로 지도'),el('p',null,on.length?on.join(' · ')+(d.few?'에 해당하는 회원은 5명 미만입니다.':'에 해당하는 회원 약 '+d.total+'명입니다.'):'회원 약 '+d.total+'명이 일하는 지역과 분야, 직무입니다. 막대를 누르면 그 조건으로 좁혀집니다.'));add(t,l,on.length?btn('btn btn-line','전체 보기',function(){CS={region:null,field:null,func:null};career(h)}):null);w.appendChild(t);
+  if(!d.few){var g=el('div','cr-g');[['region','지역'],['field','분야'],['func','직무']].forEach(function(a){var c=el('div'),mx=Math.max.apply(null,d[a[0]].map(function(z){return z.n}).concat(5));c.appendChild(el('h3',null,a[1]));
+    d[a[0]].forEach(function(z){var b=btn('br','',function(){CS[a[0]]=CS[a[0]]===z.k?null:z.k;career(h)}),i=el('i');i.style.width=(z.n?Math.max(4,z.n/mx*100):2)+'%';b.setAttribute('aria-pressed',String(CS[a[0]]===z.k));add(b,el('span',null,z.k),el('em',null,z.n?'약 '+z.n+'명':'5명 미만'),i);c.appendChild(b)});g.appendChild(c)});w.appendChild(g)}
+  w.appendChild(el('p','me','이름 없이 센 수입니다. 5명 단위로 내려 적고, 5명 미만은 수를 밝히지 않습니다.'));h.appendChild(w)}
+function mtRoom(){
+  BODY.textContent='';var ch=el('div');BODY.appendChild(ch);var mine=D.mt.filter(function(x){return x.mine})[0],h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM.mentor[0]),el('p',null,ROOM.mentor[1]+' 한 해 동안, 한 달에 한 번쯤 만나거나 통화하는 가벼운 약속입니다.'));add(h,l,btn('btn btn-brass',mine?'내 소개 고치기':'상담 선배로 나서기',function(){mtForm(fb,mine)}));add(BODY,h,fb);
+  var L=el('div','mh-c'),V=D.mt.filter(function(x){return x.active||x.mine});if(V.length)BODY.appendChild(filt('mt',[['t',TOP,'모든 주제'],['r',RG,'모든 지역']],draw));BODY.appendChild(L);foot('mentor');draw();career(ch);
+  if(!ME.job_function){var p=el('p','me jf','마이페이지에 직무를 적어 두시면 상담할 분이 서로를 알아보기 쉽습니다. ');p.appendChild(lnk('txb','직무 적기','login.html#edit'));BODY.insertBefore(p,BODY.lastChild)}
+  function draw(){var f=F.mt||{};L.textContent='';var a=V.filter(function(x){return (!f.t||x.topics.indexOf(f.t)>-1)&&(!f.r||x.region===f.r)});
+    if(!a.length)L.appendChild(none(V.length?'조건에 맞는 선배가 없습니다. 조건을 줄여 보세요.':'아직 나선 선배가 없습니다. 후배 한 명과 한 달에 한 번 이야기해 주실 분을 기다립니다.'));
+    a.forEach(function(x){var c=el('article','cd'),t=el('div','tg');x.topics.forEach(function(z){t.appendChild(el('span','tag',z))});if(!x.active)t.appendChild(el('span','tag w','쉬는 중'));
+      add(c,t,el('h3',null,x.name+(x.cohort?' '+x.cohort:'')),el('p','me',[x.company,x.job_title].filter(Boolean).join(' · ')),el('p','me',[x.region,x.field,x.job_function].filter(Boolean).join(' · ')),el('p',null,x.intro),el('p','me',x.left_seats?'올해 남은 자리 '+x.left_seats+'명':'올해 자리가 모두 찼습니다'));
+      if(x.mine){var w=el('div','ow');add(w,btn('txb',x.active?'잠시 쉬기':'다시 받기',async function(){var r=await sb.from('mentors').update({active:!x.active}).eq('id',x.id);if(r.error)alert(err(r.error));again()}),btn('txb','고치기',function(){mtForm(fb,x)}));c.appendChild(w)}
+      else if(x.active&&x.left_seats){var q=el('div');add(c,btn('btn btn-line','상담 신청하기',function(){mtAsk(q,x)}),q)}
+      if(x.mine||ADM){var z=x.mine?c.lastChild:el('div','ow');z.appendChild(btn('txb d','내리기',async function(){if(!confirm('상담 선배 소개를 내릴까요? 이미 주고받은 인사는 남습니다.'))return;var r=await sb.from('mentors').delete().eq('id',x.id).select('id');if(r.error||!r.data.length)alert(r.error?err(r.error):'내리지 못했습니다.');again()}));c.appendChild(z)}
+      L.appendChild(c)})}
+}
+function mtForm(h,x){var o=x||{},T=TOP.map(function(t){return chk(t,(o.topics||[]).indexOf(t)>-1)}),w=el('fieldset','ckf'),i=inp('area',o.intro,300,'예) 공작기계 설계를 25년 했습니다. 설계 직무를 준비하는 후배를 돕겠습니다.'),c=sel(['1','2','3','4','5'],String(o.capacity||2));w.appendChild(el('legend',null,'이야기할 수 있는 주제'));T.forEach(function(k){w.appendChild(k)});
+  box(h,x?'내 소개 고치기':'상담 선배로 나서기',[w,fld('한마디 소개',i),fld('한 해에 만날 수 있는 후배 수',c),el('p','me','성함, 학번(직함), 소속, 직함, 지역, 분야, 직무가 승인 회원에게 함께 보입니다. 명부에 공개하지 않은 분도 이 자리에는 나옵니다. 언제든 쉬거나 내리실 수 있습니다.')],x?'저장':'나서기',function(s,m){var t=TOP.filter(function(_,k){return T[k].i.checked});if(!t.length)return say(m,'주제를 하나 이상 골라 주세요.');if(i.value.trim().length<5)return say(m,'소개를 다섯 자 이상 적어 주세요.');save('mentors',x,{topics:t,intro:i.value.trim(),capacity:+c.value},null,null,s,m,x?'고쳤습니다.':'나서 주셔서 고맙습니다. 신청은 회원 마당의 인사함으로 옵니다.')})}
+function mtAsk(h,x){var p=sel(x.topics),t=inp('area','',500,'지금 하는 일과 여쭙고 싶은 것을 적어 주세요.'),ct=[ME.phone,ME.contact_email].filter(Boolean).join(', '),k=ct?chk('내 연락처('+ct+')도 알려 줍니다'):el('p','me','연락처를 함께 알리려면 마이페이지에 전화번호나 연락 이메일을 먼저 적어 주세요.');
+  box(h,'상담 신청하기',[fld('주제',p),fld('신청 내용',t),k,el('p','me','성명, 학번, 소속, 직함이 함께 전해집니다. 선배가 받아들이면 회원 마당의 인사함에 답이 옵니다.')],'신청하기',async function(s,m){if(t.value.trim().length<2){say(m,'신청 내용을 적어 주세요.');return}s.disabled=true;var r=await sb.rpc('ask_mentor',{p_mentor:x.id,p_topic:p.value,p_message:t.value.trim(),p_share:!!(k.i&&k.i.checked)});if(r.error){s.disabled=false;say(m,err(r.error));return}
+    h.textContent='';var d=el('p','cm ok','신청했습니다. ');d.setAttribute('role','status');d.appendChild(lnk('','인사함 열기','members.html#hi'));h.appendChild(d)})}
 
 /* ---------- 운영자: 검토 대기, 옛 공개 사진 옮기기 ---------- */
 async function rvRoom(){
