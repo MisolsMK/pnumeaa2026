@@ -645,12 +645,12 @@ function go(n){AT=(AT+n+SET.length)%SET.length;big()}
 $('phDlg').querySelector('.pv').onclick=function(){go(-1)};$('phDlg').querySelector('.nx').onclick=function(){go(1)};
 $('phDlg').addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 ['evDlg','phDlg'].forEach(function(i){var d=$(i);d.querySelector('.dx').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
-function open(e){var b=$('edIn');b.textContent='';b.appendChild(el('p','mt',meta(e)));var h=el('h2',null,e.title);h.id='edT';b.appendChild(h);b.appendChild(el('p','bd',e.body||e.summary||''));if(e.ph.length)b.appendChild(grid(e));$('evDlg').showModal();$('evDlg').scrollTop=0}
+function open(e){var b=$('edIn');b.textContent='';b.appendChild(el('p','mt',meta(e)));var h=el('h2',null,e.title);h.id='edT';b.appendChild(h);var bd=el('p','bd');(e.body||e.summary||'').split(/(https:\/\/pnume\.me\/[\w.#\/-]*)/).forEach(function(t,i){if(i%2){var a=el('a',null,'강연 내용 보기');a.href=t;a.style.cssText='color:#005AA9;font-weight:700;text-decoration:underline';bd.appendChild(a)}else bd.appendChild(document.createTextNode(t))});b.appendChild(bd);if(e.ph.length)b.appendChild(grid(e));$('evDlg').showModal();$('evDlg').scrollTop=0}
 function draw(){
   var pub=EV.filter(function(e){return e.status==='published'}),L=$('evList'),G=$('galList');L.textContent='';G.textContent='';
   if(!pub.length)L.appendChild(el('p','evn','아직 올린 행사 기록이 없습니다.'));
   var n=pub.reduce(function(a,e){return a+(e.headcount||0)},0);
-  if(pub.length)$('evSum').textContent='행사 '+pub.length+'회에 연인원 '+n+'명이 함께했습니다. 행사를 누르면 자세한 기록과 사진을 보실 수 있습니다.';
+  if(pub.length)$('evSum').textContent='지난 행사 '+pub.length+'건을 모았습니다. 인원을 기록한 자리만 더해도 연인원 '+n+'명이 함께했습니다. 행사를 누르면 자세한 기록과 사진을 보실 수 있습니다.';
   pub.forEach(function(e){
     var c=el('button','evc');c.type='button';var v=el('span','cv'+(e.ph.length?'':' no'));
     if(e.ph.length){var im=el('img');im.src=th(e.ph[0].image_url);im.loading='lazy';im.alt='';v.appendChild(im);v.appendChild(el('i',null,'사진 '+e.ph.length+'장'))}else v.textContent=String(e.held_on).slice(0,7).replace('-','. ');
@@ -664,7 +664,7 @@ function load(){
   var h={apikey:K};
   var p=sb?sb.from('events').select('*,event_photos(*)').order('held_on',{ascending:false}).then(function(r){if(r.error)throw r.error;return r.data})
     :fetch(U+'/rest/v1/events?select=*,event_photos(*)&order=held_on.desc',{headers:h}).then(function(r){if(!r.ok)throw 0;return r.json()});
-  return p.then(function(d){EV=d;EV.forEach(function(e){e.ph=(e.event_photos||[]).sort(function(a,b){return a.sort-b.sort||(a.created_at<b.created_at?-1:1)})});draw()})
+  return p.then(function(d){EV=d;EV.forEach(function(e){e.ph=(e.event_photos||[]).sort(function(a,b){return a.sort-b.sort||(a.created_at<b.created_at?-1:1)})});draw();var m=/^#e-([0-9a-f]{8})$/.exec(location.hash);if(m){history.replaceState(null,'',location.pathname);var x=EV.filter(function(e){return e.id.indexOf(m[1])===0&&e.status==='published'})[0];if(x)open(x)}})
    .catch(function(){$('evList').textContent='';$('evList').appendChild(el('p','evn','행사 기록을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'));$('galList').textContent=''});
 }
 // ---- 운영자 ----
