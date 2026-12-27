@@ -772,7 +772,7 @@ fetch(U+'popups?select=id,title,body,image_url,link_url,link_label&order=created
   box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','동문회 안내');box.tabIndex=-1;
   var x=el('button','x2','\u00d7');x.type='button';x.setAttribute('aria-label','닫기');box.appendChild(x);
   var S=rows.map(function(p){var d=el('div','nsl');
-    if(p.image_url){box.classList.add('pimg');var im=el('img');im.src=p.image_url;im.alt=[p.title,p.body].filter(Boolean).join('. ');d.appendChild(im)}
+    if(p.image_url){box.classList.add('pimg');var im=el('img');im.src=p.image_url.replace(/^https:\/\/pnume\.me\//,'');im.alt=[p.title,p.body].filter(Boolean).join('. ');d.appendChild(im)}
     else{var hd=el('div','hd');hd.appendChild(el('b',null,p.title));d.appendChild(hd);var bd=el('div','bd');String(p.body||'').split(/\n+/).forEach(function(l){if(l.trim())bd.appendChild(el('p',null,l))});d.appendChild(bd)}
     st.appendChild(d);return d});
   box.appendChild(st);

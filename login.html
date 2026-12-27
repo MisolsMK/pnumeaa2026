@@ -935,7 +935,7 @@ async function loadPop(){
   var r=await sb.from('popups').select('*').order('created_at',{ascending:false}),w=$('ppL'),t=kday();w.textContent='';PP=r.data||[];
   var ps=await sb.from('posts').select('id,title').order('published_at',{ascending:false}).limit(60),gs=await sb.from('goods').select('id,name');NM={};PP.forEach(function(p){NM[p.id]=p.title});(ps.data||[]).forEach(function(p){NM[p.id]=p.title});(gs.data||[]).forEach(function(p){NM[p.id]=p.name});
   if(!PP.length){w.appendChild(mk('p','desc','만들어 둔 팝업이 없습니다.'));return}
-  PP.forEach(function(p){var d=mk('div','ppr'),v=p.image_url?mk('img'):mk('i');if(p.image_url){v.src=p.image_url;v.alt=''}d.appendChild(v);
+  PP.forEach(function(p){var d=mk('div','ppr'),v=p.image_url?mk('img'):mk('i');if(p.image_url){v.src=p.image_url.replace(/^https:\/\/pnume\.me\//,'');v.alt=''}d.appendChild(v);
     var m=mk('div'),st=!p.active?'내려 둠':p.starts_at>t?'띄울 예정':p.ends_at&&p.ends_at<t?'기간이 끝남':'띄우는 중';m.appendChild(mk('b',null,p.title));m.appendChild(mk('small',st==='띄우는 중'?'on':null,st));m.appendChild(mk('small',null,p.starts_at+' ~ '+(p.ends_at||'기한 없음')));d.appendChild(m);
     var a=mk('div'),b1=mk('button',null,'고치기'),b2=mk('button',null,p.active?'내리기':'띄우기'),b3=mk('button','dl','지우기');
     b1.onclick=function(){cards($('ppP'),[{type:'popup_update',id:p.id,title:p.title,body:p.body,link_url:p.link_url||'',link_label:p.link_label||'',starts_at:p.starts_at,ends_at:p.ends_at||'',_pick:1}],'직접 고침',null,'ppM');note('ppM','',1);$('ppP').scrollIntoView({behavior:'smooth',block:'nearest'})};
