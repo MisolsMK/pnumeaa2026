@@ -16,7 +16,7 @@ var WHEN=[['기술 문제가 막혔습니다','consult','하려는 일, 해 본 
  ['같은 실패를 되풀이하고 싶지 않습니다','notes','먼저 겪은 분의 상황, 원인, 배운 점을 읽습니다.'],
  ['진로나 창업을 의논하고 싶습니다','mentor','주제와 지역으로 선배를 골라 상담을 청합니다.'],
  ['우리가 만든 것을 남기고 싶습니다','works','기계와 설비, 제품을 확인한 자료와 함께 기록합니다.'],
- ['기술력을 알리고 싶습니다','certs','이 화면 맨 위에서 동문기업 인증 명판을 봅니다.']];
+ ['기술력을 알리고 싶습니다','certs','동문 기업 화면에서 인증 명판을 봅니다.']];
 var REAL=[['LG전자','첨단냉동공조 에너지센터(LG CARE)에서 인재 확보와 재교육, 연구개발을 하나로 이은 프로그램을 운영합니다.',MEU+'sub07/sub05.php'],
  ['한화에어로스페이스','산학 과제를 중심으로 협력 체계(HUB)를 두고 공동연구와 인재 양성을 함께 합니다.',MEU+'sub07/sub05.php'],
  ['롤스로이스','대학기술센터에서 가스터빈 엔진의 열관리 기술을 국제 공동연구로 다룹니다.',MEU+'sub04/sub04.php'],
@@ -31,7 +31,7 @@ st.textContent='.m3-w{list-style:none;margin:0 0 44px;padding:0;border-top:1px s
 +'.m3-r{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.m3-r li{display:grid;grid-template-columns:230px minmax(0,1fr) auto;gap:3px 22px;padding:14px 4px;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.7;word-break:keep-all}.m3-r b{color:var(--navy-800);font-size:16.5px}.m3-r a{color:#005AA9;text-decoration:underline;white-space:nowrap}'
 +'.mh .m3-l summary{display:grid;grid-template-columns:132px minmax(0,1.05fr) minmax(0,1.25fr);gap:2px 22px;align-items:center;padding:13px 40px 13px 4px}.m3-l summary:hover{background:#F6F8FA}.m3-l summary b{font-size:17px;color:var(--navy-800)}.m3-l summary span{font-size:15.5px;line-height:1.6;word-break:keep-all}.m3-l summary .on{display:inline-block;font-size:13px;font-weight:700;color:#1d7a33;margin-left:8px}.m3-l .in{padding:4px 4px 22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px 40px;align-items:start}.m3-l .in>.fm{grid-column:1/-1}.m3-l .in>.fm:empty{display:none}.m3-l ul{margin:4px 0 14px;padding-left:19px;font-size:16px;line-height:1.8;word-break:keep-all}.m3-l .in .pa a{overflow-wrap:anywhere}'
 +'.m3-f{display:grid;grid-template-columns:200px 200px minmax(0,1fr);gap:10px;margin-bottom:8px}.m3-n{font-size:15px!important;color:var(--ink-soft);margin:0 0 10px!important}'
-+'.mh-t,.mh-ct{scroll-margin-top:96px}.m3-k .bd+.tg,.m3-q p+.tg{margin-top:10px}.m3-k{margin-bottom:16px}.m3-k h3{font-size:19px}.m3-k .bd{white-space:pre-line;max-width:74ch}@media(max-width:860px){.m3-w button{grid-template-columns:minmax(0,1fr) auto}.m3-w span{grid-column:1/-1;grid-row:2}.mh .m3-l summary{grid-template-columns:minmax(0,1fr)}.m3-l .in,.m3-r li{grid-template-columns:minmax(0,1fr)}.m3-f{grid-template-columns:1fr 1fr}.m3-f input{grid-column:1/-1}}@media(max-width:520px){.m3-s li{grid-template-columns:30px minmax(0,1fr)}.m3-s .txb{grid-column:2;justify-self:start}}';
++'.mh-t{scroll-margin-top:96px}.m3-k .bd+.tg,.m3-q p+.tg{margin-top:10px}.m3-k{margin-bottom:16px}.m3-k h3{font-size:19px}.m3-k .bd{white-space:pre-line;max-width:74ch}@media(max-width:860px){.m3-w button{grid-template-columns:minmax(0,1fr) auto}.m3-w span{grid-column:1/-1;grid-row:2}.mh .m3-l summary{grid-template-columns:minmax(0,1fr)}.m3-l .in,.m3-r li{grid-template-columns:minmax(0,1fr)}.m3-f{grid-template-columns:1fr 1fr}.m3-f input{grid-column:1/-1}}@media(max-width:520px){.m3-s li{grid-template-columns:30px minmax(0,1fr)}.m3-s .txb{grid-column:2;justify-self:start}}';
 document.head.appendChild(st);
 
 function kd(d){var a=String(d).slice(0,10).split('-');return a[0]+'.\u00a0'+ +a[1]+'.\u00a0'+ +a[2]+'.'}
@@ -51,7 +51,7 @@ function segs(L,v,f){var w=el('div','mh-s');w.style.marginBottom='16px';L.forEac
 
 /* ---------- 활용 안내 ---------- */
 function room(k){return h.name(k)||(ROOM[k]||[''])[0]}
-function visit(k){if(k==='certs'){var c=document.querySelector('.mh-ct');if(c)c.scrollIntoView({behavior:'smooth'});return}h.go(k);document.querySelector('.mh-t').scrollIntoView({behavior:'smooth',block:'start'})}
+function visit(k){if(k==='certs'){location.href='company.html#cert';return}h.go(k);document.querySelector('.mh-t').scrollIntoView({behavior:'smooth',block:'start'})}
 function gdRoom(){
   var fb=head('guide',ADM&&'예시 더하기',function(x){csForm(x)}),b=B(),w=el('ul','m3-w');
   b.appendChild(el('h3','m3-h','이럴 때 이 방으로'));
