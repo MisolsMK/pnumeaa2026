@@ -583,6 +583,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="ft-low">
       <div class="legal">
+        <a href="map.html">홈페이지 한눈에 보기</a>
         <a class="priv" href="privacy.html">개인정보처리방침</a>
         <a href="terms.html">이용약관</a>
         <a href="privacy.html#email">이메일무단수집거부</a>
@@ -635,14 +636,14 @@ function get(q){return fetch(U+q,{headers:{apikey:K}}).then(function(r){if(!r.ok
 function el(t,c,tx){var e=document.createElement(t);if(c)e.className=c;if(tx!=null)e.textContent=tx;return e}
 function fd(d){return d?d.replace(/-/g,'.'):''}
 // 공지사항 — 클릭하면 본문 펼침
-get('posts?category=eq.notice&select=id,title,body,author,pin,published_at&order=pinned.desc,published_at.desc&limit=50').then(function(rows){
+get('posts?category=eq.notice&select=id,title,body,author,pin,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=50').then(function(rows){
   if(!rows.length)return;var ul=document.querySelector('#notice .blist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
     var li=el('li'),a=el('a');a.href='#';
     a.appendChild(el('span','pin',p.pin||'공지'));a.appendChild(el('h5',null,p.title));
     var m=el('span','meta');m.appendChild(el('span',null,p.author));m.appendChild(el('span',null,fd(p.published_at)));a.appendChild(m);
     a.onclick=function(e){e.preventDefault();if(p.body)li.classList.toggle('open')};
-    li.appendChild(a);if(p.body)li.appendChild(el('div','bd',p.body));li.dataset.q=(p.title+' '+(p.body||'')).toLowerCase();ul.appendChild(li);
+    li.appendChild(a);if(p.body){var bd=el('div','bd',p.body),lk=/^https?:\/\//.test(p.link_url||'')?p.link_url:'';if(p.image_url){var im=el('img'),w=el('a');im.src=p.image_url;im.alt=p.title;im.loading='lazy';im.style.cssText='width:100%;height:auto;border-radius:10px;margin-top:14px;display:block;border:1px solid var(--line)';w.href=lk||p.image_url;w.style.cssText='display:block;padding:0;border:0';w.appendChild(im);bd.appendChild(w)}if(lk){var lb=el('a','btn btn-brass','바로 가기');lb.href=lk;lb.style.cssText='display:inline-block;margin-top:14px';bd.appendChild(lb)}li.appendChild(bd)}li.dataset.q=(p.title+' '+(p.body||'')).toLowerCase();ul.appendChild(li);
   });
   var q=document.getElementById('ntQ'),nn=document.getElementById('ntN'),ff=function(){var v=q.value.trim().toLowerCase(),c=0;[].forEach.call(ul.children,function(l){var ok=!v||l.dataset.q.indexOf(v)>-1;l.style.display=ok?'':'none';if(ok)c++});nn.textContent=c};q.oninput=ff;document.getElementById('ntB').onclick=ff;ff();
 }).catch(function(){});
