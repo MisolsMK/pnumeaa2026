@@ -682,7 +682,7 @@ function drawDir(){
   var q=$('fq').value.trim().toLowerCase(),rg=$('fr').value,fi=$('ff').value,dc=$('fc').value,of=$('fo').checked;
   var L=DIR.filter(function(x){var y=yr(x.cohort);
     return (!rg||x.region===rg)&&(!fi||x.field===fi)&&(!dc||(dc==='staff'?x.kind==='staff':(y&&String(Math.floor(y/10)*10)===dc)))&&(!of||x.offer)&&
-      (!q||q.split(/\s+/).every(function(w){return [x.name,x.staff_title,x.cohort,x.company,x.job_title,x.career,x.region,x.field,x.offer,x.seek].join(' ').toLowerCase().indexOf(w)>-1}))});
+      (!q||q.split(/\s+/).every(function(w){return [x.name,x.staff_title,x.cohort?x.cohort+'학번':'',x.company,x.job_title,x.career,x.region,x.field,x.offer,x.seek].join(' ').toLowerCase().indexOf(w)>-1}))});
   var on=q||rg||fi||dc||of;$('dirCnt').textContent=on?'찾은 '+(SF?'회원 ':'동문 ')+L.length+'명':'';
   $('dirList').innerHTML=L.length?'<div class="pl">'+L.map(function(x){
     var jb=[x.company,x.job_title].filter(Boolean).join(' · '),me=ME&&x.member_id===ME.id;

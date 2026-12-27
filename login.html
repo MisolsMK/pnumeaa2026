@@ -495,7 +495,7 @@ footer a:hover{color:#fff}
       <p class="auth-msg" id="emM" role="status"></p>
     </div>
     <p id="lgH" class="lg-h" hidden></p>
-    <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·기수 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
+    <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·학번 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
     <p class="auth-msg" id="guestMsg"></p>
   </div>
 
@@ -510,7 +510,7 @@ footer a:hover{color:#fff}
     <div class="fld"><label id="fKdL">구분</label><div class="kd" role="radiogroup" aria-labelledby="fKdL"><label><input type="radio" name="fKind" value="alumni" checked> 동문</label><label><input type="radio" name="fKind" value="staff"> 교직원</label></div></div>
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
-    <div class="fld"><label>학번 / 기수 <small id="fCoS">(예: 99학번)</small></label><input id="fCohort" maxlength="20" placeholder="99학번"></div>
+    <div class="fld"><label for="fCohort">학번 <small id="fCoS">(숫자만. 예: 99)</small></label><input id="fCohort" maxlength="20" placeholder="99" data-coh inputmode="numeric" autocomplete="off"></div>
     <div class="fld"><label>연락처 <small>(선택 — 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="fld"><label for="fEmail">연락 이메일 <small>(선택 — 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
     <div class="fld"><label>현재 소속 <small>(선택 — 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
@@ -524,7 +524,7 @@ footer a:hover{color:#fff}
     <div class="fld"><label for="fFunc">직무 <small>(선택)</small></label><select id="fFunc" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>설계</option><option>생산·제조</option><option>품질</option><option>연구개발</option><option>영업·기술영업</option><option>구매·SCM</option><option>경영·기획</option><option>창업</option><option>교육·연구</option><option>재학 중</option><option>기타</option></select></div>
     <div class="fld"><label for="fOffer">도와드릴 수 있는 일 <small>(선택)</small></label><textarea id="fOffer" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 의료기기 인허가 상담, 후배 진로 상담"></textarea></div>
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 회원에게 내 소개를 공개합니다. 성명, 기수, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#4A5663;margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 회원에게 내 소개를 공개합니다. 성명, 학번, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnLogout1">로그아웃</button></div>
@@ -538,7 +538,7 @@ footer a:hover{color:#fff}
     <div class="me-rows">
       <div class="r"><b>성명</b><span id="meName">—</span></div>
       <div class="r"><b>구분</b><span id="meKind">—</span></div>
-      <div class="r"><b>학번/기수</b><span id="meCohort">—</span></div>
+      <div class="r"><b>학번</b><span id="meCohort">—</span></div>
       <div class="r"><b>연락처</b><span id="mePhone">—</span></div>
       <div class="r"><b>연락 이메일</b><span id="meEmail">—</span></div>
       <div class="r"><b>현재 소속</b><span id="meCompany">—</span></div>
@@ -730,11 +730,11 @@ $('phX').onclick=function(){PH.im=null;PH.isNew=false;PH.del=true;$('phF').value
 function link(id,nm){var v=$(id).value.trim();if(!v)return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(v))v='https://'+v;var u;try{u=new URL(v)}catch(e){throw new Error(nm+' 주소를 확인해 주세요.')}
   if(!/^https?:$/.test(u.protocol)||u.hostname.indexOf('.')<0||u.username||/["'<>\\\s]/.test(u.href)||u.href.length>300)throw new Error(nm+' 주소를 확인해 주세요.');return u.href}
 function lab(p){return p&&p.kind==='staff'&&p.staff_title?p.staff_title+' '+(p.name||''):(p&&p.name)||''}
-function setKind(k){[].forEach.call(document.querySelectorAll('[name=fKind]'),function(r){r.checked=r.value===k});$('fStW').classList.toggle('hide',k!=='staff');$('fCoS').textContent=k==='staff'?'(선택 — 동문이면 적어 주세요)':'(예: 99학번)'}
+function setKind(k){[].forEach.call(document.querySelectorAll('[name=fKind]'),function(r){r.checked=r.value===k});$('fStW').classList.toggle('hide',k!=='staff');$('fCoS').textContent=k==='staff'?'(선택. 동문이면 숫자만 적어 주세요)':'(숫자만. 예: 99)'}
 [].forEach.call(document.querySelectorAll('[name=fKind]'),function(r){r.onchange=function(){setKind(r.value)}});
 function fillForm(p){
   if(p.name)$('fName').value=p.name;
-  if(p.cohort)$('fCohort').value=p.cohort;
+  if(p.cohort)$('fCohort').value=COH(p.cohort);
   setKind(p.kind==='staff'?'staff':'alumni');$('fStaff').value=p.staff_title||'';$('fEmail').value=p.contact_email||'';
   if(p.phone)$('fPhone').value=p.phone;
   if(p.company)$('fCompany').value=p.company;
@@ -788,7 +788,7 @@ async function loadAdmin(){
         ?' <button class="del-role" data-role="'+x.id+'" data-to="member" style="border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:#B33">부 관리자 해제</button>'
         :' <button class="del-role" data-role="'+x.id+'" data-to="admin" style="border:1px solid #D6DEE6;background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit">부 관리자 지정</button>';
     }
-    return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+(x.is_test?' <span class="stat-badge" style="background:#8A5A12;color:#fff">시험</span>':'')+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+'</span></div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+'</span></div>';
+    return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+(x.is_test?' <span class="stat-badge" style="background:#8A5A12;color:#fff">시험</span>':'')+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+'</span></div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+'</span></div>';
   }).join('');
   var tst=all.filter(function(x){return x.is_test});$('admTest').hidden=!(tst.length&&CUR.role==='owner');$('admTestT').textContent='평가용 시험 회원 '+tst.length+'명이 있습니다. 공식 오픈 전에 지워 주세요. 시험 회원이 쓴 글과 댓글, 신청, 회비 알림도 함께 지워집니다.';
   $('admTestB').onclick=async function(){if(!confirm('시험 회원 '+tst.length+'명과 그분들이 쓴 글을 모두 지울까요? 되돌릴 수 없습니다.'))return;var b=this;b.disabled=true;$('admTestM').textContent='지우는 중입니다.';var r=await sb.functions.invoke('withdraw',{body:{confirm:'시험 회원을 지웁니다'}});b.disabled=false;if(r.error||!r.data||!r.data.ok){var t='';try{t=(await r.error.context.json()).error}catch(e){}$('admTestM').textContent=t||'지우지 못했습니다. 잠시 뒤 다시 해 주세요.';return}$('admTestM').textContent='';loadAdmin()};
@@ -810,7 +810,7 @@ async function loadInbox(){
   var d=await sb.from('posts').select('*').eq('status','draft').order('created_at',{ascending:false});
   $('admDrafts').innerHTML=(d.data||[]).length?d.data.map(function(x){return '<div '+BOX+'><small style="color:#66727F">'+esc(CATN[x.category])+' · '+esc(x.published_at)+'</small><b style="display:block;margin:4px 0 8px">'+esc(x.title)+'</b><p style="font-size:14px;line-height:1.7;white-space:pre-line;max-height:220px;overflow:auto">'+esc(x.body||'')+'</p>'+(/^https?:/.test(x.link_url||'')?'<p style="margin-top:8px;font-size:13px"><a href="'+esc(x.link_url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" style="color:#005AA9;text-decoration:underline">출처 보기</a></p>':'')+'<div class="acts" style="margin-top:12px"><button class="btn btn-brass btn-sm" data-pub="'+x.id+'">게시하기</button> <button class="btn btn-line btn-sm" data-dpo="'+x.id+'">초안 지우기</button></div></div>'}).join(''):EMP('기다리는 초안이 없습니다.');
   var q=await sb.from('submissions').select('*').order('created_at',{ascending:false});
-  $('admSubs').innerHTML=(q.data||[]).length?q.data.map(function(x){return '<div '+BOX+'><small style="color:#66727F">'+esc(KIND[x.kind])+' · '+esc(String(x.created_at).slice(0,10))+'</small><b style="display:block;margin:4px 0">'+esc(x.title)+'</b><p style="font-size:14px">'+esc(x.name)+' · '+esc(x.cohort)+' · '+esc(x.contact)+'</p><p style="font-size:14px;line-height:1.7;white-space:pre-line;margin-top:6px;overflow-wrap:anywhere">'+esc(x.body||'')+(x.link?'\n'+esc(x.link):'')+'</p><div style="margin-top:12px"><button class="btn btn-line btn-sm" data-dsu="'+x.id+'">처리 끝, 지우기</button></div></div>'}).join(''):EMP('받은 제보가 없습니다.');
+  $('admSubs').innerHTML=(q.data||[]).length?q.data.map(function(x){return '<div '+BOX+'><small style="color:#66727F">'+esc(KIND[x.kind])+' · '+esc(String(x.created_at).slice(0,10))+'</small><b style="display:block;margin:4px 0">'+esc(x.title)+'</b><p style="font-size:14px">'+esc(x.name)+(x.cohort?' · '+esc(x.cohort)+'학번':'')+' · '+esc(x.contact)+'</p><p style="font-size:14px;line-height:1.7;white-space:pre-line;margin-top:6px;overflow-wrap:anywhere">'+esc(x.body||'')+(x.link?'\n'+esc(x.link):'')+'</p><div style="margin-top:12px"><button class="btn btn-line btn-sm" data-dsu="'+x.id+'">처리 끝, 지우기</button></div></div>'}).join(''):EMP('받은 제보가 없습니다.');
   var v=await sb.from('survey_responses').select('comment,cohort_band,created_at').order('created_at',{ascending:false}),vr=v.data||[];
   $('admSv').innerHTML='응답 '+vr.length+'건. 항목별 집계는 <a href="together.html#survey" style="color:#005AA9;text-decoration:underline">참여하기</a> 화면에 나옵니다.';
   $('admSvC').innerHTML=vr.filter(function(x){return x.comment}).map(function(x){return '<div '+BOX+'><p style="font-size:14px;overflow-wrap:anywhere">'+esc(x.comment)+'</p></div>'}).join('');
@@ -822,7 +822,7 @@ async function loadInbox(){
 var ALLM=[];function yn(c){var m=String(c||'').match(/\d{2,4}/);return m?m[0].slice(-2):''}
 function admRow(x){
   var dup=(ALLM||[]).some(function(y){return y.id!==x.id&&y.name&&y.name===x.name&&yn(y.cohort)===yn(x.cohort)});
-  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b>'+(dup?'<span style="color:#B3261E;font-weight:700">같은 이름과 학번의 회원이 있습니다. 다른 로그인 방법으로 다시 가입하신 분인지 확인해 주세요.</span>':'')+'<span>'+esc([x.kind==='staff'?'교직원':'',x.cohort].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 계정 이름 '+esc(x.nickname):'')+'</span></div>'+
+  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b>'+(dup?'<span style="color:#B3261E;font-weight:700">같은 이름과 학번의 회원이 있습니다. 다른 로그인 방법으로 다시 가입하신 분인지 확인해 주세요.</span>':'')+'<span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 계정 이름 '+esc(x.nickname):'')+'</span></div>'+
     '<div class="acts"><button class="ok" data-approve="'+x.id+'">승인</button><button class="no" data-reject="'+x.id+'">보류</button></div></div>';
 }
 async function setStatus(id,st){
@@ -862,10 +862,11 @@ async function logins(){
   if(/otp_expired/.test(LINK.get('error_code')||''))return;$('guestMsg').textContent=e==='access_denied'?'로그인을 취소하셨습니다. 다시 하시려면 단추를 눌러 주세요.':'로그인하지 못했습니다. 다시 눌러 주시고, 계속 안 되면 사무국(051-510-1463)으로 알려 주세요.'})();
 
 $('btnSaveProfile').onclick=async function(){
-  var name=$('fName').value.trim(),cohort=$('fCohort').value.trim(),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim();
+  var name=$('fName').value.trim(),ct=$('fCohort').value.trim(),cohort=COH(ct),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim();
   if(!name){$('profileMsg').textContent='성명은 필수입니다.';return}
   if(kind==='staff'){if(!stt||stt.length>12||/[<>"'\\\/&]/.test(stt)){$('profileMsg').textContent='교직원은 직함을 적어 주세요. 예: 교수, 조교 (12자까지, 기호 없이)';return}}
-  else if(!cohort){$('profileMsg').textContent='성명과 학번/기수는 필수입니다.';return}
+  else if(!ct){$('profileMsg').textContent='학번을 숫자로 적어 주세요. 예: 99';return}
+  if(ct&&!cohort){$('profileMsg').textContent='학번은 숫자 두 자리로 적어 주세요. 예: 99';return}
   if(em&&(em.length>254||!/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(em))){$('profileMsg').textContent='연락 이메일 주소를 확인해 주세요. 예: name@example.com';return}
   var ln;try{ln={homepage:link('fHome','홈페이지'),link_sns:link('fSns','SNS'),link_etc:link('fEtc','그 밖의 링크')}}catch(e){$('profileMsg').textContent=e.message;return}
   var btn=$('btnSaveProfile');btn.disabled=true;$('profileMsg').textContent='저장하는 중입니다.';

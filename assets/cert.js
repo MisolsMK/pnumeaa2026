@@ -44,7 +44,7 @@ async function face(D,svg,uni){var W=1700,H=1090,c=cv(W,H),x=c.getContext('2d'),
 function text(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('로고를 읽지 못했습니다.');return r.text()})}
 // c: certs 표의 한 줄
 async function draw(cv0,c){
-  var d=c.cert_on?c.cert_on.split('-'):null,D={no:c.no,co:c.company,rep:c.rep,coh:c.cohort,field:c.field,date:d?(+d[0])+'. '+(+d[1])+'.':'예정',sample:c.status!=='certified'};
+  var d=c.cert_on?c.cert_on.split('-'):null,D={no:c.no,co:c.company,rep:c.rep,coh:COH(c.cohort)+'학번',field:c.field,date:d?(+d[0])+'. '+(+d[1])+'.':'예정',sample:c.status!=='certified'};
   LG=LG||Promise.all([text('assets/logo-me.svg'),text('assets/logo-pnu.svg')]);var g;try{g=await LG}catch(e){LG=null;throw e}
   try{await Promise.all([500,600,700,800].map(function(w){return document.fonts.load(w+' 60px "Pretendard Variable"',D.co+D.rep+D.coh+D.field+'동문기업인증부산대학교기계동문회마이솔스분야눈금인증번호대표일예정시안전가 CERTIFIEDALUMNICOMPANYmm0123456789.÷·()')}))}catch(e){}
   var p=await face(D,g[0],g[1]);if(!cv0.isConnected&&cv0.dataset.off==null)return;cv0.width=p.width;cv0.height=p.height;cv0.getContext('2d').drawImage(p,0,0);

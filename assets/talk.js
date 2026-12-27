@@ -1,3 +1,9 @@
+// 학번은 두 자리 숫자로만 받는다. 99학번, 1999, 1999학번처럼 적어도 99만 남긴다. data-coh 를 붙인 칸에 저절로 걸린다
+window.COH=function(v){var m=String(v==null?'':v).normalize('NFKC').match(/\d+/),d=m?m[0]:'';return d.length===1?'0'+d:d.length===2?d:/^(19|20)\d\d/.test(d)?d.slice(2,4):''};
+(function(){function hit(e){var t=e.target;return t&&t.hasAttribute&&t.hasAttribute('data-coh')?t:null}
+function keep(e){var t=hit(e);if(!t||e.isComposing)return;var m=t.value.normalize('NFKC').match(/\d+/),d=m?m[0]:'';if(d!==t.value)t.value=d}
+document.addEventListener('input',keep);document.addEventListener('compositionend',function(e){if(hit(e))setTimeout(function(){keep({target:e.target})})});
+document.addEventListener('focusout',function(e){var t=hit(e);if(t){keep({target:t});var c=COH(t.value);if(c)t.value=c}})})();
 // 모든 게시글의 댓글·답글과 회원 알림. 읽고 쓰는 자격은 모두 서버 함수가 확인합니다.
 // 붙이는 법: <div data-talk="글 번호" data-kind="post|member|event|note|work|equipment|collab"></div> 를 넣고 TALK.scan(감싼 요소)
 window.TALK=(function(){

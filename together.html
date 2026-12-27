@@ -496,7 +496,7 @@ footer a:hover{color:#fff}
     <form id="tlForm" novalidate>
       <div class="row2">
         <div class="fd"><label class="lb" for="tN">성명</label><input type="text" id="tN" maxlength="30" autocomplete="name"></div>
-        <div class="fd"><label class="lb" for="tG">학번</label><input type="text" id="tG" maxlength="20" placeholder="예: 99학번"></div>
+        <div class="fd"><label class="lb" for="tG">학번 <small>교직원은 비워 두세요</small></label><input type="text" id="tG" maxlength="20" placeholder="숫자만. 예: 99" data-coh inputmode="numeric" autocomplete="off"></div>
       </div>
       <div class="fd"><label class="lb" for="tC">연락처 <small>전화 또는 이메일</small></label><input type="text" id="tC" maxlength="80"></div>
       <div class="fd"><label class="lb" for="tT" id="tTl">제목</label><input type="text" id="tT" maxlength="100"></div>
@@ -630,13 +630,14 @@ var q=location.hash.slice(1);if(T[q]){pick(q);setTimeout(function(){$('tell').sc
 $('tlForm').addEventListener('submit',function(e){
   e.preventDefault();var m=$('tlMsg'),v=function(i){return $(i).value.trim()};m.style.color='';
   if($('tH').value)return;
-  if(v('tN').length<2||v('tG').length<2||v('tC').length<5){m.textContent='성명, 학번, 연락처를 적어 주세요.';return}
+  if(v('tN').length<2||v('tC').length<5){m.textContent='성명과 연락처를 적어 주세요.';return}
+  if(v('tG')&&!COH(v('tG'))){m.textContent='학번은 숫자 두 자리로 적어 주세요. 예: 99';return}
   if(v('tT').length<2){m.textContent="'"+T[kind][0]+"' 칸을 적어 주세요.";return}
   if(kind!=='rep'&&!v('tB')){m.textContent='내용을 적어 주세요.';return}
   var l=v('tL');if(l&&!/^https?:\/\//.test(l))l='https://'+l;
   if(!$('tA').checked){m.textContent='개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.';return}
   var bt=e.target.querySelector('[type=submit]');bt.disabled=true;m.textContent='';
-  post('submissions',{kind:kind,name:v('tN'),cohort:v('tG'),contact:v('tC'),title:v('tT'),body:v('tB')||null,link:kind==='rep'?null:(l||null),consent:true}).then(function(){
+  post('submissions',{kind:kind,name:v('tN'),cohort:COH(v('tG'))||null,contact:v('tC'),title:v('tT'),body:v('tB')||null,link:kind==='rep'?null:(l||null),consent:true}).then(function(){
     ['tT','tB','tL'].forEach(function(i){$(i).value=''});m.style.color='#1d7a33';m.textContent='잘 받았습니다. 운영자가 확인한 뒤 반영하겠습니다.';bt.disabled=false;
   }).catch(function(x){m.textContent=x.message;bt.disabled=false});
 });
