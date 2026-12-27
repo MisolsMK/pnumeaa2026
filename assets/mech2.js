@@ -1,4 +1,4 @@
-// 통합기계관 7~10단계: 졸업작품 전시, 학생팀 후원, 기계인의 육성, 기계동문 센서스
+// 기계관 7~10단계: 졸업작품 전시, 학생팀 후원, 기계인의 육성, 기계동문 센서스
 // 닫힌 방은 운영자(전시와 학생팀은 학부 담당도)에게만 서버가 내어 줍니다. 이 파일에는 회원 자료를 적지 않습니다.
 window.MECH2=function(h){
 var el=h.el,btn=h.btn,add=h.add,inp=h.inp,sel=h.sel,fld=h.fld,chk=h.chk,say=h.say,err=h.err,val=h.val,two=h.two,box=h.box,none=h.none,para=h.para,sb=h.sb,ME=h.ME,ADM=h.ADM,B=h.body,EM='expo-media',VM='voice-media';

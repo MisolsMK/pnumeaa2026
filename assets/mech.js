@@ -1,4 +1,4 @@
-// 통합기계관(회원 전용). 이 파일은 누구나 열 수 있으므로 회원 자료나 주소를 적지 않습니다.
+// 기계관(회원 전용). 이 파일은 누구나 열 수 있으므로 회원 자료나 주소를 적지 않습니다.
 // 로그인하지 않았거나 승인 전이면 자료를 요청하지 않습니다. 서버도 승인 회원에게만 답합니다.
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('[data-mech]');if(!H)return;
@@ -242,7 +242,7 @@ async function rvRoom(){
 }
 
 (async function(){
-  var G='통합기계관은 승인 회원의 공간입니다',T='동문과 교직원이 장비와 경험을 나눕니다. 간편 로그인으로 가입하고 운영자의 승인을 받으면 들어오실 수 있습니다.';
+  var G='기계관은 승인 회원의 공간입니다',T='동문과 교직원이 장비와 경험을 나눕니다. 간편 로그인으로 가입하고 운영자의 승인을 받으면 들어오실 수 있습니다.';
   if(!signed())return gate(G,T);
   try{await lib();sb=window.supabase.createClient(U,K);var s=(await sb.auth.getSession()).data.session;if(!s)return gate(G,T);
     var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();if(r.error)throw r.error;ME=r.data;

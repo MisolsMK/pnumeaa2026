@@ -1,8 +1,8 @@
-// 통합기계관의 활용 안내, 교수·연구실, 협력 찾기
+// 기계관의 활용 안내, 교수·연구실, 협력 찾기
 // 예시와 연구실 자료는 승인 회원에게만 서버가 내어 줍니다. 이 파일에는 회원 자료를 적지 않습니다.
 window.MECH3=function(h){
 var el=h.el,btn=h.btn,add=h.add,inp=h.inp,sel=h.sel,fld=h.fld,chk=h.chk,say=h.say,err=h.err,val=h.val,two=h.two,box=h.box,none=h.none,para=h.para,sb=h.sb,ME=h.ME,ADM=h.ADM,B=h.body;
-var ROOM={guide:['활용 안내','통합기계관을 어떻게 쓰는지, 회사와 상황별 예시로 보여 드립니다.'],
+var ROOM={guide:['활용 안내','기계관을 어떻게 쓰는지, 회사와 상황별 예시로 보여 드립니다.'],
  labs:['교수·연구실','모교 기계공학부의 교수님과 연구실을 전공과 분야로 찾습니다.','미국 MIT Industrial Liaison Program(1948). 교수의 관심 분야를 모아 두고 기업과 이어 줍니다.'],
  collab:['협력 찾기','기업은 풀고 싶은 문제를, 교수님은 함께할 사업을 올립니다.','미국 MIT Industrial Liaison Program(1948), 부산대학교 지산학 쇼케이스의 기술매칭데이(2026)']};
 var LF=['설계·해석','재료·소재','열·유체','에너지·연소','가공·적층제조','계측·센서','로봇·자동화','제어·모빌리티','소음·진동','AI·데이터','의료·바이오','반도체·나노','원자력·방사선','품질·신뢰성'];
