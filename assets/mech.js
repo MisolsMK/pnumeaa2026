@@ -2,7 +2,7 @@
 // 로그인하지 않았거나 승인 전이면 자료를 요청하지 않습니다. 서버도 승인 회원에게만 답합니다.
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('[data-mech]');if(!H)return;
-var sb=null,ME=null,ADM=false,M2=null,D={eq:[],nt:[],wk:[],mt:[],av:[],cs:[],st:{},ct:[]},F={},CUR='';
+var sb=null,ME=null,ADM=false,M2=null,M3=null,D={eq:[],nt:[],wk:[],mt:[],av:[],cs:[],st:{},ct:[]},F={},CUR='';
 var RG=['서울','경기·인천','부산','울산·경남','대구·경북','대전·충청','광주·전라','강원·제주','해외'];
 var CAT=['가공','측정','시험','해석·소프트웨어','기타'],MODE=['대여','위탁 가공','시험 대행','견학'];
 var STG=['설계','제작·가공','조립·시공','시험·검증','운전·정비','관리·소통'];
@@ -36,7 +36,7 @@ function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j
 function gate(title,text,label){H.textContent='';var g=el('div','mh-g'),c=el('div','ca');
   add(c,lnk('btn btn-brass',label||'로그인','login.html'),label?null:lnk('btn btn-line','가입 안내','join.html'));
   add(g,el('h2',null,title),el('p',null,text),c);H.appendChild(g);
-  var l=el('ul','mh-r');add(l,room('동문기업 인증','기술력이 검증된 동문기업에 드리는 명판과 인증 기업을 봅니다.'));Object.keys(ROOM).forEach(function(k){l.appendChild(room(ROOM[k][0],ROOM[k][1]))});H.appendChild(l)}
+  var l=el('ul','mh-r');add(l,room('동문기업 인증','기술력이 검증된 동문기업에 드리는 명판과 인증 기업을 봅니다.'));Object.keys(ROOM).forEach(function(k){l.appendChild(room(ROOM[k][0],ROOM[k][1]))});add(l,room('교수·연구실','모교 기계공학부의 교수님과 연구실을 전공과 분야로 찾습니다.'),room('협력 찾기','기업은 풀고 싶은 문제를, 교수님은 함께할 사업을 올립니다.'));H.appendChild(l)}
 function room(n,t){return add(el('li'),el('b',null,n),el('span',null,t))}
 
 /* ---------- 동문기업 인증 ---------- */
@@ -83,8 +83,8 @@ function shell(){
 }
 function waiting(){return D.nt.concat(D.wk).filter(function(x){return x.status==='review'})}
 function applied(){return D.av.filter(function(x){return x.status==='applied'})}
-function tabs(){TABS.textContent='';Object.keys(ROOM).concat(M2.keys(),ADM?['review']:[]).forEach(function(k){var n=M2.ROOM[k]?M2.count(k):k==='review'?waiting().length+applied().length:k==='consult'?D.cs.filter(function(x){return x.role==='waiting'||fresh(x)}).length:0,b=btn('',(k==='review'?'검토 대기':(ROOM[k]||M2.ROOM[k])[0])+(n?' '+n:''),function(){go(k)});b.setAttribute('aria-pressed',String(k===CUR));TABS.appendChild(b)})}
-function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();if(M2.ROOM[k])return M2.draw(k);({equipment:eqRoom,notes:ntRoom,works:wkRoom,mentor:mtRoom,consult:csRoom,review:rvRoom})[k]()}
+function tabs(){TABS.textContent='';M3.keys().concat(Object.keys(ROOM),M2.keys(),ADM?['review']:[]).forEach(function(k){var n=M3.ROOM[k]?M3.count(k):M2.ROOM[k]?M2.count(k):k==='review'?waiting().length+applied().length:k==='consult'?D.cs.filter(function(x){return x.role==='waiting'||fresh(x)}).length:0,b=btn('',(k==='review'?'검토 대기':(ROOM[k]||M3.ROOM[k]||M2.ROOM[k])[0])+(n?' '+n:''),function(){go(k)});b.setAttribute('aria-pressed',String(k===CUR));TABS.appendChild(b)})}
+function go(k){CUR=k;history.replaceState(null,'','#'+k);tabs();if(M3.ROOM[k])return M3.draw(k);if(M2.ROOM[k])return M2.draw(k);({equipment:eqRoom,notes:ntRoom,works:wkRoom,mentor:mtRoom,consult:csRoom,review:rvRoom})[k]()}
 async function load(){var r=await Promise.all([sb.rpc('equipment_list'),sb.rpc('field_notes_list'),sb.rpc('works_list'),sb.rpc('mentor_list'),sb.rpc('advisor_list'),sb.rpc('consult_list'),sb.rpc('consult_state'),sb.from('certs').select('*').order('no')]);r.forEach(function(x){if(x.error)throw x.error});D={eq:r[0].data||[],nt:r[1].data||[],wk:r[2].data||[],mt:r[3].data||[],av:r[4].data||[],cs:r[5].data||[],st:r[6].data||{},ct:r[7].data||[]}}
 async function again(){await load();go(CUR)}
 function head(k,label,f){BODY.textContent='';var h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM[k][0]),el('p',null,ROOM[k][1]));add(h,l,btn('btn btn-brass',label,function(){f(fb)}));add(BODY,h,fb);return fb}
@@ -249,7 +249,7 @@ async function rvRoom(){
     if(!ME||!ME.name)return gate('가입 정보를 마저 적어 주세요','성명과 학번(교직원은 직함)을 적으면 운영자가 확인한 뒤 승인합니다.','마이페이지');
     if(ME.status==='rejected')return gate('가입 승인이 보류되었습니다','회원 확인이 어려운 경우입니다. 사무국(051-510-1463)으로 문의해 주세요.','마이페이지');
     if(ME.status!=='approved')return gate('가입 승인을 기다리고 계십니다','승인되면 이 자리에서 방이 열립니다.','마이페이지');
-    ADM=ME.role==='admin'||ME.role==='owner';M2=window.MECH2({el:el,btn:btn,add:add,inp:inp,sel:sel,fld:fld,chk:chk,say:say,err:err,val:val,two:two,box:box,none:none,para:para,sb:sb,ME:ME,ADM:ADM,IND:IND,RG:RG,body:function(){return BODY},go:go});await Promise.all([load(),M2.load()]);shell();var on=function(k){return !!ROOM[k]||M2.keys().indexOf(k)>-1||(k==='review'&&ADM)},h=location.hash.slice(1);go(on(h)?h:'equipment');
+    ADM=ME.role==='admin'||ME.role==='owner';var KIT={el:el,btn:btn,add:add,inp:inp,sel:sel,fld:fld,chk:chk,say:say,err:err,val:val,two:two,box:box,none:none,para:para,sb:sb,ME:ME,ADM:ADM,IND:IND,RG:RG,body:function(){return BODY},go:go,name:function(k){return k==='certs'?'동문기업 인증':ROOM[k]&&ROOM[k][0]}};M2=window.MECH2(KIT);M3=window.MECH3(KIT);await Promise.all([load(),M2.load(),M3.load()]);shell();var on=function(k){return !!ROOM[k]||!!M3.ROOM[k]||M2.keys().indexOf(k)>-1||(k==='review'&&ADM)},h=location.hash.slice(1);go(on(h)?h:'guide');
     window.addEventListener('hashchange',function(){var k=location.hash.slice(1);if(k!==CUR&&on(k))go(k)})}
   catch(e){H.textContent='';H.appendChild(el('p','no','자료를 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'))}
 })();
