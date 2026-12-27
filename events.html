@@ -314,7 +314,7 @@ footer a:hover{color:#fff}
 .ft-univ img{height:28px;width:auto;flex:none;display:block;margin:0}
 .ft-univ span{font-size:12.5px;font-weight:700;color:var(--navy-800);line-height:1;white-space:nowrap}
 .ft-low{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;flex-wrap:wrap}
-.ft-low .legal{display:flex;gap:18px}
+.ft-low .legal{display:flex;flex-wrap:wrap;gap:18px}
 .ft-low .legal a.priv{color:var(--brass);font-weight:700}
 
 /* 로그인 모달 */
@@ -610,6 +610,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
     </div>
   </div>
 </footer>
+<script src="assets/talk.js"></script>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
 function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
@@ -651,7 +652,7 @@ function go(n){AT=(AT+n+SET.length)%SET.length;big()}
 $('phDlg').querySelector('.pv').onclick=function(){go(-1)};$('phDlg').querySelector('.nx').onclick=function(){go(1)};
 $('phDlg').addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 ['evDlg','phDlg'].forEach(function(i){var d=$(i);d.querySelector('.dx').onclick=function(){d.close()};d.addEventListener('click',function(e){if(e.target===d)d.close()})});
-function open(e){var b=$('edIn');b.textContent='';b.appendChild(el('p','mt',meta(e)));var h=el('h2',null,e.title);h.id='edT';b.appendChild(h);var bd=el('p','bd');(e.body||e.summary||'').split(/(https:\/\/pnume\.me\/[\w.#\/-]*)/).forEach(function(t,i){if(i%2){var a=el('a',null,'강연 내용 보기');a.href=t;a.style.cssText='color:#005AA9;font-weight:700;text-decoration:underline';bd.appendChild(a)}else bd.appendChild(document.createTextNode(t))});b.appendChild(bd);if(e.ph.length)b.appendChild(grid(e));$('evDlg').showModal();$('evDlg').scrollTop=0}
+function open(e){var b=$('edIn');b.textContent='';b.appendChild(el('p','mt',meta(e)));var h=el('h2',null,e.title);h.id='edT';b.appendChild(h);var bd=el('p','bd');(e.body||e.summary||'').split(/(https:\/\/pnume\.me\/[\w.#\/-]*)/).forEach(function(t,i){if(i%2){var a=el('a',null,'강연 내용 보기');a.href=t;a.style.cssText='color:#005AA9;font-weight:700;text-decoration:underline';bd.appendChild(a)}else bd.appendChild(document.createTextNode(t))});b.appendChild(bd);if(e.ph.length)b.appendChild(grid(e));var tk=el('div');tk.setAttribute('data-talk',e.id);tk.setAttribute('data-kind','event');b.appendChild(tk);$('evDlg').showModal();TALK.scan(b);$('evDlg').scrollTop=0}
 function draw(){
   var pub=EV.filter(function(e){return e.status==='published'&&e.held_on<CLUB.day()}),L=$('evList'),G=$('galList');L.textContent='';G.textContent='';
   if(!pub.length)L.appendChild(el('p','evn','아직 올린 행사 기록이 없습니다.'));

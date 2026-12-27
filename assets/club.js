@@ -1,4 +1,4 @@
-// 회원 기능: 행사 참가 신청 · 회비 · 댓글과 내 글 고치기 · 탈퇴
+// 회원 기능: 행사 참가 신청 · 회비 · 내 글 고치기 · 탈퇴 (댓글과 알림은 talk.js)
 // 모든 자료는 서버(RLS와 함수)가 자격을 확인한 뒤에만 내어 줍니다. 화면은 표시만 맡습니다.
 window.CLUB=(function(){
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -22,36 +22,15 @@ function csv(name,rows){var t='\ufeff'+rows.map(function(r){return r.map(functio
   var a=el('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)}
 var st=el('style');
 st.textContent='.cb [hidden]{display:none!important}.cb .cf{display:block;margin:0 0 14px}.cb .cf>span{display:block;font-size:14px;font-weight:700;color:var(--navy-800);margin-bottom:6px}.cb input,.cb select,.cb textarea{width:100%;box-sizing:border-box;min-width:0;border:1px solid #BFCAD6;border-radius:9px;padding:11px 13px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}.cb textarea{min-height:92px;resize:vertical}.cb .c2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cb .ca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cb .cm{font-size:14.5px;line-height:1.6;margin:10px 0 0;color:#B3261E}.cb .cm:empty{display:none}.cb .cm.ok{color:#1d7a33}.cb .txb{background:none;border:0;padding:8px 2px;font:inherit;font-size:14px;color:#005AA9;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.cb .txb.d{color:#B3261E}.cb .bx{background:#F6F8FA;border-radius:12px;padding:18px;margin-top:14px}.cb .nt{font-size:14.5px;line-height:1.7;color:var(--ink-soft);margin:0 0 12px;word-break:keep-all}.cb .btn{cursor:pointer}'
-+'.tk{border-top:1px solid #E3E8EF;margin-top:14px;padding-top:12px;white-space:normal;cursor:default}.tk .ci{padding:9px 0;border-bottom:1px solid #EEF1F5}.tk .ci b{font-size:14px;color:var(--navy-800)}.tk .ci time{font-size:13px;color:#667585;margin-left:8px}.tk .ci p{font-size:15px;line-height:1.7;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;margin:2px 0 0;padding:0}.tk .ci .txb{padding:4px 2px;margin-left:8px}.tk .ci.rm p{color:#667585}.tk .cw{display:flex;gap:8px;margin-top:12px;align-items:flex-end}.tk .cw textarea{min-height:46px;height:46px;flex:1}.tk .cw .btn{flex:none}'
 +'.up{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px;margin-bottom:18px;display:grid;grid-template-columns:104px 1fr;gap:6px 26px;align-items:start}.up .dd2{font-family:var(--serif);color:var(--navy-800);font-size:30px;font-weight:700;line-height:1.2}.up .dd2 small{display:block;font-family:inherit;font-size:14px;font-weight:400;color:var(--ink-soft);margin-top:4px}.up h3{font-family:var(--serif);font-size:23px;color:var(--navy-800);line-height:1.4;word-break:keep-all}.up dl{display:grid;grid-template-columns:64px 1fr;gap:3px 12px;font-size:15.5px;margin:12px 0}.up dt{color:var(--ink-soft)}.up dd{margin:0;overflow-wrap:anywhere;word-break:keep-all}.up .sm{font-size:15.5px;line-height:1.75;white-space:pre-line;margin:0 0 14px;overflow-wrap:anywhere}.up .on{font-size:15.5px;font-weight:700;color:#1d7a33;margin:0 0 10px}'
 +'.tw{overflow-x:auto;margin-top:12px}.tw table{border-collapse:collapse;width:100%;font-size:14.5px}.tw th,.tw td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid #E3E8EF;vertical-align:top;white-space:nowrap}.tw td.w{white-space:normal;min-width:140px}.tw th{color:var(--ink-soft);font-weight:700}.tw .off td{color:#667585}'
 +'.my h4{font-size:16px;color:var(--navy-800);margin:26px 0 8px;padding-top:20px;border-top:1px solid #EEF1F5}.my .ln2{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #EEF1F5;font-size:15px;line-height:1.6}.my .ln2 span{color:var(--ink-soft)}.my .ln2 .g{color:#1d7a33;font-weight:700}.my .ln2 .txb{padding:0 2px;margin-left:10px}'
 +'@media(max-width:620px){.up{grid-template-columns:1fr;padding:22px 20px}.up .dd2 small{display:inline;margin-left:8px}.cb .c2{grid-template-columns:1fr}.up .ca .btn{flex:1 1 auto}}';
 document.head.appendChild(st);
 
-/* ---------- 댓글과 내 글 고치기 ---------- */
-// box 안의 [data-talk="글 번호"]마다 댓글을, [data-tc="글 번호"]마다 댓글 수를 넣는다
-async function talk(sb,me,box){
-  var L=[].slice.call(box.querySelectorAll('[data-talk]:not([data-on])')),ids=L.map(function(x){return x.getAttribute('data-talk')}),C=[];if(!L.length)return;
-  L.forEach(function(x){x.setAttribute('data-on','1');x.classList.add('cb','tk');x.addEventListener('click',function(e){e.stopPropagation()})});
-  for(var i=0;i<ids.length;i+=100){var r=await sb.from('member_comments').select('id,post_id,author_id,author_name,author_cohort,body,removed_at,created_at').in('post_id',ids.slice(i,i+100)).order('created_at',{ascending:true}).limit(1000);if(!r.error)C=C.concat(r.data||[])}
-  L.forEach(function(x){var id=x.getAttribute('data-talk');one(sb,me,x,id,C.filter(function(c){return c.post_id===id}))});
-}
-function one(sb,me,h,id,L){
-  h.textContent='';var n=L.filter(function(c){return !c.removed_at}).length;
-  [].forEach.call(document.querySelectorAll('[data-tc="'+id+'"]'),function(t){t.textContent=n?' · 댓글 '+n:''});
-  // 답이 달리지 않은 끝쪽의 지운 댓글은 보이지 않게 한다
-  while(L.length&&L[L.length-1].removed_at)L=L.slice(0,-1);
-  async function again(){var r=await sb.from('member_comments').select('id,post_id,author_id,author_name,author_cohort,body,removed_at,created_at').eq('post_id',id).order('created_at',{ascending:true}).limit(1000);if(!r.error)one(sb,me,h,id,(r.data||[]).filter(function(c){return c.post_id===id}))}
-  L.forEach(function(c){var d=el('div','ci'+(c.removed_at?' rm':''));
-    if(c.removed_at)add(d,el('p',null,'지운 댓글입니다.'));
-    else{add(d,el('b',null,(c.author_name||'동문')+(c.author_cohort?' '+c.author_cohort:'')),el('time',null,kt(c.created_at)));
-      if(c.author_id===me.id||admin(me))d.appendChild(btn('txb d','지우기',async function(){if(!confirm('이 댓글을 지울까요?'))return;var r=await sb.rpc('comment_remove',{p_id:c.id});if(r.error){alert(err(r.error));return}again()}));
-      d.appendChild(el('p',null,c.body))}
-    h.appendChild(d)});
-  var w=el('div','cw'),t=inp('area','',1000),m=msg(),b=btn('btn btn-line','댓글 쓰기',async function(){if(!t.value.trim()){say(m,'댓글을 적어 주세요.');return}b.disabled=true;var r=await sb.rpc('comment_add',{p_post:id,p_body:t.value});b.disabled=false;if(r.error){say(m,err(r.error));return}t.value='';again()});
-  t.placeholder='댓글을 남겨 주세요';t.setAttribute('aria-label','댓글');t.oninput=function(){t.style.height='46px';t.style.height=Math.min(t.scrollHeight+2,220)+'px'};add(h,add(w,t,b),m);
-}
+/* ---------- 내 글 고치기 ---------- */
+// 댓글은 assets/talk.js가 맡는다
+function talk(sb,me,box){TALK.scan(box)}
 function edit(sb,p,host,done){
   host.textContent='';host.classList.add('cb');var b=el('div','bx'),t=inp('text',p.title,80),y=inp('area',p.body||'',2000),d,pl,m=msg();y.style.minHeight='140px';b.addEventListener('click',function(e){e.stopPropagation()});
   add(b,fld('제목',t),fld('내용',y));if(p.meet_on){d=inp('date',p.meet_on);pl=inp('text',p.place||'',100);add(b,add(el('div','c2'),fld('모임 날짜',d),fld('장소',pl)))}
@@ -84,7 +63,7 @@ async function upcoming(host,EV,sb,me){
       else{var g=el('a','btn btn-brass','로그인하고 신청하기');g.href='login.html';g.onclick=function(){try{sessionStorage.setItem('pnume_next',JSON.stringify(['events.html#upcoming',Date.now()]))}catch(x){}};add(ac,g);add(r,el('p','nt','승인 회원이 신청하실 수 있습니다. 아직 회원이 아니시면 먼저 가입해 주세요.'))}
     }
     if(admin(me)){var ls=el('div');ac.appendChild(btn('txb','운영자: 신청자 보기',function(){if(ls.firstChild)ls.textContent='';else heads(sb,e,ls)}))}
-    add(r,ac,fb,m,admin(me)?ls:null);add(c,l,r);host.appendChild(c)});
+    add(r,ac,fb,m,admin(me)?ls:null);r.appendChild(TALK.fold('event',e.id));add(c,l,r);host.appendChild(c)});TALK.scan(host);
   function form(e,mine,fb){
     fb.textContent='';var b=el('div','bx'),g=sel([0,1,2,3,4,5,6,7,8,9,10].map(function(i){return [i,i?i+'명':'본인만']}),mine?mine.guests:0),y=inp('area',mine?mine.note:'',300),m=msg();y.placeholder='예) 채식합니다 / 늦게 도착합니다';
     var s=btn('btn btn-brass',mine?'고친 내용 보내기':'신청하기',async function(){s.disabled=true;var q=await sb.rpc('event_signup',{p_event:e.id,p_on:true,p_guests:+g.value,p_note:y.value.trim()||null});s.disabled=false;if(q.error){say(m,err(q.error));return}upcoming(host,EV,sb,me)});

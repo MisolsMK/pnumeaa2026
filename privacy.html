@@ -314,7 +314,7 @@ footer a:hover{color:#fff}
 .ft-univ img{height:28px;width:auto;flex:none;display:block;margin:0}
 .ft-univ span{font-size:12.5px;font-weight:700;color:var(--navy-800);line-height:1;white-space:nowrap}
 .ft-low{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;flex-wrap:wrap}
-.ft-low .legal{display:flex;gap:18px}
+.ft-low .legal{display:flex;flex-wrap:wrap;gap:18px}
 .ft-low .legal a.priv{color:var(--brass);font-weight:700}
 
 /* 로그인 모달 */
@@ -448,7 +448,8 @@ footer a:hover{color:#fff}
         <tr><td><b>행사 기록</b></td><td>행사 사진(참석자가 찍힌 사진 포함)</td><td>동문회 활동 기록과 소개. 본인이 요청하면 지체 없이 삭제</td></tr>
         <tr><td><b>행사 신청</b></td><td>함께 오는 인원, 전할 말, 신청 일시. 운영자는 회원 정보의 성명·학번(직함)·소속·연락처를 함께 확인</td><td>참가 인원 준비와 참가자 연락, 참가비 정산. 본인과 운영자만 열람하며 행사와 정산이 끝나면 파기</td></tr>
         <tr><td><b>회비</b></td><td>회비 종류와 연도, 금액, 입금일, 입금자명, 확인 상태</td><td>납부 확인과 납부 회원 혜택 제공. 본인과 운영자만 열람. 계좌번호나 카드 정보는 받지 않음</td></tr>
-        <tr><td><b>회원 게시판</b></td><td>글과 댓글, 사진, 작성 일시</td><td>회원 사이의 교류. 승인 회원에게만 성명·학번(직함)과 함께 표시. 본인이 지우거나 탈퇴하면 파기</td></tr>
+        <tr><td><b>회원 게시판</b></td><td>글과 사진, 모든 게시글에 단 댓글과 답글, 작성 일시</td><td>회원 사이의 교류. 승인 회원에게만 성명·학번(직함)과 함께 표시. 본인이 지우거나 탈퇴하면 파기</td></tr>
+        <tr><td><b>알림</b></td><td>받을 알림의 종류, 알림 내용과 읽은 때. 기기 알림을 켠 경우 브라우저가 발급한 알림 주소와 암호화 키</td><td>댓글·답글, 인사, 공지, 행사, 가입 승인 등을 본인에게 알림. 기기 알림은 본인이 켠 때에만 보내며, 암호화한 내용이 브라우저 제조사(구글, 애플, 모질라, 마이크로소프트)의 알림 서버를 거쳐 전달됨. 끄거나 탈퇴하면 알림 주소를 바로 파기</td></tr>
         <tr><td><b>제보·신청</b></td><td>성명, 학번, 연락처, 작성 내용 (참여하기 화면에서 동의한 경우)</td><td>소식·기업 소개·기별 연락 담당·사업 참여·경조사 접수 확인과 회신. 처리가 끝나면 지체 없이 파기</td></tr>
         <tr><td><b>굿즈 신청</b></td><td>성명, 학번(선택), 연락처, 택배를 고른 경우 주소, 신청 내용</td><td>입금 안내와 굿즈 전달. 전달과 정산이 끝나면 지체 없이 파기</td></tr>
         <tr><td><b>설문</b></td><td>무기명 응답 (행사·시기·요일·지역·참가비·학번대·의견)</td><td>행사 계획 수립. 개인을 식별하는 정보는 받지 않음</td></tr>
@@ -584,6 +585,7 @@ footer a:hover{color:#fff}
     </div>
   </div>
 </footer>
+<script src="assets/talk.js"></script>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
 function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
