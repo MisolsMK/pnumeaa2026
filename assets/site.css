@@ -75,3 +75,6 @@
 .util .if-in,.util .if-out{display:contents}.in .util .if-in{display:contents!important}
 .util .dot.if-adm{display:none!important}.in.adm .util .dot.if-adm{display:block!important}
 .in .drawer .auth .btn.if-in,.in.adm .drawer .auth .btn.if-adm{display:inline-flex!important}
+
+/* 감춘 단추는 모양이 있어도 보이지 않게 */
+.btn[hidden]{display:none!important}
