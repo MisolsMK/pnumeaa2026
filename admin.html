@@ -768,7 +768,7 @@ async function setStatus(id,st){
 var OPN={popup_create:'새 팝업 띄우기',popup_update:'팝업 고치기',popup_on:'팝업 다시 띄우기',popup_off:'팝업 내리기',post_create:'새 글 올리기',post_update:'글 고치기',post_pin:'글을 맨 위에 고정',post_unpin:'글 고정 풀기',post_hide:'글 숨기기',post_show:'숨긴 글 다시 올리기',event_create:'행사 기록 추가',goods_update:'굿즈 고치기'};
 var OPF={popup_create:['title','body','link_url','link_label','starts_at','ends_at','use_image'],popup_update:['title','body','link_url','link_label','starts_at','ends_at','use_image'],post_create:['category','title','body','pinned','use_image'],post_update:['title','body','use_image'],event_create:['title','held_on','place','headcount','summary','body'],goods_update:['price','status','description']};
 var FL={title:'제목',body:'내용',link_url:'버튼을 누르면 갈 곳',link_label:'버튼 글자',starts_at:'띄우는 날',ends_at:'마지막 날',use_image:'고른 사진 넣기',category:'게시판',pinned:'맨 위에 고정',held_on:'날짜',place:'장소',headcount:'참석 인원',summary:'한 줄 소개',price:'값 (원)',status:'상태',description:'설명'};
-var SEL={category:[['notice','공지사항'],['feed','동문 동정'],['news','학부·기계 뉴스'],['cong','경조사']],status:[['idea','의견 받는 중'],['open','신청받는 중'],['soldout','마감'],['hidden','숨김']]};
+var SEL={category:[['notice','공지사항'],['feed','동문 동정'],['news','학부·기계 뉴스'],['policy','산업·정책 소식 (정보 마당)'],['cong','경조사']],status:[['idea','의견 받는 중'],['open','신청받는 중'],['soldout','마감'],['hidden','숨김']]};
 var PP=[],NM={};
 function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function kday(n){return new Date(Date.now()+9*36e5+(n||0)*864e5).toISOString().slice(0,10)}

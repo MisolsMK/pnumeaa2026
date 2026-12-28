@@ -101,3 +101,15 @@
 .bb .sh button{font:inherit;font-size:14px;font-weight:700;color:var(--navy-800);background:#fff;border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;cursor:pointer}
 .bb .sh button:hover{border-color:var(--navy-800)}
 .bb .sh span{font-size:14px;color:var(--ok)}
+
+/* 운영자의 글 고치기 칸 (assets/board.js) */
+.bb .pe{margin-top:14px;padding:18px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper);max-width:760px}
+.bb .pe label{display:block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--navy-800)}
+.bb .pe label>span{display:block;margin-bottom:5px}
+.bb .pe input:not([type=checkbox]),.bb .pe select,.bb .pe textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+.bb .pe textarea{min-height:200px;resize:vertical;line-height:1.7}
+.bb .pe .r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.bb .pe .ck{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--ink)}.bb .pe .ck input{width:18px;height:18px}
+.bb .pe .ac{display:flex;flex-wrap:wrap;gap:8px}.bb .pe .ac .btn{margin:0;cursor:pointer}
+.bb .pe .er{color:var(--bad);font-size:14.5px;min-height:20px;margin-top:8px}
+@media(max-width:560px){.bb .pe .r2{grid-template-columns:1fr}}

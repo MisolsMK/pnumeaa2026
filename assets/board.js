@@ -41,11 +41,29 @@ function share(p,d){var w=el('div','sh'),bt=el('button',null,'공유하기'),cp=
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,no);else no()}
   cp.onclick=copy;bt.onclick=function(){if(navigator.share)navigator.share({title:p.title,url:u}).catch(function(){});else copy()};
   if(!navigator.share)bt.hidden=true;w.appendChild(bt);w.appendChild(cp);w.appendChild(m);return w}
+// 운영자: 공개 글(공지, 동문 동정, 학부·기계 뉴스, 산업·정책 소식)을 고치고, 내리고, 지운다. w는 단추 줄, m은 알림 글 자리
+var CAT=[['notice','공지사항','news.html','notice'],['feed','동문 동정','news.html','feed'],['news','학부·기계 뉴스','news.html','mnews'],['policy','산업·정책 소식 (정보 마당)','info.html','policy']];
+function manage(sb,p,w,m){var cur=(CAT.filter(function(c){return c[3]===p.hash})[0]||CAT[0])[0],box=null;
+  function bt(c,t,f){var z=el('button',c,t);z.type='button';z.onclick=f;w.insertBefore(z,m);return z}
+  function fld(t,n){var l=el('label');l.appendChild(el('span',null,t));l.appendChild(n);return l}
+  function go(c){var x=CAT.filter(function(z){return z[0]===c})[0];location.href=x[2]+'?p='+p.id+'#'+x[3]}
+  bt(null,'고치기',function(){if(box){box.remove();box=null;return}
+    box=el('div','pe');var c=el('select'),t=el('input'),b=el('textarea'),s=el('input'),u=el('input'),d=el('input'),k=el('input'),kl=el('label','ck'),e=el('p','er'),r=el('div','r2'),a=el('div','ac');
+    CAT.forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];c.appendChild(o)});c.value=cur;t.maxLength=120;t.value=p.title||'';b.maxLength=6000;b.value=p.body||'';s.maxLength=60;s.value=p.source||'';u.type='url';u.placeholder='https://';u.value=p.link_url||'';d.type='date';d.value=String(p.published_at||'').slice(0,10);k.type='checkbox';k.checked=!!p.pinned;kl.appendChild(k);kl.appendChild(document.createTextNode('맨 위에 고정'));e.setAttribute('role','alert');
+    var sv=el('button','btn btn-brass','고친 내용 저장'),cn=el('button','btn btn-line','그만두기');sv.type=cn.type='button';cn.onclick=function(){box.remove();box=null};
+    sv.onclick=async function(){var T=t.value.trim(),U=u.value.trim();if(T.length<2){e.textContent='제목을 적어 주세요.';return}if(U&&!/^https?:\/\/\S+$/.test(U)){e.textContent='원문 주소는 https:// 로 시작해야 합니다.';return}if(!d.value){e.textContent='날짜를 골라 주세요.';return}
+      sv.disabled=true;var q=await sb.from('posts').update({category:c.value,title:T,body:b.value.trim()||null,source:s.value.trim()||null,link_url:U||null,published_at:d.value,pinned:k.checked}).eq('id',p.id).select('id');
+      if(q.error||!q.data.length){sv.disabled=false;e.textContent='저장하지 못했습니다. 다시 시도해 주세요.';return}go(c.value)};
+    r.appendChild(fld('게시판',c));r.appendChild(fld('날짜',d));a.appendChild(sv);a.appendChild(cn);
+    [fld('제목',t),r,fld('내용',b),fld('출처',s),fld('원문 주소 (있으면 글 아래에 원문 보기 단추가 붙습니다)',u),kl,a,e].forEach(function(n){box.appendChild(n)});w.parentNode.insertBefore(box,w.nextSibling);t.focus()});
+  bt(null,'내리기',async function(){if(!confirm('이 글을 게시판에서 내릴까요? 지워지지는 않고, 관리자 페이지 > 글쓰기의 초안에서 다시 올릴 수 있습니다.'))return;var q=await sb.from('posts').update({status:'draft'}).eq('id',p.id).select('id');if(q.error||!q.data.length){m.textContent='내리지 못했습니다. 다시 시도해 주세요.';return}location.reload()});
+  bt('d','지우기',async function(){if(!confirm('「'+p.title+'」 글을 지울까요? 댓글도 함께 지워지고 되돌릴 수 없습니다.'))return;var q=await sb.from('posts').delete().eq('id',p.id).select('id');if(q.error||!q.data.length){m.textContent='지우지 못했습니다. 다시 시도해 주세요.';return}
+    var f=String(p.image_url||'').split('/post-images/')[1];if(f)try{await sb.storage.from('post-images').remove([f])}catch(x){}location.reload()})}
 function admin(f){ADM=f;LS.forEach(function(x){f(x[0],x[1],x[2])})}
 // 분류 단추: [[값,이름,판정 함수]]
 function tabs(host,grid,L,start){host.textContent='';L.forEach(function(x){var n=[].filter.call(grid.children,function(c){return x[2](c)}).length;if(!n)return;var b=el('button','tab',x[1]+' '+n);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){[].forEach.call(host.children,function(z){var on=z===b;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});[].forEach.call(grid.children,function(c){c.hidden=!x[2](c)})};host.appendChild(b);b._k=x[0]});
   var f=[].filter.call(host.children,function(b){return b._k===start})[0]||host.children[0];if(f)f.click();
   // 다른 분류에 있는 글로 바로 들어온 때에는 모두 보이게 한다
   var q=window.TALK_P||new URLSearchParams(location.search).get('p'),t=q&&grid.querySelector('[data-post="'+q+'"]');if(t&&t.hidden&&host.lastChild)host.lastChild.click()}
-return {card:card,cover:cover,gift:gift,admin:admin,tabs:tabs,date:fd};
+return {card:card,cover:cover,gift:gift,admin:admin,manage:manage,tabs:tabs,date:fd};
 })();

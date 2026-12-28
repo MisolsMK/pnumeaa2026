@@ -48,14 +48,14 @@ document.head.appendChild(st);
 /* ---------- 기계인 달력 ---------- */
 var KD=['동문회','학부','학회','전시','시험','기타'],CF='';
 function kc(k){var i=KD.indexOf(k);return 'k'+(i<0?5:i)}
-async function cal(){
+async function cal(ed){
   C.classList.add('cmy');var T=day(),a=T.slice(0,8)+'01',z=new Date(Date.UTC(+T.slice(0,4),+T.slice(5,7)+13,0)).toISOString().slice(0,10),D;
   try{D=await pub('rpc/calendar_list',{p_from:a,p_to:z})}catch(e){C.textContent='';C.appendChild(el('p','if-no','일정을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));return}
   C.textContent='';
   var sub=el('div','if-sub'),b=el('b',null,'내 휴대폰 달력에 넣어 두기');b.appendChild(el('small',null,'한 번 넣어 두면 새 일정이 저절로 따라옵니다.'));
   add(sub,b,lnk(null,'달력 앱에 구독','webcal://pnu-me.org/calendar.ics'),lnk('l','구글 달력에 넣기','https://calendar.google.com/calendar/r?cid='+encodeURIComponent('webcal://pnu-me.org/calendar.ics'),1),lnk('l','파일로 받기','calendar.ics'));C.appendChild(sub);
   C.appendChild(el('p','if-in','동문회 행사와 학부 일정, 기계 분야 학회와 전시회, 기술사 시험 일정을 한곳에 모았습니다. 날짜와 장소는 주최 쪽 사정으로 바뀔 수 있으니 가시기 전에 원문을 확인해 주세요.'));
-  if(ADM)C.appendChild(calForm());
+  if(ADM)C.appendChild(calForm(ed));
   var n={};D.forEach(function(x){n[x.kind]=(n[x.kind]||0)+1});
   C.appendChild(chips([['','전체',D.length]].concat(KD.filter(function(k){return n[k]}).map(function(k){return [k,k,n[k],kc(k)]})),CF,function(v){CF=v;cal()}));
   var V=D.filter(function(x){return !CF||x.kind===CF});
@@ -71,25 +71,26 @@ async function cal(){
       if(https(x.url))h4.appendChild(lnk(null,x.title,x.url,!/^https:\/\/pnu-me\.org\//.test(x.url)));else h4.textContent=x.title;
       add(mt,el('em',kc(x.kind),x.kind),document.createTextNode([x.place,x.note].filter(Boolean).join(' · ')));add(bd,h4,mt);
       var dd=el('div','dd',past?'':lf===0?'오늘':lf>0&&lf<=60?'D-'+lf:'');
+      if(ADM&&!x.ours)dd.appendChild(btn('txb','고치기',function(){cal(x).then(function(){var f=C.querySelector('.if-fm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})})}));
       if(ADM&&!x.ours)dd.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」 일정을 지울까요?'))return;var r2=await sb.from('cal_events').delete().eq('id',x.id);if(r2.error)alert(err(r2.error));else cal()}));
       add(r,dt,bd,dd);ls.appendChild(r)});
     add(box,mg,ls);C.appendChild(box)});
   var more=el('p','if-in');more.style.marginTop='18px';add(more,document.createTextNode('지난 동문회 행사의 사진과 기록은 '),lnk(null,'행사·갤러리','events.html'),document.createTextNode('에 있습니다. 빠진 일정이 있으면 사무국에 알려 주세요.'));more.querySelector('a').style.cssText='color:var(--pnu);font-weight:700;text-decoration:underline';C.appendChild(more);
 }
-function calForm(){var D=el('details','if-fm');D.appendChild(el('summary',null,'운영자: 일정 넣기'));
-  var t=inp('text','',100),a=inp('date',day()),z=inp('date',''),k=sel(KD.slice(1),'학회'),p=inp('text','',100),u=inp('url','',300),n=inp('text','',300),m=msg(),r1=el('div','c3'),r2=el('div','c2');u.placeholder='https://';
-  var go=btn('btn btn-brass','넣기',async function(){if(t.value.trim().length<2||!a.value){say(m,'제목과 시작일을 적어 주세요.');return}if(z.value&&z.value<a.value){say(m,'끝나는 날이 시작일보다 앞섭니다.');return}if(u.value.trim()&&!https(u.value.trim())){say(m,'주소는 https:// 로 시작해야 합니다.');return}
-    go.disabled=true;var r=await sb.from('cal_events').insert({title:t.value.trim(),starts_on:a.value,ends_on:z.value||null,kind:k.value,place:p.value.trim()||null,url:u.value.trim()||null,note:n.value.trim()||null});go.disabled=false;if(r.error){say(m,err(r.error));return}cal()});
+function calForm(x){var D=el('details','if-fm');D.appendChild(el('summary',null,x?'운영자: 일정 고치기':'운영자: 일정 넣기'));if(x)D.open=true;
+  var t=inp('text',x?x.title:'',100),a=inp('date',x?x.starts_on:day()),z=inp('date',x&&x.ends_on||''),k=sel(KD.slice(1),x?x.kind:'학회'),p=inp('text',x&&x.place||'',100),u=inp('url',x&&x.url||'',300),n=inp('text',x&&x.note||'',300),m=msg(),r1=el('div','c3'),r2=el('div','c2');u.placeholder='https://';
+  var go=btn('btn btn-brass',x?'고친 내용 저장':'넣기',async function(){if(t.value.trim().length<2||!a.value){say(m,'제목과 시작일을 적어 주세요.');return}if(z.value&&z.value<a.value){say(m,'끝나는 날이 시작일보다 앞섭니다.');return}if(u.value.trim()&&!https(u.value.trim())){say(m,'주소는 https:// 로 시작해야 합니다.');return}
+    go.disabled=true;var row={title:t.value.trim(),starts_on:a.value,ends_on:z.value||null,kind:k.value,place:p.value.trim()||null,url:u.value.trim()||null,note:n.value.trim()||null},r=x?await sb.from('cal_events').update(row).eq('id',x.id):await sb.from('cal_events').insert(row);go.disabled=false;if(r.error){say(m,err(r.error));return}cal()});
   add(r1,fld('시작일',a),fld('끝나는 날',z,'하루짜리면 비워 둡니다.'),fld('분류',k));add(r2,fld('장소',p),fld('원문 주소',u));
-  add(D,fld('제목',t),r1,r2,fld('메모',n,'동문회 행사는 행사·갤러리에 올리면 달력에 함께 나옵니다.'),go,m);return D}
+  add(D,fld('제목',t),r1,r2,fld('메모',n,'동문회 행사는 행사·갤러리에 올리면 달력에 함께 나옵니다.'),add(el('div','ca'),go,x&&btn('txb','그만두기',function(){cal()})),m);return D}
 
 /* ---------- 지원사업·과제 공고 ---------- */
 var GF=['연구개발','사업화·수출','인력·교육','시설·장비','창업','기타'],GC='';
-async function grants(){
+async function grants(ed){
   G.classList.add('cmy');var D;try{D=ADM?(await sb.from('grants').select('*').order('apply_until',{ascending:true,nullsFirst:false})).data||[]:await pub('grants?select=*&order=apply_until.asc.nullslast')}catch(e){G.textContent='';G.appendChild(el('p','if-no','공고를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));return}
   G.textContent='';var T=day();
   G.appendChild(el('p','if-in','기계·제조·연구개발 분야에서 동문 회사와 연구실이 볼 만한 정부·기관 공고를 운영자가 골라 싣습니다. 마감이 가까운 것부터 보이고, 마감이 지나면 내려갑니다. 신청 자격과 서류는 반드시 원문에서 확인해 주세요.'));
-  if(ADM)G.appendChild(grantForm());
+  if(ADM)G.appendChild(grantForm(ed));
   var O=D.filter(function(x){return !x.apply_until||x.apply_until>=T}),X=D.filter(function(x){return x.apply_until&&x.apply_until<T}),n={};O.forEach(function(x){n[x.field]=(n[x.field]||0)+1});if(GC&&!n[GC])GC='';
   if(!O.length)G.appendChild(el('p','if-no','지금 접수 중인 공고가 없습니다. 새 공고가 나오면 여기에 올립니다.'));
   else{G.appendChild(chips([['','전체',O.length]].concat(GF.filter(function(k){return n[k]}).map(function(k){return [k,k,n[k]]})),GC,function(v){GC=v;grants()}));
@@ -100,16 +101,17 @@ function card(x,T){var c=el('article','if-g'+(x.apply_until&&x.apply_until<T?' e
   if(x.apply_until){var n=left(x.apply_until),b=el('b',n>=0&&n<=7?'h':null,n<0?'마감':n===0?'오늘 마감':'D-'+n);tp.appendChild(b)}else{var nb=el('b',null,'기간 확인');nb.style.fontSize='15px';tp.appendChild(nb)}
   add(c,tp,el('h4',null,x.title),x.agency&&el('div','ag',x.agency),el('div','pr',x.apply_until?'접수 '+(x.apply_from?ymd(x.apply_from)+' ':'')+'~ '+ymd(x.apply_until)+' ('+wd(x.apply_until)+')':'접수 기간은 사업마다 다릅니다. 원문에서 확인해 주세요.'),x.summary&&el('p',null,x.summary));
   if(https(x.url))ft.appendChild(lnk(null,'공고 원문 보기'+(x.source?' ('+x.source+')':''),x.url,1));
+  if(ADM)ft.appendChild(btn('txb','고치기',function(){grants(x).then(function(){var f=G.querySelector('.if-fm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})})}));
   if(ADM)ft.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」 공고를 지울까요?'))return;var r=await sb.from('grants').delete().eq('id',x.id);if(r.error)alert(err(r.error));else grants()}));
   c.appendChild(ft);return c}
-function grantForm(){var D=el('details','if-fm');D.appendChild(el('summary',null,'운영자: 공고 넣기'));
-  var t=inp('text','',200),ag=inp('text','',80),f=sel(GF,'연구개발'),rg=inp('text','',30),a=inp('date',''),z=inp('date',''),u=inp('url','',400),so=inp('text','',60),sm=inp('area','',400),m=msg(),r1=el('div','c3'),r2=el('div','c3');u.placeholder='https://';rg.placeholder='예) 전국, 부산';so.placeholder='예) 기업마당';
-  var go=btn('btn btn-brass','넣기',async function(){if(t.value.trim().length<4){say(m,'공고 이름을 적어 주세요.');return}if(!https(u.value.trim())){say(m,'원문 주소(https://)를 적어 주세요.');return}if(a.value&&z.value&&z.value<a.value){say(m,'마감일이 시작일보다 앞섭니다.');return}
-    go.disabled=true;var r=await sb.from('grants').insert({title:t.value.trim(),agency:ag.value.trim()||null,field:f.value,region:rg.value.trim()||null,apply_from:a.value||null,apply_until:z.value||null,url:u.value.trim(),source:so.value.trim()||null,summary:sm.value.trim()||null});go.disabled=false;if(r.error){say(m,err(r.error));return}grants()});
+function grantForm(x){var D=el('details','if-fm');D.appendChild(el('summary',null,x?'운영자: 공고 고치기':'운영자: 공고 넣기'));if(x)D.open=true;
+  var t=inp('text',x?x.title:'',200),ag=inp('text',x&&x.agency||'',80),f=sel(GF,x?x.field:'연구개발'),rg=inp('text',x&&x.region||'',30),a=inp('date',x&&x.apply_from||''),z=inp('date',x&&x.apply_until||''),u=inp('url',x?x.url:'',400),so=inp('text',x&&x.source||'',60),sm=inp('area',x&&x.summary||'',400),m=msg(),r1=el('div','c3'),r2=el('div','c3');u.placeholder='https://';rg.placeholder='예) 전국, 부산';so.placeholder='예) 기업마당';
+  var go=btn('btn btn-brass',x?'고친 내용 저장':'넣기',async function(){if(t.value.trim().length<4){say(m,'공고 이름을 적어 주세요.');return}if(!https(u.value.trim())){say(m,'원문 주소(https://)를 적어 주세요.');return}if(a.value&&z.value&&z.value<a.value){say(m,'마감일이 시작일보다 앞섭니다.');return}
+    go.disabled=true;var row={title:t.value.trim(),agency:ag.value.trim()||null,field:f.value,region:rg.value.trim()||null,apply_from:a.value||null,apply_until:z.value||null,url:u.value.trim(),source:so.value.trim()||null,summary:sm.value.trim()||null},r=x?await sb.from('grants').update(row).eq('id',x.id):await sb.from('grants').insert(row);go.disabled=false;if(r.error){say(m,err(r.error));return}grants()});
   add(r1,fld('주관 기관',ag),fld('분야',f),fld('지역',rg));add(r2,fld('접수 시작',a),fld('접수 마감',z,'상시 접수면 비워 둡니다.'),fld('출처',so));
-  add(D,fld('공고 이름',t),r1,r2,fld('원문 주소',u),fld('우리 말로 쓴 한두 줄 소개',sm,'공고문을 그대로 옮기지 말고 누가 무엇을 받을 수 있는지만 적습니다.'),go,m);
+  add(D,fld('공고 이름',t),r1,r2,fld('원문 주소',u),fld('우리 말로 쓴 한두 줄 소개',sm,'공고문을 그대로 옮기지 말고 누가 무엇을 받을 수 있는지만 적습니다.'),add(el('div','ca'),go,x&&btn('txb','그만두기',function(){grants()})),m);
   // 뉴스 후보함에서 넘어온 공고는 칸을 미리 채워 연다
-  try{var pre=JSON.parse(sessionStorage.getItem('pnume_grant')||'null');if(pre){sessionStorage.removeItem('pnume_grant');t.value=pre.t||'';u.value=pre.u||'';so.value=pre.s||'';sm.value=pre.m||'';D.open=true;say(m,'후보함에서 가져왔습니다. 분야와 접수 기간을 넣고 [넣기]를 눌러 주세요.',1);setTimeout(function(){D.scrollIntoView({behavior:'smooth',block:'start'})},300)}}catch(e){}
+  if(!x)try{var pre=JSON.parse(sessionStorage.getItem('pnume_grant')||'null');if(pre){sessionStorage.removeItem('pnume_grant');t.value=pre.t||'';u.value=pre.u||'';so.value=pre.s||'';sm.value=pre.m||'';D.open=true;say(m,'후보함에서 가져왔습니다. 분야와 접수 기간을 넣고 [넣기]를 눌러 주세요.',1);setTimeout(function(){D.scrollIntoView({behavior:'smooth',block:'start'})},300)}}catch(e){}
   return D}
 
 /* ---------- 통합 검색 ---------- */
@@ -147,7 +149,8 @@ async function leads(){
     async function set(s){var q2=await sb.from('news_leads').update({status:s}).eq('id',x.id);if(q2.error)alert(err(q2.error));return !q2.error}
     add(ca,lnk('txb','원문 열기',x.url,1),btn('btn btn-line btn-sm','공고로 넣기',async function(){try{sessionStorage.setItem('pnume_grant',JSON.stringify({t:x.title,u:/^https:/.test(x.url)?x.url:'',s:x.source||'',m:x.summary||''}))}catch(e){}if(await set('used'))location.href='info.html#grants'}),btn('btn btn-brass btn-sm','소식으로 쓰기',async function(){var raw=document.getElementById('aiRaw'),cat=document.getElementById('aiCat');if(!raw)return;
         raw.value='[제목] '+x.title+(x.summary?'\n[내용] '+x.summary:'')+(x.source?'\n[출처] '+x.source:'')+'\n[원문] '+x.url;if(cat)cat.value=/학부|부산대|동문/.test((x.source||'')+' '+x.title)?'news':'policy';if(await set('used')){row.remove();raw.scrollIntoView({behavior:'smooth',block:'center'});raw.focus()}}),
-      btn('txb d','넘기기',async function(){if(await set('skipped'))row.remove()}));
+      btn('txb','넘기기',async function(){if(await set('skipped'))row.remove()}),
+      btn('txb d','지우기',async function(){if(!confirm('이 후보를 지울까요?'))return;var q2=await sb.from('news_leads').delete().eq('id',x.id);if(q2.error)alert(err(q2.error));else row.remove()}));
     add(row,a,ca);L.appendChild(row)});
 }
 
@@ -158,8 +161,7 @@ async function policy(){var D;
   PO.textContent='';if(!D.length){PO.appendChild(el('p','bno','아직 올라온 소식이 없습니다.'));return}
   D.forEach(function(p){p.date=p.published_at;p.kind='post';p.label=/^(정책|지원사업|산업 동향|기술 동향)$/.test(p.author_tag||'')?p.author_tag:'산업·정책';p.meta=[p.source];p.page='info.html';p.hash='policy';
     PO.appendChild(BOARD.card(p,{extra:ADM?function(b){var w=el('div','adm'),m=el('span');m.setAttribute('role','status');
-      add(w,el('span',null,'운영자'),btn(null,'학부·기계 뉴스로 옮기기',async function(){if(!confirm('이 글을 공지·동문소식의 학부·기계 뉴스로 옮길까요?'))return;var r=await sb.from('posts').update({category:'news'}).eq('id',p.id).select('id');if(r.error||!r.data.length){m.textContent='옮기지 못했습니다.';return}location.href='news.html?p='+p.id+'#mnews'}),
-        btn('d','지우기',async function(){if(!confirm('「'+p.title+'」 글을 지울까요? 되돌릴 수 없습니다.'))return;var r=await sb.from('posts').delete().eq('id',p.id);if(r.error){m.textContent='지우지 못했습니다.';return}policy()}),m);b.appendChild(w)}:null}))});
+      add(w,el('span',null,'운영자'),m);b.appendChild(w);BOARD.manage(sb,p,w,m)}:null}))});
   if(window.TALK&&TALK.scan)TALK.scan(PO)}
 
 who().then(function(){if(C)cal();if(G)grants();if(S)search();if(L)leads();if(PO)policy()});
