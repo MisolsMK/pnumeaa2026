@@ -82,24 +82,31 @@ async function heads(sb,e,h){
 
 /* ---------- 마이페이지: 행사 · 회비 · 탈퇴 ---------- */
 var KIND={annual:'연회비',life:'종신회비'},ST={reported:'사무국 확인 중',confirmed:'확인',void:'취소'},FEE={annual:10000,life:100000};
-function dn(d){return d.kind==='life'?'종신회비':d.year+'년 연회비'}
+var PUR=['동문회 운영','장학금','행사 후원','사단법인 준비','그 밖'];
+function dn(d){return d.purpose?'기부·후원 ('+d.purpose+')':d.kind==='life'?'종신회비':d.year+'년 연회비'}
+function tick(x){var l=el('label','cf'),i=el('input');i.type='checkbox';i.style.cssText='width:18px;height:18px;flex:none;margin:2px 0 0';l.style.cssText='display:flex;gap:9px;align-items:flex-start;font-size:14.5px;cursor:pointer';l.appendChild(i);l.appendChild(document.createTextNode(x));l.i=i;return l}
 function years(){var y=+day().slice(0,4);return [y+1,y,y-1,y-2,y-3].map(function(v){return [v,v+'년']})}
 async function mine(host,sb,p){
   host.classList.add('cb','my');host.textContent='';if(p.status!=='approved')return;
-  var a=await sb.from('event_signups').select('event_id,guests,status,events(title,held_on)').eq('user_id',p.id),b=await sb.from('dues').select('*').eq('user_id',p.id).order('paid_on',{ascending:false}),t=day();host.textContent='';
+  var a=await sb.from('event_signups').select('event_id,guests,status,events(title,held_on)').eq('user_id',p.id),b=await sb.from('dues').select('*').eq('user_id',p.id).order('paid_on',{ascending:false}),g=await sb.from('gifts').select('*').eq('user_id',p.id).order('paid_on',{ascending:false}),t=day();host.textContent='';
   var E=(a.data||[]).filter(function(x){return x.status==='going'&&x.events}).sort(function(x,y){return x.events.held_on<y.events.held_on?1:-1}),D=(b.data||[]).filter(function(x){return x.status!=='void'}),y=+t.slice(0,4);
   host.appendChild(el('h4',null,'참가 신청한 행사'));if(!E.length)host.appendChild(el('p','nt','신청한 행사가 없습니다.'));
   E.forEach(function(x){var l=el('div','ln2'),k=el('a',null,x.events.title);k.href='events.html#upcoming';k.style.cssText='font-weight:600;color:var(--navy-800)';add(l,k,el('span',null,kd(x.events.held_on)+(x.guests?' · '+(1+x.guests)+'명':'')+(x.events.held_on<t?' · 지난 행사':'')));host.appendChild(l)});
-  host.appendChild(el('h4',null,'회비'));
+  var G=(g.data||[]).filter(function(x){return x.status!=='void'}),gok=G.filter(function(x){return x.status==='confirmed'});
+  host.appendChild(el('h4',null,'회비와 기부'));
   var life=D.some(function(d){return d.kind==='life'&&d.status==='confirmed'}),yr=D.some(function(d){return d.kind==='annual'&&d.year===y&&d.status==='confirmed'});
-  host.appendChild(el('p','nt',b.error?'회비 내역을 불러오지 못했습니다.':life?'종신회원이십니다. 고맙습니다.':yr?y+'년 연회비 납부가 확인되었습니다. 고맙습니다.':D.length?'사무국이 통장을 확인하면 표시가 바뀝니다.':'홈페이지에 적힌 납부 내역이 없습니다. 이미 내셨다면 아래에서 알려 주세요. 사무국이 통장을 확인해 적어 드립니다.'));
-  D.forEach(function(d){var l=el('div','ln2'),s=el('span',d.status==='confirmed'?'g':'',ST[d.status]);add(l,el('b',null,dn(d)+' '+won(d.amount)),add(el('span',null,kd(d.paid_on)+' 입금 · '),s));
-    if(d.status==='reported')l.lastChild.appendChild(btn('txb d','거두기',async function(){if(!confirm('납부 알림을 거둘까요?'))return;var r=await sb.rpc('dues_withdraw',{p_id:d.id});if(r.error)alert(err(r.error));mine(host,sb,p)}));host.appendChild(l)});
-  var fb=el('div'),ac=el('div','ca'),lk=el('a','btn btn-line','회비 안내와 계좌');lk.href='fee.html';ac.style.marginTop='12px';if(!life&&!b.error)ac.appendChild(btn('btn btn-line','회비를 냈다고 알리기',function(){
-    fb.textContent='';var x=el('div','bx'),k=sel([['annual','연회비 10,000원'],['life','종신회비 100,000원']]),yy=sel(years(),y),n=inp('number',FEE.annual),d=inp('date',t),w=inp('text',(p.name||'')+String(p.cohort||'').replace('학번',''),40),m=msg(),yf=fld('어느 해 회비인가요',yy);d.max=t;n.min=1;n.inputMode='numeric';
-    k.onchange=function(){n.value=FEE[k.value];yf.hidden=k.value==='life'};
-    var s=btn('btn btn-brass','보내기',async function(){if(!(+n.value>0)){say(m,'입금한 금액을 적어 주세요.');return}if(!d.value||d.value>t){say(m,'입금한 날짜를 확인해 주세요.');return}s.disabled=true;var r=await sb.rpc('dues_report',{p_kind:k.value,p_year:k.value==='annual'?+yy.value:null,p_amount:Math.round(+n.value),p_paid_on:d.value,p_payer:w.value.trim()||null});s.disabled=false;if(r.error){say(m,err(r.error));return}mine(host,sb,p)});
-    add(x,fld('회비 종류',k),yf,add(el('div','c2'),fld('입금한 금액 (원)',n),fld('입금한 날짜',d)),fld('입금자명',w),add(el('div','ca'),s,btn('btn btn-line','닫기',function(){fb.textContent=''})),m);fb.appendChild(x);k.focus({preventScroll:true})}));
+  host.appendChild(el('p','nt',b.error||g.error?'납부 내역을 불러오지 못했습니다.':life?'종신회원이십니다. 고맙습니다.':yr?y+'년 연회비 납부가 확인되었습니다. 고맙습니다.':D.length||G.length?'사무국이 통장을 확인하면 표시가 바뀝니다.':'홈페이지에 적힌 내역이 없습니다. 회비나 기부금을 이미 보내셨다면 아래에서 알려 주세요. 사무국이 통장을 확인해 적어 드립니다.'));
+  if(gok.length)host.appendChild(el('p','nt','지금까지 기부·후원 '+gok.length+'건, '+won(gok.reduce(function(s,x){return s+x.amount},0))+'을 보내 주셨습니다. 고맙습니다.'));
+  D.concat(G).sort(function(x,z){return x.paid_on<z.paid_on?1:-1}).forEach(function(d){var l=el('div','ln2'),s=el('span',d.status==='confirmed'?'g':'',ST[d.status]);add(l,el('b',null,dn(d)+' '+won(d.amount)),add(el('span',null,kd(d.paid_on)+' 입금 · '),s));
+    if(d.status==='reported')l.lastChild.appendChild(btn('txb d','거두기',async function(){if(!confirm('입금 알림을 거둘까요?'))return;var r=await sb.rpc(d.purpose?'gift_withdraw':'dues_withdraw',{p_id:d.id});if(r.error)alert(err(r.error));mine(host,sb,p)}));host.appendChild(l)});
+  var fb=el('div'),ac=el('div','ca'),lk=el('a','btn btn-line','회비 안내와 계좌');lk.href='fee.html';ac.style.marginTop='12px';if(!b.error&&!g.error)ac.appendChild(btn('btn btn-line','입금 내역 알리기',function(){
+    fb.textContent='';var x=el('div','bx'),k=sel((life?[]:[['annual','연회비 10,000원'],['life','종신회비 100,000원']]).concat([['gift','기부·후원']])),yy=sel(years(),y),n=inp('number',FEE.annual),d=inp('date',t),w=inp('text',(p.name||'')+String(p.cohort||'').replace('학번',''),40),m=msg(),yf=fld('어느 해 회비인가요',yy);d.max=t;n.min=1;n.inputMode='numeric';
+    var gf=el('div'),pu=sel([['','골라 주세요']].concat(PUR.map(function(v){return [v,v]}))),cr=tick('확인된 뒤 명예의 전당에 제 이름을 올려도 좋습니다. 표시하지 않으시면 공개하지 않습니다.'),no=inp('text','',200);no.placeholder='예) 후배들 장학금에 보태 주세요';
+    add(gf,fld('어디에 쓰이면 좋을까요',pu),fld('남기실 말 (선택, 본인과 운영자만 봅니다)',no),cr,el('p','nt','기부금 영수증은 사단법인을 세우고 기부금단체로 지정된 뒤에 드릴 수 있습니다.'));
+    k.onchange=function(){var q=k.value==='gift';n.value=q?'':FEE[k.value];yf.hidden=k.value!=='annual';gf.hidden=!q};k.onchange();
+    var s=btn('btn btn-brass','보내기',async function(){var q=k.value==='gift',r;if(!(+n.value>0)){say(m,'입금한 금액을 적어 주세요.');return}if(!d.value||d.value>t){say(m,'입금한 날짜를 확인해 주세요.');return}if(q&&!pu.value){say(m,'어디에 쓰이면 좋을지 골라 주세요.');return}s.disabled=true;
+      r=q?await sb.rpc('gift_report',{p_amount:Math.round(+n.value),p_paid_on:d.value,p_payer:w.value.trim()||null,p_purpose:pu.value,p_credit:cr.i.checked,p_note:no.value.trim()||null}):await sb.rpc('dues_report',{p_kind:k.value,p_year:k.value==='annual'?+yy.value:null,p_amount:Math.round(+n.value),p_paid_on:d.value,p_payer:w.value.trim()||null});s.disabled=false;if(r.error){say(m,err(r.error));return}mine(host,sb,p)});
+    add(x,fld('무엇을 보내셨나요',k),yf,add(el('div','c2'),fld('입금한 금액 (원)',n),fld('입금한 날짜',d)),fld('입금자명',w),gf,add(el('div','ca'),s,btn('btn btn-line','닫기',function(){fb.textContent=''})),m);fb.appendChild(x);k.focus({preventScroll:true})}));
   add(host,add(ac,lk),fb);
 }
 function leave(host,sb,p){
@@ -112,23 +119,24 @@ function leave(host,sb,p){
     i.placeholder='탈퇴합니다';add(b,el('p','nt','탈퇴하면 회원 정보, 명부, 올린 글과 댓글, 사진, 인사와 상담 기록, 행사 신청, 회비 표시가 바로 지워지고 되돌릴 수 없습니다. 다시 가입하시면 승인을 새로 받으셔야 합니다.'),fld('계속하려면 "탈퇴합니다"라고 적어 주세요',i),add(el('div','ca'),s,btn('btn btn-line','닫기',function(){fb.textContent=''})),m);fb.appendChild(b)}),fb);
 }
 /* ---------- 운영자: 회비 ---------- */
-async function dues(host,sb){
-  host.classList.add('cb');var a=await sb.from('dues').select('*').order('created_at',{ascending:false}).limit(2000),b=await sb.from('profiles').select('id,name,cohort,kind,staff_title,status').order('name');host.textContent='';
-  if(a.error||b.error){host.appendChild(el('p','nt','회비 내역을 불러오지 못했습니다.'));return}
-  var P={},D=a.data||[],y=+day().slice(0,4),W=D.filter(function(d){return d.status==='reported'}),OKD=D.filter(function(d){return d.status==='confirmed'});(b.data||[]).forEach(function(p){P[p.id]=p});
+async function dues(host,sb,done){
+  host.classList.add('cb');var a=await sb.from('dues').select('*').order('created_at',{ascending:false}).limit(2000),b=await sb.from('profiles').select('id,name,cohort,kind,staff_title,status').order('name'),c=await sb.from('gifts').select('*').order('created_at',{ascending:false}).limit(2000);host.textContent='';
+  if(a.error||b.error||c.error){host.appendChild(el('p','nt','회비와 기부 내역을 불러오지 못했습니다.'));return}
+  var P={},D=a.data||[],G=c.data||[],A=D.concat(G).sort(function(x,z){return x.created_at<z.created_at?1:-1}),y=+day().slice(0,4),W=A.filter(function(d){return d.status==='reported'}),OK=A.filter(function(d){return d.status==='confirmed'}),again=function(){return dues(host,sb,done)},gy=OK.filter(function(d){return d.purpose&&+d.paid_on.slice(0,4)===y});(b.data||[]).forEach(function(p){P[p.id]=p});
+  if(done)done(W.length);
   function nm(id){var p=P[id];return p?lab(p)+(p.cohort?' '+p.cohort:''):'탈퇴한 회원'}
-  async function set(d,s,q){if(q&&!confirm(q))return;var r=await sb.rpc('dues_admin_set',{p_id:d.id,p_status:s});if(r.error)alert(err(r.error));dues(host,sb)}
-  add(host,el('p','nt','확인을 기다리는 알림 '+W.length+'건 · '+y+'년 연회비 '+OKD.filter(function(d){return d.kind==='annual'&&d.year===y}).length+'명 · 종신회원 '+OKD.filter(function(d){return d.kind==='life'}).length+'명'));
-  W.forEach(function(d){var x=el('div','bx');add(x,el('b',null,nm(d.user_id)+' · '+dn(d)+' '+won(d.amount)),el('p','nt',kd(d.paid_on)+' 입금했다고 알림'+(d.payer?' · 입금자명 '+d.payer:'')),add(el('div','ca'),btn('btn btn-brass','통장에서 확인했습니다',function(){set(d,'confirmed')}),btn('txb d','맞지 않음',function(){set(d,'void','이 알림을 취소로 바꿀까요?')})));host.appendChild(x)});
+  async function set(d,s,q){if(q&&!confirm(q))return;var r=await sb.rpc(d.purpose?'gift_admin_set':'dues_admin_set',{p_id:d.id,p_status:s});if(r.error)alert(err(r.error));again()}
+  add(host,el('p','nt','확인을 기다리는 알림 '+W.length+'건 · '+y+'년 연회비 '+OK.filter(function(d){return d.kind==='annual'&&d.year===y}).length+'명 · 종신회원 '+OK.filter(function(d){return d.kind==='life'}).length+'명 · '+y+'년 기부·후원 '+gy.length+'건 '+won(gy.reduce(function(s,x){return s+x.amount},0))));
+  W.forEach(function(d){var x=el('div','bx');add(x,el('b',null,nm(d.user_id)+' · '+dn(d)+' '+won(d.amount)),el('p','nt',kd(d.paid_on)+' 입금했다고 알림'+(d.payer?' · 입금자명 '+d.payer:'')+(d.purpose?' · 이름 공개 '+(d.credit?'동의':'원하지 않음'):'')),d.note&&el('p','nt','남기신 말: '+d.note),add(el('div','ca'),btn('btn btn-brass','통장에서 확인했습니다',function(){set(d,'confirmed')}),btn('txb d','맞지 않음',function(){set(d,'void','이 알림을 취소로 바꿀까요?')})));host.appendChild(x)});
   var fb=el('div'),ac=el('div','ca');ac.style.marginTop='14px';
-  ac.appendChild(btn('btn btn-line','납부 적기',function(){fb.textContent='';var x=el('div','bx'),u=sel([['','회원을 골라 주세요']].concat((b.data||[]).filter(function(p){return p.status==='approved'}).map(function(p){return [p.id,nm(p.id)]}))),k=sel([['annual','연회비'],['life','종신회비']]),yy=sel(years(),y),n=inp('number',FEE.annual),d=inp('date',day()),w=inp('text','',200),m=msg(),yf=fld('어느 해',yy);k.onchange=function(){n.value=FEE[k.value];yf.hidden=k.value==='life'};
-    var s=btn('btn btn-brass','저장',async function(){if(!u.value){say(m,'회원을 골라 주세요.');return}if(!(+n.value>0)||!d.value){say(m,'금액과 날짜를 확인해 주세요.');return}s.disabled=true;var r=await sb.rpc('dues_admin_add',{p_user:u.value,p_kind:k.value,p_year:k.value==='annual'?+yy.value:null,p_amount:Math.round(+n.value),p_paid_on:d.value,p_memo:w.value.trim()||null});s.disabled=false;if(r.error){say(m,err(r.error));return}dues(host,sb)});
-    add(x,fld('회원',u),add(el('div','c2'),fld('회비 종류',k),yf,fld('금액 (원)',n),fld('입금한 날짜',d)),fld('메모 (운영자와 본인이 봅니다)',w),add(el('div','ca'),s,btn('btn btn-line','닫기',function(){fb.textContent=''})),m);fb.appendChild(x)}));
-  var hd=['회원','회비','금액','입금일','상태','메모'];
-  if(D.length)ac.appendChild(btn('btn btn-line','내역 내려받기 (엑셀에서 열림)',function(){csv('회비내역_'+day()+'.csv',[hd].concat(D.map(function(d){return [nm(d.user_id),dn(d),d.amount,d.paid_on,ST[d.status],d.memo||d.payer]})))}));
+  ac.appendChild(btn('btn btn-line','입금 적기',function(){fb.textContent='';var x=el('div','bx'),u=sel([['','회원을 골라 주세요']].concat((b.data||[]).filter(function(p){return p.status==='approved'}).map(function(p){return [p.id,nm(p.id)]}))),k=sel([['annual','연회비'],['life','종신회비'],['gift','기부·후원']]),yy=sel(years(),y),n=inp('number',FEE.annual),d=inp('date',day()),w=inp('text','',200),m=msg(),yf=fld('어느 해',yy),pu=sel(PUR.map(function(v){return [v,v]})),pf=fld('용도',pu),cr=tick('이름 공개에 동의하셨습니다 (명예의 전당)');k.onchange=function(){var q=k.value==='gift';n.value=q?'':FEE[k.value];yf.hidden=k.value!=='annual';pf.hidden=!q;cr.hidden=!q;cr.style.display=q?'flex':'none'};k.onchange();
+    var s=btn('btn btn-brass','저장',async function(){if(!u.value){say(m,'회원을 골라 주세요.');return}if(!(+n.value>0)||!d.value){say(m,'금액과 날짜를 확인해 주세요.');return}s.disabled=true;var v={p_user:u.value,p_amount:Math.round(+n.value),p_paid_on:d.value},r=k.value==='gift'?await sb.rpc('gift_admin_add',Object.assign(v,{p_purpose:pu.value,p_credit:cr.i.checked,p_note:w.value.trim()||null})):await sb.rpc('dues_admin_add',Object.assign(v,{p_kind:k.value,p_year:k.value==='annual'?+yy.value:null,p_memo:w.value.trim()||null}));s.disabled=false;if(r.error){say(m,err(r.error));return}again()});
+    add(x,fld('회원',u),add(el('div','c2'),fld('종류',k),yf,pf,fld('금액 (원)',n),fld('입금한 날짜',d)),fld('메모 (운영자와 본인이 봅니다)',w),cr,add(el('div','ca'),s,btn('btn btn-line','닫기',function(){fb.textContent=''})),m);fb.appendChild(x)}));
+  var hd=['회원','종류','금액','입금일','상태','입금자명','메모','이름 공개'];
+  if(A.length)ac.appendChild(btn('btn btn-line','내역 내려받기 (엑셀에서 열림)',function(){csv('회비와기부_'+day()+'.csv',[hd].concat(A.map(function(d){return [nm(d.user_id),dn(d),d.amount,d.paid_on,ST[d.status],d.payer,d.memo||d.note,d.purpose?(d.credit?'동의':'원하지 않음'):'']})))}));
   add(host,ac,fb);
-  if(OKD.length){var de=el('details'),T=el('table'),tr=el('tr');de.style.marginTop='12px';var su=el('summary',null,'확인한 내역 '+OKD.length+'건');su.style.cssText='cursor:pointer;font-weight:700;padding:8px 0;font-size:15px';['회원','회비','금액','입금일',''].forEach(function(h){tr.appendChild(el('th',null,h))});T.appendChild(tr);
-    OKD.forEach(function(d){var q=el('tr');[nm(d.user_id),dn(d),won(d.amount),kd(d.paid_on)].forEach(function(v){q.appendChild(el('td',null,v))});q.appendChild(add(el('td'),btn('txb d','취소로 바꾸기',function(){set(d,'void',nm(d.user_id)+'의 '+dn(d)+' 확인을 취소로 바꿀까요?')})));T.appendChild(q)});add(de,su,add(el('div','tw'),T));host.appendChild(de)}
+  if(OK.length){var de=el('details'),T=el('table'),tr=el('tr');de.style.marginTop='12px';var su=el('summary',null,'확인한 내역 '+OK.length+'건');su.style.cssText='cursor:pointer;font-weight:700;padding:8px 0;font-size:15px';['회원','종류','금액','입금일',''].forEach(function(h){tr.appendChild(el('th',null,h))});T.appendChild(tr);
+    OK.forEach(function(d){var q=el('tr');[nm(d.user_id),dn(d)+(d.credit?' · 이름 공개':''),won(d.amount),kd(d.paid_on)].forEach(function(v){q.appendChild(el('td',null,v))});q.appendChild(add(el('td'),btn('txb d','취소로 바꾸기',function(){set(d,'void',nm(d.user_id)+'의 '+dn(d)+' 확인을 취소로 바꿀까요?')})));T.appendChild(q)});add(de,su,add(el('div','tw'),T));host.appendChild(de)}
 }
 return {talk:talk,edit:edit,upcoming:upcoming,heads:heads,mine:mine,leave:leave,dues:dues,day:day};
 })();

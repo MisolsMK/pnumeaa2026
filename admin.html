@@ -471,7 +471,7 @@ footer a:hover{color:#fff}
   <div id="adLoad" class="spin">확인하는 중입니다.</div>
   <div id="adGate" class="auth-card hide" style="max-width:560px;margin:0 auto"><h3 id="adGT"></h3><p class="desc" id="adGP"></p><a class="btn btn-brass" href="login.html" id="adGB">로그인</a></div>
   <div id="adminPanel" class="adw hide">
-    <nav class="adn" id="adn" aria-label="관리자 메뉴"><a href="#home">처리할 일<i hidden></i></a><a href="#member">회원<i hidden></i></a><a href="#dues">회비<i hidden></i></a><a href="#write">글쓰기<i hidden></i></a><a href="#inbox">제보·설문<i hidden></i></a><a href="#popup">팝업<i hidden></i></a><a href="#ai">AI에게 시키기<i hidden></i></a><a href="#data">자료 관리<i hidden></i></a><a href="#set">설정<i hidden></i></a></nav>
+    <nav class="adn" id="adn" aria-label="관리자 메뉴"><a href="#home">처리할 일<i hidden></i></a><a href="#member">회원<i hidden></i></a><a href="#dues">회비·기부<i hidden></i></a><a href="#write">글쓰기<i hidden></i></a><a href="#inbox">제보·설문<i hidden></i></a><a href="#popup">팝업<i hidden></i></a><a href="#ai">AI에게 시키기<i hidden></i></a><a href="#data">자료 관리<i hidden></i></a><a href="#set">설정<i hidden></i></a></nav>
     <div class="adb">
     <section class="ads" id="s-home" hidden>
       <div class="todo" id="todo" role="status"></div>
@@ -493,8 +493,8 @@ footer a:hover{color:#fff}
     </section>
     <section class="ads" id="s-dues" hidden>
       <div class="auth-card">
-    <h3>회비</h3>
-    <p class="desc">회원이 알린 납부를 통장과 맞춰 본 뒤 확인해 주세요. 본인과 운영자만 봅니다.</p>
+    <h3>회비와 기부</h3>
+    <p class="desc">회원이 알린 입금을 통장과 맞춰 본 뒤 확인해 주세요. 본인과 운영자만 봅니다. 이름 공개에 동의하신 기부는 <a href="hall.html#manage" style="color:var(--pnu);text-decoration:underline">명예의 전당</a>에 올려 주세요.</p>
     <div id="admDues"></div>
       </div>
     </section>
@@ -636,9 +636,9 @@ var ROLE={owner:'주 관리자',admin:'부 관리자',member:''};
 // 왼쪽 메뉴
 var OLD={'a-cmd':'ai','a-pop':'popup','a-oc':'set','a-em':'set','a-set':'set'};
 function tab(){var h=location.hash.slice(1);h=OLD[h]||h;if(!$('s-'+h))h='home';document.querySelectorAll('.ads').forEach(function(s){s.hidden=s.id!=='s-'+h});document.querySelectorAll('.adn a').forEach(function(a){if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-40}else a.removeAttribute('aria-current')})}
-addEventListener('hashchange',function(){tab();if(CUR)duesN();var t=$('adminPanel').getBoundingClientRect().top+scrollY-90;if(scrollY>t)scrollTo({top:t})});
+addEventListener('hashchange',function(){tab();var t=$('adminPanel').getBoundingClientRect().top+scrollY-90;if(scrollY>t)scrollTo({top:t})});
 // 처리할 일
-var TODO={member:0,dues:0,write:0,inbox:0},TN={member:'가입 승인',dues:'회비 확인',write:'게시할 초안',inbox:'받은 제보'};
+var TODO={member:0,dues:0,write:0,inbox:0},TN={member:'가입 승인',dues:'입금 확인',write:'게시할 초안',inbox:'받은 제보'};
 function todo(k,n){TODO[k]=n;var b=document.querySelector('.adn a[href="#'+k+'"] i');b.textContent=n;b.hidden=!n;$('todo').innerHTML=Object.keys(TODO).map(function(x){return '<a href="#'+x+'"'+(TODO[x]?' class="on"':'')+'><b>'+TODO[x]+'</b>'+TN[x]+'</a>'}).join('')}
 function home(rows){
   var R=rows.filter(function(x){return x.name&&!x.is_test}),ok=R.filter(function(x){return x.status==='approved'}),c=function(f){return ok.filter(f).length};
@@ -646,7 +646,6 @@ function home(rows){
   $('stt').innerHTML=[['승인 회원',ok.length],['동문',c(function(x){return x.kind!=='staff'})],['교직원',c(function(x){return x.kind==='staff'})],['명부 공개',c(function(x){return x.show_in_directory})]].map(function(x){return '<span><b>'+x[1]+'</b>'+x[0]+'</span>'}).join('');
   $('rcn').innerHTML=R.slice(0,5).map(function(x){var s=STAT[x.status]||STAT.pending;return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b><span>'+esc([x.cohort&&x.cohort+'학번',x.company].filter(Boolean).join(' · '))+'</span></div><span><span style="font-size:13.5px;color:var(--ink-mute);margin-right:10px">'+esc(mday(x.created_at))+'</span><span class="stat-badge '+s[1]+'">'+s[0]+'</span></span></div>'}).join('')||'<p class="desc">아직 가입한 회원이 없습니다.</p>';
 }
-async function duesN(){var r=await sb.from('dues').select('id').eq('status','reported');todo('dues',(r.data||[]).length)}
 async function boot(){
   var gate=function(t,p,b){$('adLoad').classList.add('hide');$('adGate').classList.remove('hide');$('adGT').textContent=t;$('adGP').textContent=p;$('adGB').textContent=b};
   var s=await sb.auth.getSession(),u=s.data&&s.data.session;
@@ -654,10 +653,10 @@ async function boot(){
   var r=await sb.from('profiles').select('*').eq('id',u.user.id).maybeSingle();CUR=r.data;
   if(r.error)return gate('화면을 불러오지 못했습니다','잠시 뒤 새로 고쳐 주세요.','마이페이지');
   if(!CUR||CUR.status!=='approved'||(CUR.role!=='admin'&&CUR.role!=='owner'))return gate('들어올 수 없는 화면입니다','관리자 페이지는 운영을 맡은 분만 들어올 수 있습니다.','마이페이지');
-  $('adLoad').classList.add('hide');$('adminPanel').classList.remove('hide');tab();loadAdmin();duesN();
+  $('adLoad').classList.add('hide');$('adminPanel').classList.remove('hide');tab();loadAdmin();
 }
 async function loadAdmin(){
-  CLUB.dues($('admDues'),sb);
+  CLUB.dues($('admDues'),sb,function(n){todo('dues',n)});
   loadInbox();loadAi();loadPop();loadOc();if(CUR.role==='owner')loadEm();
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
   var rows=r.data||[];
@@ -740,7 +739,7 @@ async function mShow(h,x){
   var d=r.data,N={kakao:'카카오',google:'구글','custom:naver':'네이버',naver:'네이버',email:'이메일'};
   sec('가입 정보',[['회원 번호',x.member_no?String(x.member_no):'승인하면 정해집니다'],['상태',(STAT[x.status]||STAT.pending)[0]+(ROLE[x.role]?', '+ROLE[x.role]:'')],['명부 공개',x.show_in_directory?'공개':'비공개'],['로그인 방법',(d.login||[]).map(function(k){return N[k]||k}).join(', ')||(x.is_test?'시험 회원':'확인되지 않음')],['로그인 이메일',d.login_email||'없음'],['가입한 날',mday(x.created_at,1)],['승인한 날',mday(x.approved_at,1)||'아직 승인 전'],['마지막 로그인',mday(d.last_login,1)||'기록 없음']]);
   var D=(d.dues||[]).filter(function(z){return z.status!=='void'}),E=d.events||[];
-  sec('활동',[['회비',D.map(function(z){return (z.kind==='life'?'종신회비':z.year+'년 연회비')+' '+Number(z.amount).toLocaleString('ko-KR')+'원, '+(z.status==='confirmed'?'확인':'확인 중')}).join('\n')||'납부 기록 없음'],['행사 신청',E.map(function(z){return z.title+(z.guests?' (함께 '+z.guests+'명)':'')+(z.status==='cancelled'?', 취소':'')}).join('\n')||'신청 기록 없음'],['쓴 글',d.posts+'건'],['쓴 댓글',d.comments+'건']]);
+  sec('활동',[['회비',D.map(function(z){return (z.kind==='life'?'종신회비':z.year+'년 연회비')+' '+Number(z.amount).toLocaleString('ko-KR')+'원, '+(z.status==='confirmed'?'확인':'확인 중')}).join('\n')||'납부 기록 없음'],['기부·후원',(d.gifts||[]).filter(function(z){return z.status!=='void'}).map(function(z){return z.purpose+' '+Number(z.amount).toLocaleString('ko-KR')+'원, '+(z.status==='confirmed'?'확인':'확인 중')}).join('\n')||'기록 없음'],['행사 신청',E.map(function(z){return z.title+(z.guests?' (함께 '+z.guests+'명)':'')+(z.status==='cancelled'?', 취소':'')}).join('\n')||'신청 기록 없음'],['쓴 글',d.posts+'건'],['쓴 댓글',d.comments+'건']]);
 }
 async function setStatus(id,st){
   var r=await sb.rpc('admin_set_status',{target:id,new_status:st});
