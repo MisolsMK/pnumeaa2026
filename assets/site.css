@@ -8,7 +8,8 @@
   --paper:#F5F7FA; --line:#DCE3EB; --line-2:#B9C5D2; --white:#FFFFFF;
   --on-navy:#C6D2DE; --on-navy-2:#A3B5C7;
   --bad:#B3261E; --bad-soft:#FBE9E7; --ok:#1B7431; --ok-soft:#E6F4EA;
-  --serif:'Noto Serif KR', serif;
+  /* 2026-12-29부터 제목도 본문과 같은 고딕(Pretendard)을 씁니다. 이름은 --serif 그대로 두었습니다(쓰는 곳이 116곳). */
+  --serif:'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif;
   --sans:'Pretendard Variable', Pretendard, -apple-system, 'Malgun Gothic', sans-serif;
 }
 
@@ -461,3 +462,9 @@ html.oc-wait [data-openchat]{min-height:var(--oc-h,0px)}html.oc-wait [data-openc
 /* 맨 위 줄과 하단의 작은 글자 연결: 모양은 그대로 두고 누를 수 있는 자리만 넓힙니다. */
 .util a,.util .fz button,.ft-low a{position:relative}
 .util a::after,.util .fz button::after,.ft-low a::after{content:"";position:absolute;inset:-8px -4px}
+
+/* ── 제목을 고딕으로 바꾸면서 다듬은 것(2026-12-29) ── */
+h1,h2{letter-spacing:-.02em}
+/* 명조일 때 가는 굵기로 두었던 자리. 고딕에서는 본문과 구별되지 않아 굵기를 올렸습니다. */
+.evc .cv.no,.sm .eq{font-weight:700}
+.nl .lead0{font-weight:500}
