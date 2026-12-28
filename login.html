@@ -421,7 +421,7 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <div class="crumb">홈 / <b>로그인 · 마이페이지</b></div>
     <h1>로그인 · 마이페이지</h1>
-    <p class="pd">쓰시던 계정으로 간편하게 로그인하고, 운영자 승인 후 회원 전용 서비스를 이용하세요.</p>
+    <p class="pd">쓰시던 계정으로 로그인하시면 됩니다. 회원 화면은 운영자 승인을 받은 뒤에 열립니다.</p>
     <div style="height:24px"></div>
   </div>
 </section>
@@ -478,7 +478,7 @@ footer a:hover{color:#fff}
   <!-- 비로그인: 카카오 로그인 -->
   <div id="authGuest" class="auth-card hide">
     <h3>동문 로그인 · 회원가입</h3>
-    <p class="desc">아이디나 비밀번호를 새로 만들지 않고, 쓰시던 계정으로 로그인합니다.<br>처음 로그인하시면 자동으로 회원가입 신청이 시작됩니다.</p>
+    <p class="desc">아이디나 비밀번호를 새로 만들지 않고, 쓰시던 계정으로 로그인합니다.<br>처음 로그인하시면 가입 신청 화면이 나옵니다.</p>
     <button class="btn-kakao" id="btnKakao">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.8 1.86 5.26 4.66 6.65-.2.76-.75 2.78-.86 3.21-.13.54.2.53.42.39.17-.11 2.72-1.85 3.82-2.6.63.09 1.29.14 1.96.14 5.52 0 10-3.54 10-7.79C22 6.54 17.52 3 12 3z"/></svg>
       카카오로 시작하기
@@ -495,7 +495,7 @@ footer a:hover{color:#fff}
       <p class="auth-msg" id="emM" role="status"></p>
     </div>
     <p id="lgH" class="lg-h" hidden></p>
-    <div class="auth-note">🛡 <span>가입 후 운영자가 동문·교직원 여부(성명·학번 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
+    <div class="auth-note"><span>가입 후 운영자가 동문·교직원 여부(성명·학번 또는 직함)를 확인하여 승인합니다. 주민등록번호는 수집하지 않으며, 입력하신 정보는 동문회 운영 목적으로만 사용됩니다.</span></div>
     <p class="auth-msg" id="guestMsg"></p>
   </div>
 
@@ -511,11 +511,11 @@ footer a:hover{color:#fff}
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
     <div class="fld"><label for="fCohort">학번 <small id="fCoS">(숫자만. 예: 99)</small></label><input id="fCohort" maxlength="20" placeholder="99" data-coh inputmode="numeric" autocomplete="off"></div>
-    <div class="fld"><label>연락처 <small>(선택 — 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
-    <div class="fld"><label for="fEmail">연락 이메일 <small>(선택 — 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
-    <div class="fld"><label>현재 소속 <small>(선택 — 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
+    <div class="fld"><label>연락처 <small>(선택, 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
+    <div class="fld"><label for="fEmail">연락 이메일 <small>(선택, 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
+    <div class="fld"><label>현재 소속 <small>(선택, 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
     <div class="fld"><label>직함 / 직책 <small>(선택)</small></label><input id="fTitle" maxlength="40" placeholder="예: 대표이사"></div>
-    <div class="fld"><label>경력 소개 <small>(선택 — 동문 명부에 함께 표시됩니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
+    <div class="fld"><label>경력 소개 <small>(선택, 동문 명부에 함께 나옵니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid #D6DEE6;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
     <div class="fld"><label for="fHome">홈페이지 <small>(선택, 회사나 개인)</small></label><input id="fHome" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: www.pnu-me.org"></div>
     <div class="fld"><label for="fSns">SNS <small>(선택, 링크드인·페이스북·인스타그램)</small></label><input id="fSns" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: linkedin.com/in/이름"></div>
     <div class="fld"><label for="fEtc">그 밖의 링크 <small>(선택, 블로그·유튜브·회사 소개)</small></label><input id="fEtc" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: blog.naver.com/이름"></div>
@@ -558,14 +558,14 @@ footer a:hover{color:#fff}
       <a class="btn btn-brass" style="width:100%;box-sizing:border-box;text-align:center" href="members.html">동문 찾기로 가기</a>
     </div>
     <div id="myBox"></div>
-    <button class="btn btn-line" id="btnEditProfile" style="width:100%;box-sizing:border-box;margin-top:10px">✎ 내 정보 수정</button>
+    <button class="btn btn-line" id="btnEditProfile" style="width:100%;box-sizing:border-box;margin-top:10px">내 정보 수정</button>
     <div class="logout-line"><button id="btnLogout2">로그아웃</button></div>
     <div id="myLeave" style="margin-top:6px"></div>
   </div>
 
   <!-- 관리자: 승인 관리 -->
   <div id="adminPanel" class="auth-card hide">
-    <h3>🛡 운영자 — 가입 승인 관리</h3>
+    <h3>운영자: 가입 승인 관리</h3>
     <p class="desc">승인 대기 중인 가입 신청입니다. 동문·교직원 여부 확인 후 승인해 주세요.</p>
     <div id="admPending"></div>
     <p class="desc" style="margin-top:18px"><b>전체 회원</b></p>
@@ -638,7 +638,7 @@ footer a:hover{color:#fff}
     <p class="auth-msg" id="aiSetM" role="status"></p>
     <style>.ais{background:#F4F7FA;border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.7;margin-bottom:16px}.ais b{color:var(--navy-900)}.aib{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.aib a{font-size:13.5px;color:#005AA9;text-decoration:underline}.aib [hidden]{display:none}.ai2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.ai2 select{width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 10px;font:inherit;font-size:14.5px;background:#fff}.aic{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700}.aic input{width:18px;height:18px}@media(max-width:560px){.ai2{grid-template-columns:1fr}}</style>
     <hr style="border:0;border-top:1px solid #EEF1F5;margin:24px 0 18px">
-    <h3>✨ AI 글쓰기</h3>
+    <h3>AI 글쓰기</h3>
     <p class="desc">공지문·보도자료·카카오톡 메시지 등 <b>원문을 그대로 붙여넣으면</b> AI(Claude)가 게시판 글로 정리합니다. 내용을 확인·수정한 뒤 등록하세요.</p>
     <div class="fld"><label>게시 분류</label>
       <select id="aiCat" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit">
@@ -652,7 +652,7 @@ footer a:hover{color:#fff}
     <button class="btn btn-brass" style="width:100%" id="aiGen">AI 초안 생성</button>
     <p class="auth-msg" id="aiMsg"></p>
     <div id="aiPrev" class="hide" style="background:#F9FAFB;border:1px solid #E3E8EF;border-radius:12px;padding:18px;margin-top:14px">
-      <p style="font-size:13px;font-weight:700;color:var(--navy-900);margin:0 0 12px">📝 AI 초안 — 확인 후 등록하세요</p>
+      <p style="font-size:13px;font-weight:700;color:var(--navy-900);margin:0 0 12px">AI 초안입니다. 확인한 뒤 등록하세요</p>
       <div class="fld"><label>분류</label>
         <select id="aiPcat" style="width:100%;border:1px solid #D6DEE6;border-radius:9px;padding:10px 13px;font-size:14px;font-family:inherit">
           <option value="notice">공지사항</option><option value="feed">동문 동정</option>
@@ -772,7 +772,7 @@ async function loadAdmin(){
   loadInbox();loadAi();loadPop();loadOc();if(CUR.role==='owner')loadEm();
   if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="members.html#club">소모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-em">이메일 로그인</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
   var ttl=$('adminPanel').querySelector('h3');
-  if(ttl)ttl.textContent='🛡 '+(ROLE[CUR.role]||'운영자')+' — 가입 승인 관리';
+  if(ttl)ttl.textContent=(ROLE[CUR.role]||'운영자')+': 가입 승인 관리';
   var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
   var rows=r.data||[];
   var pend=rows.filter(function(x){return x.status==='pending'&&x.name});

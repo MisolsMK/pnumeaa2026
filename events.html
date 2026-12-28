@@ -457,7 +457,7 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
   <div class="wrap">
     <div class="crumb">홈 / <b>행사·갤러리</b></div>
     <h1>행사·갤러리</h1>
-    <p class="pd">산행에서 골프대회, 정기총회까지 — 함께 만드는 동문회의 시간들입니다.</p>
+    <p class="pd">앞으로 있을 행사와 지난 행사 기록입니다.</p>
     <div class="subtabs"><a href="#upcoming" data-pane="upcoming" class="on" onclick="showPane('upcoming',this);return false;">행사 안내</a><a href="#gallery" data-pane="gallery" class="" onclick="showPane('gallery',this);return false;">사진 갤러리</a><a href="seminar.html">기술·산업 세미나</a><a href="#manage" data-pane="manage" id="tabMg" hidden onclick="showPane('manage',this);return false;">행사 기록 관리</a></div>
   </div>
 </section>
@@ -466,19 +466,18 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
   <!-- 행사 안내 -->
   <section class="pane on" id="upcoming">
     <div class="pane-head">
-      <span class="eyebrow">Upcoming</span>
       <h2 class="sec-title">다가오는 행사</h2>
-      <p class="sec-desc">날짜가 정해지면 이 자리에서 참가 신청을 받습니다.</p>
+      <p class="sec-desc">날짜가 정해지면 여기서 참가 신청을 받습니다.</p>
     </div>
     <div id="evUp"></div>
     <div class="grid2">
       <div class="evbig">
         <span class="tag">사전 안내</span>
-        <h3>2027년 정기 행사 — 함께 만듭니다</h3>
+        <h3>2027년 행사 날짜를 정하고 있습니다</h3>
         <div class="meta">
-          <span>📅 골프대회 · 등반대회 · 정기총회 일정 재기획 중</span>
-          <span>🗳 회원 의견(편한 시기·요일)을 먼저 모아 확정합니다</span>
-          <span>👥 로그인 없이 1분이면 답하실 수 있습니다</span>
+          <span>골프대회, 등반대회, 정기총회 날짜를 다시 잡습니다</span>
+          <span>편하신 시기와 요일을 먼저 여쭤보고 정하겠습니다</span>
+          <span>로그인하지 않아도 되고 1분이면 끝납니다</span>
         </div>
         <div class="dd" style="color:var(--brass-deep)">2027</div>
         <div class="row">
@@ -490,18 +489,17 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
         <h3>재경 기계동문회 분기 정기모임</h3>
         <p style="font-size:13.5px;color:var(--ink-soft);margin:4px 0 0">본회와 따로 운영하는 재경 기계동문회가 여는 모임입니다.</p>
         <div class="meta">
-          <span>📅 2027년부터 분기마다 1회 정기모임 운영 예정</span>
-          <span>🏛 수도권 거주 동문 대상 · 날짜가 정해지면 이 화면에서 신청</span>
-          <span>👥 문의 — 재경 사무국장 조민국 (사무국 <span style="white-space:nowrap">051-510-1463</span>)</span>
+          <span>2027년부터 분기마다 한 번 모일 예정입니다</span>
+          <span>수도권에 사는 동문이 대상이고, 날짜가 정해지면 여기서 신청을 받습니다</span>
+          <span>문의: 재경 사무국장 조민국 (사무국 <span style="white-space:nowrap">051-510-1463</span>)</span>
         </div>
         <div class="dd" style="color:var(--brass-deep)">분기 1회</div>
       </div>
     </div>
 
     <div class="pane-head" style="margin-top:64px">
-      <span class="eyebrow">Archive</span>
       <h2 class="sec-title">지난 행사</h2>
-      <p class="sec-desc" id="evSum">행사를 누르면 자세한 기록과 사진을 보실 수 있습니다.</p>
+      <p class="sec-desc" id="evSum">행사를 누르면 기록과 사진이 나옵니다.</p>
     </div>
     <div class="evl" id="evList"><p class="evn">행사 기록을 불러오는 중입니다.</p></div>
   </section>
@@ -509,9 +507,8 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
   <!-- 사진 갤러리 -->
   <section class="pane" id="gallery">
     <div class="pane-head">
-      <span class="eyebrow">Gallery</span>
       <h2 class="sec-title">사진 갤러리</h2>
-      <p class="sec-desc">행사별 사진을 모았습니다. 내려 달라고 말씀하시면 바로 내립니다. 사무국 <span style="white-space:nowrap">051-510-1463</span></p>
+      <p class="sec-desc">행사 사진입니다. 본인이 나온 사진을 내리고 싶으시면 말씀해 주십시오. 바로 내리겠습니다. 사무국 <span style="white-space:nowrap">051-510-1463</span></p>
     </div>
     <div id="galList"><p class="evn">사진을 불러오는 중입니다.</p></div>
   </section>
@@ -519,7 +516,6 @@ dialog{border:0;padding:0;margin:auto}dialog::backdrop{background:rgba(5,15,26,.
   <!-- 운영자 전용 -->
   <section class="pane" id="manage">
     <div class="pane-head">
-      <span class="eyebrow">Admin</span>
       <h2 class="sec-title">행사 관리</h2>
       <p class="sec-desc">운영자에게만 보이는 화면입니다. 날짜가 오늘 이후면 "다가오는 행사"에, 지나면 "지난 행사"에 나옵니다.</p>
     </div>
@@ -659,7 +655,7 @@ function draw(){
   var pub=EV.filter(function(e){return e.status==='published'&&e.held_on<CLUB.day()}),L=$('evList'),G=$('galList');L.textContent='';G.textContent='';
   if(!pub.length)L.appendChild(el('p','evn','아직 올린 행사 기록이 없습니다.'));
   var n=pub.reduce(function(a,e){return a+(e.headcount||0)},0);
-  if(pub.length)$('evSum').textContent='지난 행사 '+pub.length+'건을 모았습니다. 인원을 기록한 자리만 더해도 연인원 '+n+'명이 함께했습니다. 행사를 누르면 자세한 기록과 사진을 보실 수 있습니다.';
+  if(pub.length)$('evSum').textContent='지난 행사 '+pub.length+'건을 모았습니다. 인원을 기록한 자리만 더해도 연인원 '+n+'명이 함께했습니다. 행사를 누르면 기록과 사진이 나옵니다.';
   pub.forEach(function(e){
     var c=el('button','evc');c.type='button';var v=el('span','cv'+(e.ph.length?'':' no'));
     if(e.ph.length){var im=el('img');im.src=th(e.ph[0].image_url);im.loading='lazy';im.alt='';v.appendChild(im);v.appendChild(el('i',null,'사진 '+e.ph.length+'장'))}else v.textContent=String(e.held_on).slice(0,7).replace('-','. ');
