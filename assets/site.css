@@ -88,6 +88,7 @@
 .util .fz button:hover{color:#fff}
 .util .fz button[aria-pressed=true]{background:rgba(255,255,255,.17);color:#fff;font-weight:700}
 .util a{white-space:nowrap}.tiny .util .if-adm{display:none!important}.tiny .brand img{width:50px!important}.tiny .brand .nm b{font-size:15.5px!important}
+@media(max-width:480px){.util .if-adm{display:none!important}.util .ut{gap:9px}.util .wrap{gap:11px!important}}
 .tiny .util .ut{gap:6px}.tiny .util .wrap{gap:9px!important;padding:0 10px!important}.tiny .util .dot{display:none!important}.tiny .util .sr{font-size:0;padding:6px 2px}
 /* 글자를 키워 화면이 좁아진 때: 큰 화면에서도 줄 세 개 메뉴를 씁니다 */
 .nar nav.gnb{display:none!important}.nar .burger{display:flex!important}.nar .hd-cta .btn-line{display:none!important}

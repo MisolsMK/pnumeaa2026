@@ -1,10 +1,10 @@
-// 기계인 달력([data-more="cal"]) · 지원사업 공고([data-more="grants"]) · 통합 검색([data-more="search"]) · 뉴스 후보함([data-more="leads"], 운영자)
+// 기계인 달력([data-more="cal"]) · 지원사업 공고([data-more="grants"]) · 산업·정책 소식([data-more="policy"]) · 통합 검색([data-more="search"]) · 뉴스 후보함([data-more="leads"], 운영자)
 // 달력과 공고는 누구나 봅니다. 검색은 보는 사람의 권한만큼만 서버가 찾아 줍니다.
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
 function q(n){return document.querySelector('[data-more="'+n+'"]')}
-var C=q('cal'),G=q('grants'),S=q('search'),L=q('leads');
-if(!C&&!G&&!S&&!L)return;
+var C=q('cal'),G=q('grants'),S=q('search'),L=q('leads'),PO=q('policy');
+if(!C&&!G&&!S&&!L&&!PO)return;
 var sb=null,ME=null,ADM=false,OK=false;
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function btn(c,x,f){var b=el('button',c,x);b.type='button';if(f)b.onclick=f;return b}
@@ -107,7 +107,10 @@ function grantForm(){var D=el('details','if-fm');D.appendChild(el('summary',null
   var go=btn('btn btn-brass','넣기',async function(){if(t.value.trim().length<4){say(m,'공고 이름을 적어 주세요.');return}if(!https(u.value.trim())){say(m,'원문 주소(https://)를 적어 주세요.');return}if(a.value&&z.value&&z.value<a.value){say(m,'마감일이 시작일보다 앞섭니다.');return}
     go.disabled=true;var r=await sb.from('grants').insert({title:t.value.trim(),agency:ag.value.trim()||null,field:f.value,region:rg.value.trim()||null,apply_from:a.value||null,apply_until:z.value||null,url:u.value.trim(),source:so.value.trim()||null,summary:sm.value.trim()||null});go.disabled=false;if(r.error){say(m,err(r.error));return}grants()});
   add(r1,fld('주관 기관',ag),fld('분야',f),fld('지역',rg));add(r2,fld('접수 시작',a),fld('접수 마감',z,'상시 접수면 비워 둡니다.'),fld('출처',so));
-  add(D,fld('공고 이름',t),r1,r2,fld('원문 주소',u),fld('우리 말로 쓴 한두 줄 소개',sm,'공고문을 그대로 옮기지 말고 누가 무엇을 받을 수 있는지만 적습니다.'),go,m);return D}
+  add(D,fld('공고 이름',t),r1,r2,fld('원문 주소',u),fld('우리 말로 쓴 한두 줄 소개',sm,'공고문을 그대로 옮기지 말고 누가 무엇을 받을 수 있는지만 적습니다.'),go,m);
+  // 뉴스 후보함에서 넘어온 공고는 칸을 미리 채워 연다
+  try{var pre=JSON.parse(sessionStorage.getItem('pnume_grant')||'null');if(pre){sessionStorage.removeItem('pnume_grant');t.value=pre.t||'';u.value=pre.u||'';so.value=pre.s||'';sm.value=pre.m||'';D.open=true;say(m,'후보함에서 가져왔습니다. 분야와 접수 기간을 넣고 [넣기]를 눌러 주세요.',1);setTimeout(function(){D.scrollIntoView({behavior:'smooth',block:'start'})},300)}}catch(e){}
+  return D}
 
 /* ---------- 통합 검색 ---------- */
 function mark(node,text,words){var low=text.toLowerCase(),i=0;while(i<text.length){var at=-1,len=0;words.forEach(function(w){var p=low.indexOf(w,i);if(p>=0&&(at<0||p<at)){at=p;len=w.length}});if(at<0){node.appendChild(document.createTextNode(text.slice(i)));break}
@@ -133,7 +136,7 @@ function search(){
 async function leads(){
   L.classList.add('cmy');if(!ADM){L.hidden=true;return}
   var r=await sb.from('news_leads').select('*').eq('status','new').order('created_at',{ascending:false}).limit(60);L.textContent='';
-  add(L,el('h3',null,'뉴스 후보함'),el('p','if-in','기계 분야 보도자료와 기사 가운데 실을 만한 것을 모아 둔 곳입니다. 원문을 읽어 보고, 실을 것은 아래 글쓰기로 넘겨 우리 말로 짧게 정리합니다. 기사 본문과 사진은 옮겨 싣지 않고 원문 주소를 답니다.'));
+  add(L,el('h3',null,'뉴스 후보함'),el('p','if-in','보도자료와 기사 가운데 실을 만한 것을 모아 둔 곳입니다. 접수 기간이 있는 과제와 지원사업은 [공고로 넣기]로 정보 마당의 지원사업 공고에 올리고, 부처 소식과 산업 동향은 [소식으로 쓰기]로 넘겨 우리 말로 짧게 정리합니다. 이 글은 정보 마당의 산업·정책 소식에 실리고, 학부나 동문 이야기일 때만 학부·기계 뉴스에 실립니다. 기사 본문과 사진은 옮겨 싣지 않고 원문 주소를 답니다.'));
   var D=el('details','if-fm');D.appendChild(el('summary',null,'후보 직접 넣기'));var t=inp('text','',200),u=inp('url','',400),so=inp('text','',60),sm=inp('area','',600),m=msg(),w=el('div','c2');u.placeholder='https://';so.placeholder='예) 산업통상자원부 보도자료';
   var go=btn('btn btn-brass','넣기',async function(){if(t.value.trim().length<4||!/^https?:\/\/\S+$/.test(u.value.trim())){say(m,'제목과 원문 주소를 적어 주세요.');return}go.disabled=true;var q2=await sb.from('news_leads').insert({title:t.value.trim(),url:u.value.trim(),source:so.value.trim()||null,summary:sm.value.trim()||null});go.disabled=false;if(q2.error){say(m,err(q2.error));return}leads()});
   add(w,fld('원문 주소',u),fld('출처',so));add(D,fld('제목',t),w,fld('메모',sm),go,m);L.appendChild(D);
@@ -142,11 +145,22 @@ async function leads(){
   r.data.forEach(function(x){var row=el('div','if-ld'),a=el('div'),ca=el('div','ca');
     add(a,el('b',null,x.title),x.summary&&el('p',null,x.summary),el('i',null,[x.source,x.terms,ymd(x.found_on)].filter(Boolean).join(' · ')));
     async function set(s){var q2=await sb.from('news_leads').update({status:s}).eq('id',x.id);if(q2.error)alert(err(q2.error));return !q2.error}
-    add(ca,lnk('txb','원문 열기',x.url,1),btn('btn btn-brass btn-sm','글쓰기에 넣기',async function(){var raw=document.getElementById('aiRaw'),cat=document.getElementById('aiCat');if(!raw)return;
-        raw.value='[제목] '+x.title+(x.summary?'\n[내용] '+x.summary:'')+(x.source?'\n[출처] '+x.source:'')+'\n[원문] '+x.url;if(cat)cat.value='news';if(await set('used')){row.remove();raw.scrollIntoView({behavior:'smooth',block:'center'});raw.focus()}}),
+    add(ca,lnk('txb','원문 열기',x.url,1),btn('btn btn-line btn-sm','공고로 넣기',async function(){try{sessionStorage.setItem('pnume_grant',JSON.stringify({t:x.title,u:/^https:/.test(x.url)?x.url:'',s:x.source||'',m:x.summary||''}))}catch(e){}if(await set('used'))location.href='info.html#grants'}),btn('btn btn-brass btn-sm','소식으로 쓰기',async function(){var raw=document.getElementById('aiRaw'),cat=document.getElementById('aiCat');if(!raw)return;
+        raw.value='[제목] '+x.title+(x.summary?'\n[내용] '+x.summary:'')+(x.source?'\n[출처] '+x.source:'')+'\n[원문] '+x.url;if(cat)cat.value=/학부|부산대|동문/.test((x.source||'')+' '+x.title)?'news':'policy';if(await set('used')){row.remove();raw.scrollIntoView({behavior:'smooth',block:'center'});raw.focus()}}),
       btn('txb d','넘기기',async function(){if(await set('skipped'))row.remove()}));
     add(row,a,ca);L.appendChild(row)});
 }
 
-who().then(function(){if(C)cal();if(G)grants();if(S)search();if(L)leads()});
+/* ---------- 산업·정책 소식 ---------- */
+// 정부 부처 보도자료와 산업 동향. 학부 소식이 아니므로 공지·동문소식이 아니라 정보 마당에 둔다
+async function policy(){var D;
+  try{D=await pub('posts?category=eq.policy&status=eq.published&select=id,title,body,author,author_tag,source,pinned,published_at,image_url,cover,link_url&order=pinned.desc,published_at.desc,created_at.desc&limit=120')}catch(e){PO.textContent='';PO.appendChild(el('p','bno','소식을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'));return}
+  PO.textContent='';if(!D.length){PO.appendChild(el('p','bno','아직 올라온 소식이 없습니다.'));return}
+  D.forEach(function(p){p.date=p.published_at;p.kind='post';p.label=/^(정책|지원사업|산업 동향|기술 동향)$/.test(p.author_tag||'')?p.author_tag:'산업·정책';p.meta=[p.source];p.page='info.html';p.hash='policy';
+    PO.appendChild(BOARD.card(p,{extra:ADM?function(b){var w=el('div','adm'),m=el('span');m.setAttribute('role','status');
+      add(w,el('span',null,'운영자'),btn(null,'학부·기계 뉴스로 옮기기',async function(){if(!confirm('이 글을 공지·동문소식의 학부·기계 뉴스로 옮길까요?'))return;var r=await sb.from('posts').update({category:'news'}).eq('id',p.id).select('id');if(r.error||!r.data.length){m.textContent='옮기지 못했습니다.';return}location.href='news.html?p='+p.id+'#mnews'}),
+        btn('d','지우기',async function(){if(!confirm('「'+p.title+'」 글을 지울까요? 되돌릴 수 없습니다.'))return;var r=await sb.from('posts').delete().eq('id',p.id);if(r.error){m.textContent='지우지 못했습니다.';return}policy()}),m);b.appendChild(w)}:null}))});
+  if(window.TALK&&TALK.scan)TALK.scan(PO)}
+
+who().then(function(){if(C)cal();if(G)grants();if(S)search();if(L)leads();if(PO)policy()});
 })();

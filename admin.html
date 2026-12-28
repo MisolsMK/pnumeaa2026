@@ -511,6 +511,7 @@ footer a:hover{color:#fff}
         <option value="notice">공지사항</option>
         <option value="feed">동문 동정</option>
         <option value="news">학부·기계 뉴스</option>
+        <option value="policy">산업·정책 소식 (정보 마당)</option>
         <option value="cong">경조사</option>
       </select></div>
     <div class="fld"><label>원문</label><textarea id="aiRaw" maxlength="20000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:140px;resize:vertical" placeholder="예) [부산대 소식] 기계공학부 ○○○ 교수 연구팀이 ... / 카톡 공지 원문 / 행사 결과 메모 등"></textarea></div>
@@ -521,7 +522,7 @@ footer a:hover{color:#fff}
       <div class="fld"><label>분류</label>
         <select id="aiPcat" style="background:#fff;width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 13px;font-size:14px;font-family:inherit">
           <option value="notice">공지사항</option><option value="feed">동문 동정</option>
-          <option value="news">학부·기계 뉴스</option><option value="cong">경조사</option>
+          <option value="news">학부·기계 뉴스</option><option value="policy">산업·정책 소식 (정보 마당)</option><option value="cong">경조사</option>
         </select></div>
       <div class="fld"><label>제목</label><input id="aiPtitle" maxlength="120"></div>
       <div class="fld"><label>본문</label><textarea id="aiPbody" maxlength="4000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:110px;resize:vertical"></textarea></div>
@@ -697,7 +698,7 @@ async function loadAdmin(){
     };
   });
 }
-var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',help:'사업 참여',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',cong:'경조사'};
+var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',help:'사업 참여',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',policy:'산업·정책 소식',cong:'경조사'};
 var EMP=function(t){return '<p class="desc" style="color:var(--ink-mute)">'+t+'</p>'},BOX='style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px"';
 async function loadInbox(){
   var d=await sb.from('posts').select('*').eq('status','draft').order('created_at',{ascending:false});
@@ -887,12 +888,12 @@ $('aiGen').onclick=async function(){
     var s=await sb.auth.getSession();
     var res=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',
       headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},
-      body:JSON.stringify({raw:raw,category:$('aiCat').value})});
+      body:JSON.stringify({raw:raw.replace(/\n?\[원문\][^\n]*/g,''),category:$('aiCat').value==='policy'?'news':$('aiCat').value})});
     var j=await res.json();
     if(!res.ok||j.error){msg.style.color='var(--bad)';msg.textContent=j.error||('오류 '+res.status);return}
     msg.textContent='';
     $('aiPrev').classList.remove('hide');
-    $('aiPcat').value=j.draft.category;
+    $('aiPcat').value=$('aiCat').value==='policy'?'policy':j.draft.category;
     $('aiPtitle').value=j.draft.title;
     $('aiPbody').value=j.draft.body;
     $('aiPauthor').value=j.draft.author||'사무국';
@@ -904,12 +905,13 @@ $('aiGen').onclick=async function(){
 $('aiPublish').onclick=async function(){
   var pm=$('aiPubMsg');
   var post={category:$('aiPcat').value,title:$('aiPtitle').value.trim(),body:$('aiPbody').value.trim()||null,
-            author:$('aiPauthor').value.trim()||'사무국',author_tag:AI_TAG,source:AI_SRC};
+            author:$('aiPauthor').value.trim()||'사무국',author_tag:AI_TAG,source:AI_SRC,link_url:(/\[원문\]\s*(https?:\/\/\S+)/.exec($('aiRaw').value)||[])[1]||null};
+  if(post.category==='policy')post.author_tag=null;
   if(!post.title){pm.textContent='제목이 비어 있습니다.';return}
   pm.style.color='var(--ink-mute)';pm.textContent='등록 중…';
   var r=await sb.from('posts').insert(post);
   if(r.error){pm.style.color='var(--bad)';pm.textContent='등록 실패: '+r.error.message;return}
-  pm.style.color='var(--ok)';pm.textContent='✅ 등록되었습니다 — 공지·동문소식 페이지에서 확인하세요.';
+  pm.style.color='var(--ok)';pm.textContent=post.category==='policy'?'등록했습니다. 정보 마당의 산업·정책 소식에서 확인하세요.':'등록했습니다. 공지·동문소식 화면에서 확인하세요.';
   $('aiRaw').value='';
 };
 boot();

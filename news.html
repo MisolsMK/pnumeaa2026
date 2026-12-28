@@ -606,7 +606,7 @@ function showPane(id,btn){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
 function $(i){return document.getElementById(i)}
 function get(c,n,o){return fetch(U+'posts?category=eq.'+c+'&select=id,title,body,author,author_tag,source,pin,pinned,published_at,image_url,cover,link_url&order='+o+'published_at.desc,created_at.desc&limit='+n,{headers:{apikey:K}}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
-function put(g,rows,lab,meta){g.textContent='';rows.forEach(function(p){p.date=p.published_at;p.kind='post';p.label=lab(p);p.meta=meta(p);var c=BOARD.card(p);c._p=p;g.appendChild(c)});TALK.scan(g)}
+function put(g,rows,lab,meta){g.textContent='';rows.forEach(function(p){p.date=p.published_at;p.kind='post';p.hash=g===N?'notice':g===F?'feed':'mnews';p.label=lab(p);p.meta=meta(p);var c=BOARD.card(p);c._p=p;g.appendChild(c)});TALK.scan(g)}
 function fail(g){return function(){g.textContent='';var e=document.createElement('p');e.className='bno';e.textContent='글을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.';g.appendChild(e)}}
 var N=$('noticeG'),F=$('feedgrid'),M=$('mnewslist');
 get('notice',60,'pinned.desc,').then(function(rows){put(N,rows,function(p){return p.pin||'공지'},function(p){return [p.author]});
@@ -672,7 +672,7 @@ async function init(){
     var w=be('div','adm'),m=be('span'),f=be('input'),go=be('button',null,p.image_url?'사진 바꾸기':'사진 넣기');f.type='file';f.accept='image/*';f.hidden=true;go.type='button';go.onclick=function(){f.click()};m.setAttribute('role','status');
     async function save(u){var q=await sb.from('posts').update({image_url:u,cover:null}).eq('id',p.id).select('id');if(q.error||!q.data.length){m.textContent='저장하지 못했습니다. 다시 시도해 주세요.';return}location.href='news.html?p='+p.id+location.hash}
     f.onchange=async function(){if(!f.files[0])return;m.textContent='사진을 올리는 중입니다.';try{await save(await imgUpload(f))}catch(e){m.textContent=e.message}};
-    w.appendChild(be('span',null,'운영자'));w.appendChild(go);w.appendChild(f);if(p.image_url){var x=be('button','d','사진 빼기');x.type='button';x.onclick=function(){if(confirm('이 글의 사진을 뺄까요?'))save(null)};w.appendChild(x)}w.appendChild(m);b.appendChild(w)});
+    w.appendChild(be('span',null,'운영자'));w.appendChild(go);w.appendChild(f);if(p.image_url){var x=be('button','d','사진 빼기');x.type='button';x.onclick=function(){if(confirm('이 글의 사진을 뺄까요?'))save(null)};w.appendChild(x)}if(p.hash==='mnews'&&p.source!=='학부 발전기금'&&!/^\[동문 기업\]/.test(p.title)){var mv=be('button',null,'산업·정책 소식으로 옮기기');mv.type='button';mv.onclick=async function(){if(!confirm('이 글을 정보 마당의 산업·정책 소식으로 옮길까요? 학부·기계 뉴스에서는 빠집니다.'))return;var q=await sb.from('posts').update({category:'policy'}).eq('id',p.id).select('id');if(q.error||!q.data.length){m.textContent='옮기지 못했습니다. 다시 시도해 주세요.';return}location.href='info.html?p='+p.id+'#policy'};w.appendChild(mv)}w.appendChild(m);b.appendChild(w)});
   document.querySelectorAll('.lkx').forEach(function(x){x.remove()});board('cong');board('free');
   CTA.style.display='block';
   document.getElementById('fwOpen').onclick=function(){BOX.style.display=BOX.style.display==='none'?'block':'none'};

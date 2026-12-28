@@ -35,7 +35,7 @@ function card(p,o){o=o||{};var d;
   if(p.kind==='post'){LS.push([p,d,b]);if(ADM)ADM(p,d,b)}
   return d}
 // 공유: 카카오톡에 붙이면 제목과 사진이 뜨는 주소(s/글번호.html)가 있으면 그것을, 아직 없으면 글 주소를 건넨다
-function share(p,d){var w=el('div','sh'),bt=el('button',null,'공유하기'),cp=el('button',null,'주소 복사'),m=el('span'),u=location.origin+'/news.html?p='+p.id,got=0;bt.type=cp.type='button';m.setAttribute('role','status');
+function share(p,d){var w=el('div','sh'),bt=el('button',null,'공유하기'),cp=el('button',null,'주소 복사'),m=el('span'),u=location.origin+'/'+(p.page||'news.html')+'?p='+p.id+(p.hash?'#'+p.hash:''),got=0;bt.type=cp.type='button';m.setAttribute('role','status');
   d.addEventListener('toggle',function(){if(!d.open||got)return;got=1;fetch('s/'+p.id+'.html',{method:'HEAD'}).then(function(r){if(r.ok)u=location.origin+'/s/'+p.id+'.html'}).catch(function(){})});
   function copy(){var ok=function(){m.textContent='주소를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.'},no=function(){m.textContent=u};
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,no);else no()}
