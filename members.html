@@ -400,6 +400,7 @@ footer a:hover{color:#fff}
     <a class="m" href="mech.html">기계관 <small>회원 전용</small></a>
     <a class="m" href="fee.html" >회비 안내</a>
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
+    <a class="m" href="info.html">정보 마당 <small>달력·공고·자료실</small></a>
     <div class="auth">
       <button class="btn btn-line" onclick="toggleDrawer(false);openLogin(event)">로그인</button>
       <a class="btn btn-brass if-out" href="join.html">회원가입</a>
@@ -522,6 +523,9 @@ footer a:hover{color:#fff}
     <button data-tab="cong">경조사 소식</button>
     <button data-tab="region">지역 모임</button>
     <button data-tab="club">소모임</button>
+    <button data-tab="notes">한 줄 근황</button>
+    <button data-tab="jobs">동문 채용</button>
+    <button data-tab="photos">옛 사진</button>
   </div>
 
   <div class="mb-pane on" id="pane-dir">
@@ -567,6 +571,9 @@ footer a:hover{color:#fff}
 
   <div class="mb-pane" id="pane-region"><div class="mb-card" data-region></div></div>
   <div class="mb-pane" id="pane-club"><div class="mb-card" data-region="club"></div></div>
+  <div class="mb-pane" id="pane-notes"><div class="mb-card" data-more="notes"></div></div>
+  <div class="mb-pane" id="pane-jobs"><div class="mb-card" data-more="jobs"></div></div>
+  <div class="mb-pane" id="pane-photos"><div class="mb-card" data-more="photos"></div></div>
 </div>
 
 <dialog id="fcDlg" aria-labelledby="fcN"><img id="fcI" alt=""><p id="fcN"></p><button class="btn btn-line btn-sm" type="button" id="fcX">닫기</button></dialog>
@@ -611,7 +618,7 @@ async function boot(){
     var no=$("nudgeOn");no.hidden=false;no.onclick=async function(){if(!confirm("승인된 회원에게 내 소개를 공개할까요? 마이페이지에서 언제든 다시 끌 수 있습니다."))return;no.disabled=true;var q=await sb.from('profiles').update({show_in_directory:true}).eq('id',p.id).select('id');if(q.error||!q.data.length){no.disabled=false;$("nudgeT").textContent="저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.";return}location.reload()}}
   else if(!p.photo_path){$("nudge").classList.remove("hide");$("nudgeT").textContent="본인 사진과 홈페이지 링크를 올리면 동문이 더 쉽게 알아봅니다."}
   else if(!p.field&&!p.offer&&!p.seek){$("nudge").classList.remove("hide");$("nudgeT").textContent="지역과 분야, 도와드릴 수 있는 일을 적으면 동문이 더 쉽게 찾습니다."}
-  if(/^#(hi|free|cong|region|club)$/.test(location.hash))document.querySelector("[data-tab="+location.hash.slice(1)+"]").click();
+  if(/^#(hi|free|cong|region|club|notes|jobs|photos)$/.test(location.hash))document.querySelector("[data-tab="+location.hash.slice(1)+"]").click();
 }
 
 
@@ -744,6 +751,7 @@ document.querySelectorAll('.mb-tabs button').forEach(function(b){
     document.querySelectorAll('.mb-tabs button').forEach(function(x){x.classList.remove('on')});
     document.querySelectorAll('.mb-pane').forEach(function(x){x.classList.remove('on')});
     b.classList.add('on');$('pane-'+b.getAttribute('data-tab')).classList.add('on');
+    try{history.replaceState(null,'',location.pathname+location.search+'#'+b.getAttribute('data-tab'))}catch(e){}
   };
 });
 
@@ -790,6 +798,7 @@ boot();
           <li><a href="news.html">공지·동문소식</a></li>
           <li><a href="newsletter.html">뉴스레터</a></li>
           <li><a href="events.html">행사·갤러리</a></li>
+          <li><a href="info.html">정보 마당</a></li>
           <li><a href="seminar.html">기술·산업 세미나</a></li>
           <li><a href="together.html">참여하기</a></li>
           <li><a href="http://loveme.pusan.ac.kr" target="_blank" rel="noopener">기존 사이트·자료실</a></li>
@@ -859,5 +868,6 @@ function filterGi(v){
 </script>
 <script src="assets/member.js" defer></script>
 <script src="assets/community.js" defer></script>
+<script src="assets/more.js" defer></script>
 </body>
 </html>

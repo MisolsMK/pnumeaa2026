@@ -78,3 +78,25 @@
 
 /* 감춘 단추는 모양이 있어도 보이지 않게 */
 .btn[hidden]{display:none!important}
+
+/* 맨 위 줄 왼쪽: 검색과 글자 크기 (assets/head.js) */
+.util .ut{display:flex;align-items:center;gap:14px;margin-right:auto}
+.util .ut .sr{display:inline-flex;align-items:center;gap:5px}
+.util .fz{display:inline-flex;align-items:flex-end;gap:1px}
+.util .fz button{background:none;border:0;color:inherit;font:inherit;line-height:1;padding:5px 6px;border-radius:5px;cursor:pointer}
+.util .fz button:nth-child(2){font-size:14.5px}.util .fz button:nth-child(3){font-size:17px}
+.util .fz button:hover{color:#fff}
+.util .fz button[aria-pressed=true]{background:rgba(255,255,255,.17);color:#fff;font-weight:700}
+.util a{white-space:nowrap}.tiny .util .if-adm{display:none!important}.tiny .brand img{width:50px!important}.tiny .brand .nm b{font-size:15.5px!important}
+.tiny .util .ut{gap:6px}.tiny .util .wrap{gap:9px!important;padding:0 10px!important}.tiny .util .dot{display:none!important}.tiny .util .sr{font-size:0;padding:6px 2px}
+/* 글자를 키워 화면이 좁아진 때: 큰 화면에서도 줄 세 개 메뉴를 씁니다 */
+.nar nav.gnb{display:none!important}.nar .burger{display:flex!important}.nar .hd-cta .btn-line{display:none!important}
+.nar .util a.ulg{display:inline!important}.nar .util .dot.ulg{display:block!important}
+/* 좁은 화면에서 명부 카드가 밖으로 나가지 않게 */
+.pl{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))!important}
+
+/* 글 아래 공유 줄 (assets/board.js) */
+.bb .sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px}
+.bb .sh button{font:inherit;font-size:14px;font-weight:700;color:var(--navy-800);background:#fff;border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;cursor:pointer}
+.bb .sh button:hover{border-color:var(--navy-800)}
+.bb .sh span{font-size:14px;color:var(--ok)}

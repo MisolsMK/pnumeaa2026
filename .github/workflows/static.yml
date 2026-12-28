@@ -1,0 +1,23 @@
+# 공유 화면(s/)과 달력 파일(calendar.ics)을 세 시간마다 다시 만듭니다. 바뀐 것이 있을 때만 올립니다.
+name: 공유 화면과 달력 다시 만들기
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: static
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_static.py
+      - run: |
+          git config user.name "pnu-me-bot"
+          git config user.email "noreply@pnu-me.org"
+          git add -A s calendar.ics
+          git diff --cached --quiet || { git commit -m "공유 화면과 달력 파일 갱신"; git push; }

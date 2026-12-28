@@ -26,6 +26,7 @@ function card(p,o){o=o||{};var d;
   var s=el('summary'),v=cover(p,p.label);s.appendChild(v);s.appendChild(head(p,o));d.appendChild(s);
   var b=el('div','bb'),k=cap(p.cover);if(k)b.appendChild(k);if(p.body)b.appendChild(el('p','tx',p.body));
   if(http(p.link_url)){var own=/^https:\/\/pnu-me\.org\//.test(p.link_url),a=el('a',own?'btn btn-brass':'or',own?'바로 가기':'원문 보기'+(p.source?' ('+p.source+')':''));a.href=p.link_url;if(!own){a.target='_blank';a.rel='noopener noreferrer'}b.appendChild(a)}
+  if(p.kind==='post'&&p.id)b.appendChild(share(p,d));
   if(o.extra)o.extra(b,d);
   if(p.id&&p.kind){var t=el('div');t.setAttribute('data-talk',p.id);if(p.kind!=='member')t.setAttribute('data-kind',p.kind);b.appendChild(t)}
   d.appendChild(b);if(o.open)d.open=true;
@@ -33,6 +34,13 @@ function card(p,o){o=o||{};var d;
   d.addEventListener('toggle',function(){var i=v.querySelector('img.ph');if(d.open&&i&&v._f&&i.getAttribute('src')!==v._f)i.src=v._f});
   if(p.kind==='post'){LS.push([p,d,b]);if(ADM)ADM(p,d,b)}
   return d}
+// 공유: 카카오톡에 붙이면 제목과 사진이 뜨는 주소(s/글번호.html)가 있으면 그것을, 아직 없으면 글 주소를 건넨다
+function share(p,d){var w=el('div','sh'),bt=el('button',null,'공유하기'),cp=el('button',null,'주소 복사'),m=el('span'),u=location.origin+'/news.html?p='+p.id,got=0;bt.type=cp.type='button';m.setAttribute('role','status');
+  d.addEventListener('toggle',function(){if(!d.open||got)return;got=1;fetch('s/'+p.id+'.html',{method:'HEAD'}).then(function(r){if(r.ok)u=location.origin+'/s/'+p.id+'.html'}).catch(function(){})});
+  function copy(){var ok=function(){m.textContent='주소를 복사했습니다. 카카오톡이나 문자에 붙여 넣으세요.'},no=function(){m.textContent=u};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,no);else no()}
+  cp.onclick=copy;bt.onclick=function(){if(navigator.share)navigator.share({title:p.title,url:u}).catch(function(){});else copy()};
+  if(!navigator.share)bt.hidden=true;w.appendChild(bt);w.appendChild(cp);w.appendChild(m);return w}
 function admin(f){ADM=f;LS.forEach(function(x){f(x[0],x[1],x[2])})}
 // 분류 단추: [[값,이름,판정 함수]]
 function tabs(host,grid,L,start){host.textContent='';L.forEach(function(x){var n=[].filter.call(grid.children,function(c){return x[2](c)}).length;if(!n)return;var b=el('button','tab',x[1]+' '+n);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=function(){[].forEach.call(host.children,function(z){var on=z===b;z.classList.toggle('on',on);z.setAttribute('aria-pressed',String(on))});[].forEach.call(grid.children,function(c){c.hidden=!x[2](c)})};host.appendChild(b);b._k=x[0]});
