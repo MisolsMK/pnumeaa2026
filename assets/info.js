@@ -88,9 +88,10 @@ function calForm(x){var D=el('details','if-fm');D.appendChild(el('summary',null,
 var GF=['연구개발','사업화·수출','인력·교육','시설·장비','창업','기타'],GC='';
 async function grants(ed){
   G.classList.add('cmy');var D;try{D=ADM?(await sb.from('grants').select('*').order('apply_until',{ascending:true,nullsFirst:false})).data||[]:await pub('grants?select=*&order=apply_until.asc.nullslast')}catch(e){G.textContent='';G.appendChild(el('p','if-no','공고를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));return}
-  G.textContent='';var T=day();
+  G.textContent='';var T=day(),H=D.filter(function(x){return x.status==='hidden'});D=D.filter(function(x){return x.status!=='hidden'});
   G.appendChild(el('p','if-in','기계·제조·연구개발 분야에서 동문 회사와 연구실이 볼 만한 정부·기관 공고를 운영자가 골라 싣습니다. 마감이 가까운 것부터 보이고, 마감이 지나면 내려갑니다. 신청 자격과 서류는 반드시 원문에서 확인해 주세요.'));
   if(ADM)G.appendChild(grantForm(ed));
+  if(ADM&&H.length){var hd=el('details','if-fm'),hg=el('div','if-gg');hd.open=true;hd.appendChild(el('summary',null,'운영자: 확인을 기다리는 공고 '+H.length+'건 (올리기 전에는 다른 분께 보이지 않습니다)'));H.forEach(function(x){hg.appendChild(card(x,T))});hd.appendChild(hg);G.appendChild(hd)}
   var O=D.filter(function(x){return !x.apply_until||x.apply_until>=T}),X=D.filter(function(x){return x.apply_until&&x.apply_until<T}),n={};O.forEach(function(x){n[x.field]=(n[x.field]||0)+1});if(GC&&!n[GC])GC='';
   if(!O.length)G.appendChild(el('p','if-no','지금 접수 중인 공고가 없습니다. 새 공고가 나오면 여기에 올립니다.'));
   else{G.appendChild(chips([['','전체',O.length]].concat(GF.filter(function(k){return n[k]}).map(function(k){return [k,k,n[k]]})),GC,function(v){GC=v;grants()}));
@@ -101,6 +102,7 @@ function card(x,T){var c=el('article','if-g'+(x.apply_until&&x.apply_until<T?' e
   if(x.apply_until){var n=left(x.apply_until),b=el('b',n>=0&&n<=7?'h':null,n<0?'마감':n===0?'오늘 마감':'D-'+n);tp.appendChild(b)}else{var nb=el('b',null,'기간 확인');nb.style.fontSize='15px';tp.appendChild(nb)}
   add(c,tp,el('h4',null,x.title),x.agency&&el('div','ag',x.agency),el('div','pr',x.apply_until?'접수 '+(x.apply_from?ymd(x.apply_from)+' ':'')+'~ '+ymd(x.apply_until)+' ('+wd(x.apply_until)+')':'접수 기간은 사업마다 다릅니다. 원문에서 확인해 주세요.'),x.summary&&el('p',null,x.summary));
   if(https(x.url))ft.appendChild(lnk(null,'공고 원문 보기'+(x.source?' ('+x.source+')':''),x.url,1));
+  if(ADM&&x.status==='hidden')ft.appendChild(btn('btn btn-brass btn-sm','올리기',async function(){var r=await sb.from('grants').update({status:'published'}).eq('id',x.id);if(r.error)alert(err(r.error));else grants()}));
   if(ADM)ft.appendChild(btn('txb','고치기',function(){grants(x).then(function(){var f=G.querySelector('.if-fm');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})})}));
   if(ADM)ft.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」 공고를 지울까요?'))return;var r=await sb.from('grants').delete().eq('id',x.id);if(r.error)alert(err(r.error));else grants()}));
   c.appendChild(ft);return c}
@@ -138,7 +140,7 @@ function search(){
 async function leads(){
   L.classList.add('cmy');if(!ADM){L.hidden=true;return}
   var r=await sb.from('news_leads').select('*').eq('status','new').order('created_at',{ascending:false}).limit(60);L.textContent='';
-  add(L,el('h3',null,'뉴스 후보함'),el('p','if-in','보도자료와 기사 가운데 실을 만한 것을 모아 둔 곳입니다. 접수 기간이 있는 과제와 지원사업은 [공고로 넣기]로 정보 마당의 지원사업 공고에 올리고, 부처 소식과 산업 동향은 [소식으로 쓰기]로 넘겨 우리 말로 짧게 정리합니다. 이 글은 정보 마당의 산업·정책 소식에 실리고, 학부나 동문 이야기일 때만 학부·기계 뉴스에 실립니다. 기사 본문과 사진은 옮겨 싣지 않고 원문 주소를 답니다.'));
+  add(L,el('h3',null,'뉴스 후보함'),el('p','if-in','보도자료와 기사 가운데 실을 만한 것을 모아 둔 곳입니다. 접수 기간이 있는 과제와 지원사업은 [공고로 넣기]로 정보 마당의 지원사업 공고에 올리고, 부처 소식과 산업 동향은 [소식으로 쓰기]로 넘겨 우리 말로 짧게 정리합니다. 이 글은 정보 마당의 산업·정책 소식에 실리고, 학부나 동문 이야기일 때만 학부·동문 뉴스에 실립니다. 기사 본문과 사진은 옮겨 싣지 않고 원문 주소를 답니다.'));
   var D=el('details','if-fm');D.appendChild(el('summary',null,'후보 직접 넣기'));var t=inp('text','',200),u=inp('url','',400),so=inp('text','',60),sm=inp('area','',600),m=msg(),w=el('div','c2');u.placeholder='https://';so.placeholder='예) 산업통상자원부 보도자료';
   var go=btn('btn btn-brass','넣기',async function(){if(t.value.trim().length<4||!/^https?:\/\/\S+$/.test(u.value.trim())){say(m,'제목과 원문 주소를 적어 주세요.');return}go.disabled=true;var q2=await sb.from('news_leads').insert({title:t.value.trim(),url:u.value.trim(),source:so.value.trim()||null,summary:sm.value.trim()||null});go.disabled=false;if(q2.error){say(m,err(q2.error));return}leads()});
   add(w,fld('원문 주소',u),fld('출처',so));add(D,fld('제목',t),w,fld('메모',sm),go,m);L.appendChild(D);

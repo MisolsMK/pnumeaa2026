@@ -41,8 +41,8 @@ function share(p,d){var w=el('div','sh'),bt=el('button',null,'공유하기'),cp=
     if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,no);else no()}
   cp.onclick=copy;bt.onclick=function(){if(navigator.share)navigator.share({title:p.title,url:u}).catch(function(){});else copy()};
   if(!navigator.share)bt.hidden=true;w.appendChild(bt);w.appendChild(cp);w.appendChild(m);return w}
-// 운영자: 공개 글(공지, 동문 동정, 학부·기계 뉴스, 산업·정책 소식)을 고치고, 내리고, 지운다. w는 단추 줄, m은 알림 글 자리
-var CAT=[['notice','공지사항','news.html','notice'],['feed','동문 동정','news.html','feed'],['news','학부·기계 뉴스','news.html','mnews'],['policy','산업·정책 소식 (정보 마당)','info.html','policy']];
+// 운영자: 공개 글(공지, 동문 동정, 학부·동문 뉴스, 산업·정책 소식)을 고치고, 내리고, 지운다. w는 단추 줄, m은 알림 글 자리
+var CAT=[['notice','공지사항','news.html','notice'],['feed','동문 동정','news.html','feed'],['news','학부·동문 뉴스','news.html','mnews'],['policy','산업·정책 소식 (정보 마당)','info.html','policy']];
 function manage(sb,p,w,m){var cur=(CAT.filter(function(c){return c[3]===p.hash})[0]||CAT[0])[0],box=null;
   function bt(c,t,f){var z=el('button',c,t);z.type='button';z.onclick=f;w.insertBefore(z,m);return z}
   function fld(t,n){var l=el('label');l.appendChild(el('span',null,t));l.appendChild(n);return l}

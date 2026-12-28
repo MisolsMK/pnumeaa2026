@@ -2,7 +2,7 @@
 """공유 화면(s/글번호.html)과 달력 파일(calendar.ics)을 다시 만듭니다.
 
 - 누구나 읽을 수 있는 공개 자료만 읽습니다. 아래 키는 화면 코드에도 들어 있는 공개용 키입니다.
-- 공개 글(공지, 동문 동정, 학부·기계 뉴스, 산업·정책 소식)마다 제목과 사진이 든 작은 화면을 만들어,
+- 공개 글(공지, 동문 동정, 학부·동문 뉴스, 산업·정책 소식)마다 제목과 사진이 든 작은 화면을 만들어,
   카카오톡이나 문자에 주소를 붙였을 때 카드로 보이게 합니다. 사람이 열면 본문으로 넘어갑니다.
 - 내린 글의 공유 화면은 지웁니다.
 쓰는 법: python3 tools/build_static.py
@@ -14,7 +14,7 @@ K = 'sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet'
 SITE = 'https://pnu-me.org'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HASH = {'notice': 'notice', 'feed': 'feed', 'news': 'mnews', 'policy': 'policy'}
-LABEL = {'notice': '공지', 'feed': '동문 동정', 'news': '학부·기계 뉴스', 'policy': '산업·정책 소식'}
+LABEL = {'notice': '공지', 'feed': '동문 동정', 'news': '학부·동문 뉴스', 'policy': '산업·정책 소식'}
 
 
 def call(path, body=None):
