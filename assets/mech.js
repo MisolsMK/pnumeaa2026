@@ -14,7 +14,7 @@ var ROOM={equipment:['장비 품앗이','동문 회사의 가공·측정·시험
   works:['우리가 만든 것들','동문이 참여한 기계, 설비, 제품을 연대와 지역으로 모읍니다.','미국기계학회(ASME)의 기계공학 기념물 제도(1971)'],
   mentor:['선배 상담','진로와 기술, 창업을 두고 선배와 이야기합니다.','미국 조지아텍 동문회 Mentor Jackets, 링크드인 동문 도구(2011)'],
   consult:['기술 상담','막힌 기술 문제를 자문 동문 두세 분께 함께 묻습니다.','미국 MIT Venture Mentoring Service(2000)']};
-var TF=['설계·해석','재료·소재','열·유체','가공·제조','계측·제어','로봇·자동화','품질·신뢰성','설비·플랜트','전기·전자','특허·인증','기타'],CB='consult-media';
+var TF=['설계·해석','재료·소재','열·유체','가공·제조','계측·제어','로봇·자동화','품질·신뢰성','설비·플랜트','전기·전자','AI·데이터','특허·인증','기타'],CB='consult-media';
 var TOP=['진로·취업','이직·경력 전환','기술·전공','대학원·유학','창업','해외 근무'];
 
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -146,7 +146,9 @@ async function career(h){ // 이름 없는 집계. 5명 미만은 서버가 숫�
   w.appendChild(el('p','me','이름 없이 센 수입니다. 5명 단위로 내려 적고, 5명 미만은 수를 밝히지 않습니다.'));h.appendChild(w)}
 function mtRoom(){
   BODY.textContent='';var ch=el('div');BODY.appendChild(ch);var mine=D.mt.filter(function(x){return x.mine})[0],h=el('div','mh-h'),l=el('div'),fb=el('div');add(l,el('h2',null,ROOM.mentor[0]),el('p',null,ROOM.mentor[1]+' 한 해 동안, 한 달에 한 번쯤 만나거나 통화하는 가벼운 약속입니다.'));add(h,l,btn('btn btn-brass',mine?'내 소개 고치기':'상담 선배로 나서기',function(){mtForm(fb,mine)}));add(BODY,h,fb);
-  var L=el('div','mh-c'),V=D.mt.filter(function(x){return x.active||x.mine});if(V.length)BODY.appendChild(filt('mt',[['t',TOP,'모든 주제'],['r',RG,'모든 지역']],draw));BODY.appendChild(L);foot('mentor');draw();career(ch);
+  var L=el('div','mh-c'),V=D.mt.filter(function(x){return x.active||x.mine});if(V.length)BODY.appendChild(filt('mt',[['t',TOP,'모든 주제'],['r',RG,'모든 지역']],draw));BODY.appendChild(L);
+  if(!mine)BODY.appendChild(invite('상담 선배로 나서 주세요',['이야기할 수 있는 주제를 고르고 한마디 소개를 적습니다.','한 해에 만날 수 있는 후배 수를 정합니다. 한 명이어도 됩니다.','바로 이 화면에 소개되고, 신청은 인사함으로 옵니다. 바쁘실 때는 쉴 수 있습니다.'],btn('btn btn-brass','상담 선배로 나서기',function(){mtForm(fb,mine)})));
+  BODY.appendChild(add(el('p','me'),el('span',null,'제품이나 공정의 기술 문제는 '),btn('txb','기술 상담',function(){go('consult')}),el('span',null,'에서 여쭙니다.')));foot('mentor');draw();career(ch);
   if(!ME.job_function){var p=el('p','me jf','마이페이지에 직무를 적어 두시면 상담할 분이 서로를 알아보기 쉽습니다. ');p.appendChild(lnk('txb','직무 적기','login.html#edit'));BODY.insertBefore(p,BODY.lastChild)}
   function draw(){var f=F.mt||{};L.textContent='';var a=V.filter(function(x){return (!f.t||x.topics.indexOf(f.t)>-1)&&(!f.r||x.region===f.r)});
     if(!a.length)L.appendChild(none(V.length?'조건에 맞는 선배가 없습니다. 조건을 줄여 보세요.':'아직 나선 선배가 없습니다. 후배 한 명과 한 달에 한 번 이야기해 주실 분을 기다립니다.'));
@@ -163,6 +165,9 @@ function mtAsk(h,x){var p=sel(x.topics),t=inp('area','',500,'지금 하는 일�
   box(h,'상담 신청하기',[fld('주제',p),fld('신청 내용',t),k,el('p','me','성명, 학번, 소속, 직함이 함께 전해집니다. 선배가 받아들이면 회원 마당의 인사함에 답이 옵니다.')],'신청하기',async function(s,m){if(t.value.trim().length<2){say(m,'신청 내용을 적어 주세요.');return}s.disabled=true;var r=await sb.rpc('ask_mentor',{p_mentor:x.id,p_topic:p.value,p_message:t.value.trim(),p_share:!!(k.i&&k.i.checked)});if(r.error){s.disabled=false;say(m,err(r.error));return}
     h.textContent='';var d=el('p','cm ok','신청했습니다. ');d.setAttribute('role','status');d.appendChild(lnk('','인사함 열기','members.html#hi'));h.appendChild(d)})}
 
+// 선배를 모시는 안내. 이미 나선 분께는 보이지 않는다
+function invite(t,L,b){var x=el('div','iv'),o=el('ol');L.forEach(function(s){o.appendChild(el('li',null,s))});return add(x,el('h3',null,t),o,b)}
+
 /* ---------- 6단계: 기술 상담 (질문자, 맡은 자문 동문, 운영자만 내용을 봅니다) ---------- */
 function seen(){try{return JSON.parse(localStorage.getItem('pnume_cs')||'{}')||{}}catch(e){return {}}}
 function fresh(x){return (x.role==='asker'||x.role==='advisor')&&!!x.last_at&&!x.last_mine&&seen()[x.id]!==x.last_at}
@@ -171,13 +176,15 @@ function act(b,fn,a,ok){return async function(){b.disabled=true;var r=await sb.r
 function csRoom(){
   var S=D.st,me=D.av.filter(function(x){return x.mine})[0],on=D.av.filter(function(x){return x.status==='appointed'&&x.active}),fb;BODY.textContent='';
   var h=el('div','mh-h'),l=el('div');fb=el('div');add(l,el('h2',null,ROOM.consult[0]),el('p',null,ROOM.consult[1]+' 내용과 그림은 질문한 분과 맡은 자문 동문, 운영자만 봅니다.'));add(h,l,S.open&&btn('btn btn-brass','질문하기',function(){csForm(fb)}));add(BODY,h,fb);
-  if(!S.open)BODY.appendChild(el('p','adm','자문 동문 세 분이 위촉되면 질문을 받기 시작합니다. 지금은 '+(S.advisors||0)+'분입니다.'));
+  if(!S.open)BODY.appendChild(el('p','adm','자문 동문 세 분이 위촉되면 질문을 받기 시작합니다. 지금은 '+(S.advisors||0)+'분입니다. 그 전에는 선배 상담에서 "기술·전공"으로 여쭤보실 수 있습니다.'));
   var sec=function(t,L,no){if(!L.length&&!no)return;BODY.appendChild(el('h3','gh',t));if(!L.length)BODY.appendChild(none(no));L.forEach(function(x){BODY.appendChild(csItem(x))})},by=function(r){return D.cs.filter(function(x){return r.indexOf(x.role)>-1})};
   sec('맡을 분을 기다리는 질문',by(['waiting']),S.advisor?'지금 기다리는 질문이 없습니다.':'');sec('내가 맡은 상담',by(['advisor']),'');sec('내 질문',by(['asker']),S.open?'아직 물은 것이 없습니다.':'');sec('운영자: 그 밖의 상담',by(['admin']),'');
   var v=el('div','mh-h av'),vl=el('div'),af=el('div');add(vl,el('h2',null,'자문 동문'),el('p',null,'전공 지식과 현장 경험으로 회원의 질문에 답하는 분들입니다. 본인이 신청하고 운영자가 확인해 위촉합니다.'));add(v,vl,btn('btn '+(S.open?'btn-line':'btn-brass'),me?'내 신청 고치기':'자문 동문으로 나서기',function(){avForm(af,me)}));add(BODY,v,af);
   if(me){var t=me.status==='applied'?'신청하셨습니다. 운영자가 확인하고 있습니다.':me.status==='returned'?'위촉되지 않았습니다. 운영자의 말: '+(me.review_note||''):me.active?'자문 동문으로 활동하고 계십니다. ':'지금은 쉬고 계십니다. ',p=el('p',me.status==='returned'?'ret':'me',t);if(me.status==='appointed'){var b=btn('txb',me.active?'잠시 쉬기':'다시 활동하기');b.onclick=act(b,'advisor_active',{p_on:!me.active});p.appendChild(b)}BODY.appendChild(p)}
-  var G=el('div','mh-c');if(!on.length)G.appendChild(none('아직 위촉된 분이 없습니다.'));on.forEach(function(x){var c=el('article','cd'),t=el('div','tg');x.fields.forEach(function(z){t.appendChild(el('span','tag',z))});add(c,t,el('h3',null,x.name+(x.cohort?' '+x.cohort:'')),el('p','me',[x.company,x.job_title].filter(Boolean).join(' · ')),el('p',null,x.intro));
-    if(ADM){var w=el('div','ow');w.appendChild(btn('txb d','위촉 거두기',async function(){var n=prompt('위촉을 거두는 까닭을 적어 주세요. 본인에게 보입니다.');if(!n||!n.trim())return;var r=await sb.rpc('advisor_review',{p_id:x.id,p_ok:false,p_note:n.trim()});if(r.error)alert(err(r.error));again()}));c.appendChild(w)}G.appendChild(c)});BODY.appendChild(G);foot('consult')
+  var G=el('div','mh-c');if(!on.length)G.appendChild(none('아직 위촉된 분이 없습니다.'));on.forEach(function(x){var c=el('article','cd'),t=el('div','tg');x.fields.forEach(function(z){t.appendChild(el('span','tag',z))});add(c,t,el('h3',null,x.name+(x.cohort?' '+x.cohort:'')),el('p','me',[x.company,x.job_title].filter(Boolean).join(' · ')),el('p','pl',x.intro));
+    if(ADM){var w=el('div','ow');w.appendChild(btn('txb d','위촉 거두기',async function(){var n=prompt('위촉을 거두는 까닭을 적어 주세요. 본인에게 보입니다.');if(!n||!n.trim())return;var r=await sb.rpc('advisor_review',{p_id:x.id,p_ok:false,p_note:n.trim()});if(r.error)alert(err(r.error));again()}));c.appendChild(w)}G.appendChild(c)});BODY.appendChild(G);
+  if(!me)BODY.appendChild(invite('자문 동문으로 나서 주세요',['답할 수 있는 분야를 고르고 경험을 적습니다. 인공지능, 설계, 소재, 가공, 품질 등 열두 분야입니다.','이해충돌이 있는 질문은 맡지 않고, 알게 된 내용을 밖에 말하지 않으며, 첫 상담은 대가 없이 한다는 수칙에 동의합니다.','운영자가 확인하고 모십니다. 맡을 질문은 직접 고르십니다.'],btn('btn btn-brass','자문 동문으로 나서기',function(){avForm(af,me)})));
+  foot('consult')
 }
 function csItem(x){
   var d=el('details','it'),s=el('summary'),t=el('div','tg'),asker=x.asker+(x.asker_cohort?' '+x.asker_cohort:'');add(t,el('span','tag',x.field),x.status==='closed'?el('span','tag b','마친 상담'):x.advisors.length?null:el('span','tag w','맡을 분을 기다림'),fresh(x)&&el('span','tag n','새 글'));
