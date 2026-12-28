@@ -5,6 +5,8 @@
 var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',D=document.documentElement,T=null;
 function keys(){return Object.keys(localStorage).filter(function(k){return /^sb-.*-auth-token$/.test(k)})}
 try{var k=keys()[0];if(k){D.classList.add('in');T=JSON.parse(localStorage.getItem(k));if(T&&T.user&&localStorage.getItem('pnume_adm')===T.user.id)D.classList.add('adm')}}catch(e){}
+// 카카오톡방 안내 상자가 있던 화면이면, 화면을 그리기 전에 그 자리를 먼저 잡아 둡니다(높이는 member.js가 적어 둔 값). 아래가 밀리지 않게 하려는 것입니다.
+try{var oc=JSON.parse(localStorage.getItem('pnume_oc')||'null'),pg=location.pathname.split('/').pop()||'index.html';if(oc&&oc.w===window.innerWidth&&oc.h){var oh=oc.h[pg];if(!oh)for(var ok in oc.h){oh=oc.h[ok];break}if(oh){D.classList.add('oc-wait');D.style.setProperty('--oc-h',oh+'px')}}}catch(e){}
 function api(p,o){return fetch(U+p,Object.assign({headers:{apikey:K,authorization:'Bearer '+T.access_token}},o||{}))}
 function role(r){D.classList.toggle('adm',!!r);try{r?localStorage.setItem('pnume_adm',T.user.id):localStorage.removeItem('pnume_adm')}catch(e){}}
 // 글자 크기: 보통, 크게, 아주 크게. 고른 크기는 이 기기에 기억해 두고 화면이 그려지기 전에 맞춥니다.
@@ -21,6 +23,8 @@ function tools(){var w=document.querySelector('.util .wrap');if(!w||w.querySelec
   g.className='fz';g.setAttribute('role','group');g.setAttribute('aria-label','글자 크기');
   FN.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent='가';b.title='글자 '+t;b.setAttribute('aria-label','글자 '+t);b.onclick=function(){fz(i,1)};g.appendChild(b)});
   u.appendChild(a);u.appendChild(g);w.insertBefore(u,w.firstChild);fz(+D.getAttribute('data-fz')||0)}
+// 연결 위에 마우스를 올리거나 누르기 시작하면 다음 화면의 글만 미리 받아 둡니다(받기만 하고 실행하지는 않습니다). 지원하지 않는 브라우저는 그냥 지나갑니다.
+try{if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){var sp=document.createElement('script');sp.type='speculationrules';sp.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*.html*'},{not:{selector_matches:'[target=_blank],[download],[data-out]'}}]},eagerness:'moderate'}]});document.head.appendChild(sp)}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){
   tools();
   if(!D.classList.contains('in'))return;

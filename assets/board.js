@@ -9,10 +9,14 @@ function safe(u){return http(u)||/^assets\/[\w\-./]+$/.test(u||'')?u:''}
 function fd(d){if(!d)return '';var p=String(d).slice(0,10).split('-');return p[0]+'. '+ +p[1]+'. '+ +p[2]+'.'}
 // 기부 소식: "이름, 금액 …" 꼴의 제목에서 이름과 금액을 뽑아 명패처럼 보여 준다
 function gift(p){if(p.source!=='학부 발전기금')return null;var i=p.title.indexOf(', '),m=/(\d[\d,억천백만\s]*원)(\s?약정)?/.exec(p.title);return i>0&&m?{n:p.title.slice(0,i),a:m[1]+(m[2]?' 약정':'')}:null}
+// 카드에는 작은 사진(-t, 폭 400)을 먼저 씁니다. 화면이 촘촘한 기기와 넓게 보이는 자리에서는 브라우저가 큰 것을 고릅니다.
+// 작은 사진은 tools/thumbs.py로 만듭니다. 없으면 원본으로 바꿔 부릅니다(아래 onerror).
+function small(i,u){var m=/^(assets\/(?:(events|posts)\/)?[\w\-]+?)(-s)?\.jpg$/.exec(u);if(!m||/^assets\/popup-/.test(u)){i.src=u;return}
+  var big=m[2]==='events'?m[1]+'-s.jpg':u;i.sizes='auto, (max-width:560px) 92vw, 380px';i.srcset=m[1]+'-t.jpg 400w, '+big+(m[2]==='events'?' 720w':' 1100w');i.src=big}
 function emb(s){var i=el('img','em');i.src='assets/logo-me.svg';i.alt='';s.appendChild(i)}
 function cover(p,label){
   var c=p.cover||{},u=safe(p.image_url),s=el('span','bp'),g=gift(p);
-  if(u||p.image_path){var i=el('img','ph');i.alt=c.t||'';i.loading='lazy';i.decoding='async';if(p.image_path)i.setAttribute('data-mm',p.image_path);else i.src=/^assets\/events\/.+[^s]\.jpg$/.test(u)?u.replace(/\.jpg$/,'-s.jpg'):u;if(c.pos)i.style.objectPosition=c.pos;if(c.fit==='contain')s.className='bp ct'+(c.white?' wh':'');i.onerror=function(){i.remove();fill()};s._f=u;s.appendChild(i);return s}
+  if(u||p.image_path){var i=el('img','ph');i.alt=c.t||'';i.loading='lazy';i.decoding='async';if(p.image_path)i.setAttribute('data-mm',p.image_path);else small(i,u);if(c.pos)i.style.objectPosition=c.pos;if(c.fit==='contain')s.className='bp ct'+(c.white?' wh':'');i.onerror=function(){if(i.getAttribute('srcset')){i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=u;return}i.remove();fill()};s._f=u;s.appendChild(i);return s}
   function fill(){emb(s);if(g){s.classList.add('pl');s.appendChild(el('b',null,g.n));s.appendChild(el('i',null,g.a));return}
     s.classList.add('ty');var d=String(p.date||'').slice(0,10).split('-');s.appendChild(el('b',null,c.big||(d.length===3?+d[1]+'월 '+ +d[2]+'일':'동문회 소식')));s.appendChild(el('i',null,c.big?c.sm||'':label||''))}
   fill();return s}
@@ -31,7 +35,7 @@ function card(p,o){o=o||{};var d;
   if(p.id&&p.kind){var t=el('div');t.setAttribute('data-talk',p.id);if(p.kind!=='member')t.setAttribute('data-kind',p.kind);b.appendChild(t)}
   d.appendChild(b);if(o.open)d.open=true;
   // 펼치면 작은 사진을 큰 사진으로 바꾼다
-  d.addEventListener('toggle',function(){var i=v.querySelector('img.ph');if(d.open&&i&&v._f&&i.getAttribute('src')!==v._f)i.src=v._f});
+  d.addEventListener('toggle',function(){var i=v.querySelector('img.ph');if(d.open&&i&&v._f&&(i.getAttribute('srcset')||i.getAttribute('src')!==v._f)){i.removeAttribute('srcset');i.removeAttribute('sizes');i.src=v._f}});
   if(p.kind==='post'){LS.push([p,d,b]);if(ADM)ADM(p,d,b)}
   return d}
 // 공유: 카카오톡에 붙이면 제목과 사진이 뜨는 주소(s/글번호.html)가 있으면 그것을, 아직 없으면 글 주소를 건넨다
