@@ -20,8 +20,8 @@ function two(){var w=el('div','c2');[].forEach.call(arguments,function(n){w.appe
 function para(l,t){if(!t)return null;var d=el('div','pa');add(d,el('b',null,l),el('p',null,t));return d}
 
 /* ---------- 기업 이야기 (공개) ---------- */
-fetch(U+'/rest/v1/posts?select=title,body,published_at,source,link_url,image_url&status=eq.published&title=like.'+encodeURIComponent('[동문 기업]*')+'&order=published_at.desc&limit=60',{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(L){if(!L.length)return;var S=document.getElementById('story'),w=S.querySelector('.st');
-  L.forEach(function(x,i){var d=el('details','it'),s=el('summary'),b=el('div','nb');add(s,el('h3',null,x.title.replace(/^\[동문 기업\]\s*/,'')),el('span','me',x.published_at.split('-').map(Number).join('. ')+'.'));if(/^https:\/\//.test(x.image_url||'')){var g=el('img');g.src=x.image_url;g.alt='';g.loading='lazy';b.appendChild(g)}b.appendChild(el('p',null,x.body));if(/^https?:\/\//.test(x.link_url||'')){var a=lnk('','원문: '+(x.source||'보기'),x.link_url);a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:inline-block;margin-top:10px;color:#005AA9;text-decoration:underline';b.appendChild(a)}add(d,s,b);if(!i)d.open=true;w.appendChild(d)});S.hidden=false}).catch(function(){});
+fetch(U+'/rest/v1/posts?select=id,title,body,published_at,source,link_url,image_url,cover&status=eq.published&title=like.'+encodeURIComponent('[동문 기업]*')+'&order=published_at.desc&limit=60',{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(L){if(!L.length)return;var S=document.getElementById('story'),w=S.querySelector('.st');
+  L.forEach(function(x){x.title=x.title.replace(/^\[동문 기업\]\s*/,'');x.date=x.published_at;x.label='동문 기업';x.kind='post';x.meta=[x.source];w.appendChild(BOARD.card(x))});TALK.scan(w);S.hidden=false}).catch(function(){});
 
 /* ---------- 동문기업 인증 ---------- */
 // 표에는 인증된 기업과 시안만 보이고, 준비 중인 기업은 운영자에게만 보인다(서버가 가른다)
