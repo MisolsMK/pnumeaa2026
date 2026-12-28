@@ -105,7 +105,7 @@ function ntRoom(){
 }
 function ntForm(h,x,pre){var o=x||pre||{},E=[];for(var y=Math.floor(new Date().getFullYear()/10)*10;y>=1960;y-=10)E.push(y+'년대');
   var t=inp('text',o.title,80,'예) 열팽창을 놓친 지그 설계'),s1=sel(STG,o.stage),i=sel(IND,o.industry||(IND.indexOf(ME.field)>-1?ME.field:'')||null,'고르세요'),e=sel(E,o.era),a=inp('area',o.situation,2000,'어떤 일을 하던 중이었고 무엇이 잘못되었는지'),c=inp('area',o.cause,2000),l=inp('area',o.lesson,2000),v=inp('text',o.advice,200,'예) 도면을 내기 전에 사용 온도부터 적는다'),n=chk('이름을 숨기고 올립니다. 검토하는 운영자에게만 이름이 보입니다.',o.anonymous);
-  box(h,x?'노트 고치기':'노트 쓰기',[el('p','me','회사와 제품, 사람을 알아볼 수 있는 표현과 영업비밀은 빼 주세요. 누구를 탓하는 글이 아니라 다음 사람을 돕는 글입니다. 운영자가 살펴본 뒤 게시합니다.'),fld('제목',t),two(fld('단계',s1),fld('산업',i)),fld('있었던 때',e),fld('상황',a),fld('원인 (선택)',c),fld('배운 점',l),fld('다음에는 이렇게, 한 줄 (선택)',v),n],x?'다시 검토받기':'검토 요청하기',function(s,m){
+  box(h,x?'노트 고치기':'노트 쓰기',[el('p','me','회사와 제품, 사람을 알아볼 수 있는 표현과 영업비밀은 빼 주세요. 다음 사람을 돕는 글이니 누구를 탓하는 내용은 빼 주세요. 운영자가 살펴본 뒤 게시합니다.'),fld('제목',t),two(fld('단계',s1),fld('산업',i)),fld('있었던 때',e),fld('상황',a),fld('원인 (선택)',c),fld('배운 점',l),fld('다음에는 이렇게, 한 줄 (선택)',v),n],x?'다시 검토받기':'검토 요청하기',function(s,m){
     if(t.value.trim().length<2)return say(m,'제목을 적어 주세요.');if(!i.value)return say(m,'산업을 골라 주세요.');if(a.value.trim().length<10)return say(m,'상황을 열 자 이상 적어 주세요.');if(l.value.trim().length<5)return say(m,'배운 점을 다섯 자 이상 적어 주세요.');
     save('field_notes',x,{title:t.value.trim(),stage:s1.value,industry:i.value,era:e.value,situation:a.value.trim(),cause:val(c),lesson:l.value.trim(),advice:val(v),anonymous:n.i.checked},null,null,s,m,'검토를 요청했습니다. 운영자가 확인하면 게시됩니다.')})}
 

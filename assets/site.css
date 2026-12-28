@@ -15,9 +15,9 @@
 /* ---------- 게시판 카드 ---------- */
 .bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;grid-auto-flow:dense}
 .bg>.bno{grid-column:1/-1;color:var(--ink-soft);font-size:15px;padding:18px 2px}
-.bc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.bc{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:0;overflow:hidden;min-width:0;color:var(--ink);transition:border-color .15s,box-shadow .15s}
 .bc[hidden]{display:none}
-.bc:hover{border-color:var(--line-2);box-shadow:0 8px 24px rgba(16,42,67,.09)}
+.bc:hover{border-color:var(--line-2);box-shadow:none}
 .bc>summary{list-style:none;cursor:pointer;display:block}
 .bc>summary::-webkit-details-marker{display:none}
 .bc>summary:focus-visible,a.bc:focus-visible{outline:3px solid var(--pnu);outline-offset:-3px}
@@ -31,12 +31,12 @@
 .bp>i{font-style:normal;font-size:15px;font-weight:600;color:var(--ink-soft);margin-top:7px}
 .bp>img.em{position:absolute;width:78%;left:11%;top:50%;transform:translateY(-50%);opacity:.07}
 .bp.pl{background:var(--navy-800)}
-.bp.pl::after{content:"";position:absolute;inset:12px;border:1px solid rgba(200,147,66,.45);border-radius:6px}
+.bp.pl::after{content:"";position:absolute;inset:12px;border:1px solid rgba(200,147,66,.45);border-radius:0}
 .bp.pl>b{color:#fff}.bp.pl>i{color:var(--brass-2);font-size:17px;font-weight:700}
 .bp.pl>img.em{filter:brightness(0) invert(1);opacity:.06}
 .bt{display:block;padding:16px 18px 18px}
 .bl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;color:var(--ink-mute)}
-.bl em{font-style:normal;font-weight:700;font-size:13px;color:var(--pnu);background:var(--pnu-soft);border-radius:6px;padding:2px 9px}
+.bl em{font-style:normal;font-weight:700;font-size:13px;color:var(--pnu);background:var(--pnu-soft);border-radius:0;padding:2px 9px}
 .bl em.fx{background:var(--navy-800);color:#fff}
 .bl em.gd{background:var(--brass-soft);color:var(--brass-deep)}
 .bc h3{font-size:17.5px;line-height:1.45;font-weight:700;color:var(--navy-800);margin-top:10px;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
@@ -64,7 +64,7 @@
 @media(max-width:560px){.bg{grid-template-columns:1fr;gap:16px}.bp>b{font-size:23px}}
 
 /* 첫 화면 공지: 작은 그림 */
-.nlist .bp{flex:none;width:124px;border-radius:9px}
+.nlist .bp{flex:none;width:124px;border-radius:0}
 .nlist .bp>b{font-size:14px;padding:0 8px}.nlist .bp>i{display:none}.nlist .bp.pl::after{inset:5px}
 .nlist .tt{min-width:0}
 @media(max-width:560px){.nlist .bp{width:96px}.nlist .bp>b{font-size:12.5px}}
@@ -83,7 +83,7 @@
 .util .ut{display:flex;align-items:center;gap:14px;margin-right:auto}
 .util .ut .sr{display:inline-flex;align-items:center;gap:5px}
 .util .fz{display:inline-flex;align-items:flex-end;gap:1px}
-.util .fz button{background:none;border:0;color:inherit;font:inherit;line-height:1;padding:5px 6px;border-radius:5px;cursor:pointer}
+.util .fz button{background:none;border:0;color:inherit;font:inherit;line-height:1;padding:5px 6px;border-radius:0;cursor:pointer}
 .util .fz button:nth-child(2){font-size:14.5px}.util .fz button:nth-child(3){font-size:17px}
 .util .fz button:hover{color:#fff}
 .util .fz button[aria-pressed=true]{background:rgba(255,255,255,.17);color:#fff;font-weight:700}
@@ -98,18 +98,72 @@
 
 /* 글 아래 공유 줄 (assets/board.js) */
 .bb .sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:18px}
-.bb .sh button{font:inherit;font-size:14px;font-weight:700;color:var(--navy-800);background:#fff;border:1px solid var(--line-2);border-radius:8px;padding:8px 14px;cursor:pointer}
+.bb .sh button{font:inherit;font-size:14px;font-weight:700;color:var(--navy-800);background:#fff;border:1px solid var(--line-2);border-radius:0;padding:8px 14px;cursor:pointer}
 .bb .sh button:hover{border-color:var(--navy-800)}
 .bb .sh span{font-size:14px;color:var(--ok)}
 
 /* 운영자의 글 고치기 칸 (assets/board.js) */
-.bb .pe{margin-top:14px;padding:18px;border:1px solid var(--line-2);border-radius:12px;background:var(--paper);max-width:760px}
+.bb .pe{margin-top:14px;padding:18px;border:1px solid var(--line-2);border-radius:0;background:var(--paper);max-width:760px}
 .bb .pe label{display:block;margin-bottom:12px;font-size:14px;font-weight:700;color:var(--navy-800)}
 .bb .pe label>span{display:block;margin-bottom:5px}
-.bb .pe input:not([type=checkbox]),.bb .pe select,.bb .pe textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+.bb .pe input:not([type=checkbox]),.bb .pe select,.bb .pe textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:0;padding:10px 12px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
 .bb .pe textarea{min-height:200px;resize:vertical;line-height:1.7}
 .bb .pe .r2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .bb .pe .ck{display:flex;align-items:center;gap:8px;font-weight:400;color:var(--ink)}.bb .pe .ck input{width:18px;height:18px}
 .bb .pe .ac{display:flex;flex-wrap:wrap;gap:8px}.bb .pe .ac .btn{margin:0;cursor:pointer}
 .bb .pe .er{color:var(--bad);font-size:14.5px;min-height:20px;margin-top:8px}
 @media(max-width:560px){.bb .pe .r2{grid-template-columns:1fr}}
+
+/* ========== 다 안 (2026-12-29) ==========
+   각진 틀, 그림자 없음, 바탕 무늬 없음. 제목은 고딕으로 쓰고 명조는 동문회 이름에만 씁니다.
+   큰 화면의 머리는 두 줄입니다: 흰 줄(이름과 로그인), 남색 메뉴 줄. */
+:root{--brand-serif:'Noto Serif KR',serif;--serif:var(--sans)}
+.brand .nm b{font-family:var(--brand-serif)!important}
+h1,h2,.sec-title{letter-spacing:-.02em}
+.sec-title{font-weight:800!important}
+.phero h1{font-weight:800!important}
+
+/* 바탕에 깔던 옅은 표지 그림 */
+.mark-bg,.gate .mark,.band img,.cal .mark,.cong-lock .mark,.bp>img.em{display:none!important}
+
+/* 떠 있는 창만 그림자를 둡니다 */
+.npop,.modal .box,dialog,.drawer .panel{box-shadow:0 12px 40px rgba(11,31,51,.28)!important}
+
+/* 게시판 카드: 분류는 색 글자로, 아래에 남색 줄 */
+.bc{border-bottom:3px solid var(--navy-900)}
+.bl em{background:none!important;padding:0!important}
+.bl em.fx{color:var(--navy-900)!important}
+.bp>b{font-weight:800}
+
+/* 맨 위 줄은 옅은 바탕 */
+.util{background:var(--paper)!important;color:var(--ink-soft)!important;border-bottom:1px solid var(--line)}
+.util a:hover,.util .fz button:hover{color:var(--navy-900)!important}
+.util .dot{background:var(--line-2)!important}
+.util .fz button[aria-pressed=true]{background:var(--navy-800)!important;color:#fff!important}
+
+/* 큰 화면의 메뉴 줄 */
+@media(min-width:1025px){
+  html:not(.nar) header{position:static!important;background:#fff!important;backdrop-filter:none!important;border-bottom:0!important}
+  html:not(.nar) .hd{flex-wrap:wrap!important;height:auto!important;gap:0 24px!important}
+  html:not(.nar) .hd .brand,html:not(.nar) .hd .hd-cta{height:76px}
+  html:not(.nar) nav.gnb{order:3;flex:0 0 100%;gap:0!important;background:var(--navy-900);box-shadow:0 0 0 100vmax var(--navy-900);clip-path:inset(0 -100vmax)}
+  html:not(.nar) nav.gnb a{flex:1 1 0;text-align:center;color:#fff!important;font-size:15.5px!important;font-weight:700!important;padding:14px 4px!important}
+  html:not(.nar) nav.gnb a:hover{background:var(--navy-700)!important}
+  html:not(.nar) nav.gnb a.on{color:var(--brass-2)!important}
+  html:not(.nar) nav.gnb a.on::after{left:22%!important;right:22%!important;bottom:0!important;height:3px!important}
+  html:not(.nar) nav.gnb a .lk{color:var(--brass-2)!important}
+}
+
+/* 안쪽 화면의 머리: 남색 메뉴 줄 아래에는 옅은 바탕을 씁니다 */
+.phero{background:var(--paper)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)}
+.phero .crumb{color:var(--ink-mute)!important}.phero .crumb b{color:var(--brass-deep)!important}
+.phero h1{color:var(--navy-900)!important}.phero h1 small,.phero h1 span{color:var(--brass-deep)!important}
+.phero p.pd{color:var(--ink-soft)!important}
+.subtabs a{color:var(--ink-soft)!important}
+.subtabs a:hover{color:var(--navy-900)!important}
+.subtabs a.on{color:var(--navy-900)!important;border-color:var(--navy-900)!important}
+/* 인사말 첫 글자를 크게 쓰던 것, 바닥글 머리의 넓은 자간 */
+.greet .txt p.fst::first-letter{font:inherit!important;color:inherit!important;float:none!important;padding:0!important}
+footer h6{font-size:13px!important}
+ol.x-steps,ul.x-nl{list-style:none;margin:0;padding:0}
+@media(max-width:560px){.x-hd .lk{font-size:15px;gap:6px 16px}}
