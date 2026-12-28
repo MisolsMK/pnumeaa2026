@@ -510,6 +510,7 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
 
 </script>
 
+<script>window.addEventListener('hashchange',function(){var h=location.hash.slice(1),t=document.querySelector('.subtabs a[data-pane="'+h+'"]');if(t&&!t.classList.contains('on'))showPane(h,t)});</script>
 <script src="assets/community.js" defer></script>
 <script src="assets/info.js" defer></script>
 </body>
