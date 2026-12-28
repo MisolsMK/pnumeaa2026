@@ -68,3 +68,10 @@
 .nlist .bp>b{font-size:14px;padding:0 8px}.nlist .bp>i{display:none}.nlist .bp.pl::after{inset:5px}
 .nlist .tt{min-width:0}
 @media(max-width:560px){.nlist .bp{width:96px}.nlist .bp>b{font-size:12.5px}}
+
+/* 로그인 전과 뒤, 운영자에게만 보이는 것 (assets/head.js) */
+.if-in,.if-adm,.in .if-out{display:none!important}
+.in .if-in,.in.adm .if-adm{display:revert!important}
+.util .if-in,.util .if-out{display:contents}.in .util .if-in{display:contents!important}
+.util .dot.if-adm{display:none!important}.in.adm .util .dot.if-adm{display:block!important}
+.in .drawer .auth .btn.if-in,.in.adm .drawer .auth .btn.if-adm{display:inline-flex!important}

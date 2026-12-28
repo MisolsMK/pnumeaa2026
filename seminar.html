@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/head.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -358,9 +359,8 @@ footer a:hover{color:#fff}
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span>
-    <a href="join.html">회원가입</a><span class="dot"></span>
-    <a href="#footer">문의하기</a>
+    <span class="if-out"><a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span><a href="join.html">회원가입</a><span class="dot"></span><a href="#footer">문의하기</a></span>
+    <span class="if-in"><a class="ulg" href="login.html">마이페이지</a><span class="dot ulg"></span><a class="if-adm" href="admin.html">관리자 페이지</a><span class="dot if-adm"></span><a href="index.html" data-out>로그아웃</a></span>
   </div>
 </div>
 <header>
@@ -401,7 +401,9 @@ footer a:hover{color:#fff}
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
     <div class="auth">
       <button class="btn btn-line" onclick="toggleDrawer(false);openLogin(event)">로그인</button>
-      <a class="btn btn-brass" href="join.html">회원가입</a>
+      <a class="btn btn-brass if-out" href="join.html">회원가입</a>
+      <a class="btn btn-brass if-adm" href="admin.html">관리자 페이지</a>
+      <a class="btn btn-line if-in" href="index.html" data-out>로그아웃</a>
     </div>
   </div>
 </div>
@@ -521,7 +523,7 @@ footer a:hover{color:#fff}
         <h6>회원 서비스</h6>
         <ul>
           <li><a href="login.html">로그인</a></li>
-          <li><a href="join.html">회원가입</a></li>
+          <li class="if-out"><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="mech.html">기계관 (회원 전용)</a></li>
         </ul>
@@ -563,7 +565,6 @@ function showPane(id,btn){
 function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,10);var on=b.classList.toggle('liked');n.textContent=on?v+1:v-1;b.firstChild.textContent=(on?'♥ ':'♡ ');}
 
 </script>
-<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')||a.closest('.util,footer')))a.textContent='마이페이지';});}}catch(e){}</script>
 
 </body>
 </html>

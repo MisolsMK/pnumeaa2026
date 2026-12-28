@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관리자 페이지 | 부산대학교 기계동문회</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#102A43">
+<meta name="robots" content="noindex"><meta name="description" content="운영을 맡은 분만 들어올 수 있습니다.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="부산대학교 기계동문회"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="관리자 페이지 | 부산대학교 기계동문회"><meta property="og:description" content="운영을 맡은 분만 들어올 수 있습니다."><meta property="og:url" content="https://pnu-me.org/admin.html">
+<meta property="og:image" content="https://pnu-me.org/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/head.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+h1,h2,h3,h4{text-wrap:balance}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--brass-deep);font-weight:600;text-transform:uppercase}
+.sec-title{font-family:var(--serif);font-size:clamp(24px,3.2vw,34px);font-weight:700;color:var(--navy-800);line-height:1.3;margin-top:8px}
+.sec-desc{color:var(--ink-soft);font-size:15px;margin-top:10px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:14.5px;border-radius:10px;padding:11px 20px;transition:transform .12s ease,background .15s ease,color .15s ease;border:1.5px solid transparent;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-brass{background:var(--brass);color:var(--navy-900)}
+.btn-brass:hover{background:var(--brass-2)}
+.btn-line{border-color:var(--navy-800);color:var(--navy-800)}
+.btn-line:hover{background:var(--navy-800);color:#fff}
+.btn-ghostw{border-color:rgba(255,255,255,.5);color:#fff}
+.btn-ghostw:hover{background:rgba(255,255,255,.12)}
+.btn-sm{padding:8px 14px;font-size:13px;border-radius:8px}
+
+/* 유틸 바 */
+.util{background:var(--navy-900);color:var(--on-navy);font-size:12.5px}
+.util .wrap{display:flex;justify-content:flex-end;gap:20px;height:36px;align-items:center}
+.util a:hover{color:#fff}
+.util .dot{width:3px;height:3px;border-radius:50%;background:var(--on-navy-2)}
+
+/* 헤더 */
+header{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand img{height:46px;width:auto}
+.brand .nm{display:flex;flex-direction:column;line-height:1.22}
+.brand .nm b{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy-800);white-space:nowrap}
+.brand .nm span{font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft)}
+nav.gnb{display:flex;gap:2px}
+nav.gnb a{font-size:15px;font-weight:600;color:var(--navy-800);padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav.gnb a:hover{background:var(--navy-100)}
+nav.gnb a.on{color:var(--brass-deep);position:relative}
+nav.gnb a.on::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--brass)}
+nav.gnb a .lk{font-size:11px;color:var(--brass-deep);vertical-align:2px;margin-left:2px}
+.hd-cta{display:flex;align-items:center;gap:10px}
+.burger{display:none;flex-direction:column;gap:5px;padding:10px}
+.burger span{display:block;width:24px;height:2px;background:var(--navy-800)}
+
+/* 드로어 */
+.drawer{display:none;position:fixed;inset:0;z-index:120}
+.drawer.open{display:block}
+.drawer .dim{position:absolute;inset:0;background:rgba(11,31,51,.55)}
+.drawer .panel{position:absolute;top:0;right:0;width:min(320px,84vw);height:100%;background:#fff;padding:26px 24px;overflow-y:auto;animation:slidein .22s ease}
+@keyframes slidein{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.drawer .panel{animation:none}}
+.drawer .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.drawer .top img{height:38px}
+.drawer .close{font-size:26px;color:var(--ink-soft);padding:4px 8px;line-height:1}
+.drawer a.m{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line);font-weight:600;color:var(--navy-800);font-size:16px}
+.drawer a.m.on{color:var(--brass-deep)}
+.drawer a.m small{color:var(--brass-deep);font-size:11px}
+.drawer .auth{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+
+/* 서브페이지 히어로 */
+.phero{background:var(--navy-800);color:#fff;position:relative;overflow:hidden}
+.phero .mark-bg{position:absolute;right:-70px;bottom:-110px;width:430px;opacity:.07;pointer-events:none}
+.phero .wrap{position:relative;padding:22px 24px 0}
+.phero .crumb{font-size:12.5px;color:var(--on-navy-2);display:flex;gap:8px;align-items:center}
+.phero .crumb b{color:var(--brass)}
+.phero h1{font-family:var(--serif);font-size:clamp(25px,3vw,33px);font-weight:700;line-height:1.4;margin:4px 0 2px}
+.phero p.pd{color:var(--on-navy);font-size:15px;max-width:640px}
+.subtabs{display:flex;gap:2px;margin-top:8px;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs a{flex-shrink:0;font-size:15px;font-weight:700;color:var(--on-navy-2);padding:14px 20px;border-bottom:3px solid transparent}
+.subtabs a.on{color:#fff;border-color:var(--brass)}
+.subtabs a:hover{color:#fff}
+
+/* 페인 전환 */
+.pane{display:none;padding:64px 0 84px}
+.pane.on{display:block}
+.pane-head{margin-bottom:34px}
+
+/* 카드/그리드 공통 */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.bg-paper{background:var(--paper)}
+
+/* 게시판 리스트 */
+.toolbar{display:flex;justify-content:space-between;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.search{display:flex;gap:0;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.search input{border:none;height:44px;padding:0 14px;font-size:14px;font-family:inherit;width:min(280px,56vw)}
+.search input:focus{outline:none}
+.search button{background:var(--navy-800);color:#fff;padding:0 18px;font-weight:700;font-size:14px}
+.blist{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.blist li{border-bottom:1px solid var(--line)}
+.blist li:last-child{border-bottom:none}
+.blist a{display:flex;align-items:center;gap:16px;padding:17px 22px}
+.blist a:hover{background:var(--paper)}
+.blist .no{width:34px;text-align:center;font-size:13px;color:var(--ink-mute);flex-shrink:0;font-weight:600}
+.blist .pin{flex-shrink:0;font-size:10.5px;font-weight:800;color:#fff;background:var(--pnu);border-radius:5px;padding:2px 8px}
+.blist .pin.b{background:var(--brass-deep)}
+.blist h5{font-size:15px;font-weight:600;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blist .meta{flex-shrink:0;display:flex;gap:14px;font-size:12.5px;color:var(--ink-mute)}
+.pgn{display:flex;justify-content:center;gap:6px;margin-top:26px}
+.pgn a{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--ink-soft);border:1px solid transparent}
+.pgn a.on{background:var(--navy-800);color:#fff}
+.pgn a:hover:not(.on){border-color:var(--line)}
+
+/* 동정 피드 */
+.tabs{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tab{font-size:14px;font-weight:700;color:var(--ink-soft);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px}
+.tab:hover{border-color:var(--navy-700);color:var(--navy-800)}
+.tab.on{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:13px;transition:transform .15s,box-shadow .15s}
+.post:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(16,42,67,.10)}
+.post .who{display:flex;align-items:center;gap:11px}
+.post .av{width:40px;height:40px;border-radius:50%;background:var(--navy-100);color:var(--navy-800);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.post .av.b{background:var(--brass-soft);color:var(--brass-deep)}
+.post .who .nm{font-size:14.5px;font-weight:700;color:var(--navy-800)}
+.post .who .gi{font-size:11px;font-weight:700;color:var(--pnu);background:var(--pnu-soft);border-radius:6px;padding:1px 7px;margin-left:6px}
+.post .who time{display:block;font-size:12px;color:var(--ink-mute)}
+.post .cat{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--brass-deep)}
+.post h4{font-size:16.5px;font-weight:700;line-height:1.45}
+.post p{font-size:14px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .ft{display:flex;gap:16px;border-top:1px solid var(--paper);padding-top:13px;margin-top:auto}
+.post .ft button,.post .ft span{font-size:13px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.post .ft button.liked{color:var(--bad)}
+.post.lock{background:repeating-linear-gradient(135deg,#fff,#fff 10px,var(--paper) 10px,var(--paper) 20px);align-items:center;justify-content:center;text-align:center;gap:9px;min-height:220px;border-style:dashed;border-color:var(--line-2)}
+.post.lock .ic{font-size:26px}
+.post.lock b{font-family:var(--serif);color:var(--navy-800);font-size:16.5px}
+.post.lock p{display:block;-webkit-line-clamp:unset;font-size:13px}
+
+/* 타임라인(연혁) */
+.tl{position:relative;margin-top:8px;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 30px 18px}
+.tl li::before{content:"";position:absolute;left:-27px;top:7px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--brass)}
+.tl li.major::before{background:var(--navy-800);border-color:var(--navy-800);width:14px;height:14px;left:-28px}
+.tl .yr{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy-800)}
+.tl .yr small{font-size:12px;color:var(--brass-deep);font-weight:700;margin-left:8px;letter-spacing:.06em}
+.tl p{font-size:14.5px;color:var(--ink-soft);margin-top:3px}
+
+/* 임원진 */
+.exec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center}
+.exec .ph{width:78px;height:78px;border-radius:50%;background:var(--navy-100);color:var(--navy-800);font-family:var(--serif);font-size:25px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 13px}
+.exec.lead .ph{background:var(--navy-800);color:var(--brass)}
+.exec .role{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--brass-deep)}
+.exec h5{font-family:var(--serif);font-size:18px;color:var(--navy-800);margin:5px 0 2px}
+.exec p{font-size:12.5px;color:var(--ink-soft)}
+
+/* 아코디언 */
+.acc{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:last-child{border-bottom:none}
+.acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:19px 24px;font-weight:700;font-size:15.5px;color:var(--navy-800)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .n{font-family:var(--serif);color:var(--brass-deep);font-size:14px;letter-spacing:.06em;flex-shrink:0}
+.acc summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--ink-soft);font-weight:400}
+.acc details[open] summary::after{content:"−"}
+.acc .bd{padding:0 24px 22px 24px;font-size:14.5px;color:var(--ink-soft)}
+.acc .bd li{margin-bottom:6px;padding-left:14px;position:relative}
+.acc .bd li::before{content:"·";position:absolute;left:0;color:var(--brass-deep);font-weight:800}
+
+/* 행사 카드 */
+.evbig{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.evbig .tag{align-self:flex-start;background:var(--brass-soft);color:var(--brass-deep);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
+.evbig .tag.done{background:var(--navy-100);color:var(--navy-700)}
+.evbig h3{font-family:var(--serif);font-size:22px;color:var(--navy-800)}
+.evbig .meta{font-size:14px;color:var(--ink-soft);display:flex;flex-direction:column;gap:3px}
+.evbig .dd{font-family:var(--serif);font-size:26px;color:var(--pnu);font-weight:700}
+.evbig .row{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+
+/* 갤러리 */
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.g-it{aspect-ratio:4/3;border-radius:14px;position:relative;overflow:hidden;background:var(--navy-700);display:flex;align-items:flex-end}
+.g-it:nth-child(4n+2){background:var(--navy-800)}
+.g-it:nth-child(4n+3){background:var(--navy-700)}
+.g-it:nth-child(4n){background:var(--navy-900)}
+.g-it img.wm{position:absolute;width:72%;left:50%;top:42%;transform:translate(-50%,-50%);opacity:.16}
+.g-it .cap{position:relative;width:100%;padding:12px 14px;background:linear-gradient(transparent,rgba(5,15,26,.74));color:#fff}
+.g-it .cap b{font-size:13.5px;display:block}
+.g-it .cap span{font-size:11px;color:var(--on-navy)}
+
+/* 통계 카드 */
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.stat b{font-family:var(--serif);font-size:30px;color:var(--navy-800);display:block;line-height:1.2}
+.stat b em{font-style:normal;color:var(--brass-deep);font-size:18px}
+.stat span{font-size:13px;color:var(--ink-soft)}
+
+/* 사용처 막대 */
+.usage .row{display:grid;grid-template-columns:110px 1fr 52px;gap:14px;align-items:center;margin-bottom:14px;font-size:14px}
+.usage .row b{font-weight:700;color:var(--navy-800)}
+.usage .bar{height:12px;border-radius:999px;background:var(--navy-100);overflow:hidden}
+.usage .bar i{display:block;height:100%;border-radius:999px;background:var(--pnu)}
+.usage .pct{text-align:right;font-weight:700;color:var(--ink-soft);font-size:13px}
+
+/* 폼 */
+.formgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:start}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:34px}
+.fgroup{font-size:13px;font-weight:800;color:var(--ink-soft);letter-spacing:.04em;border-bottom:1.5px solid var(--line);padding-bottom:8px;margin:26px 0 16px}
+.fgroup:first-child{margin-top:0}
+.field{margin-bottom:15px}
+.field label{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;color:var(--navy-800);margin-bottom:7px}
+.bdg{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.bdg.r{background:var(--pnu-soft);color:var(--pnu)}
+.bdg.o{background:var(--paper);color:var(--ink-soft)}
+.field input,.field select{width:100%;height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--pnu);outline:none}
+.field .hint{font-size:12px;color:var(--ink-mute);margin-top:5px}
+.consent{border:1.5px solid var(--line);border-radius:12px;padding:6px 18px;background:var(--paper)}
+.consent label{display:flex;align-items:flex-start;gap:10px;padding:11px 0;font-size:14px;border-bottom:1px dashed var(--line);cursor:pointer}
+.consent label:last-child{border-bottom:none}
+.consent input{width:17px;height:17px;margin-top:3px;accent-color:var(--navy-800);flex-shrink:0}
+.consent .vw{margin-left:auto;font-size:12px;color:var(--pnu);font-weight:700;flex-shrink:0;text-decoration:underline}
+.side{background:var(--navy-800);color:#fff;border-radius:16px;padding:30px;position:sticky;top:120px}
+.side h4{font-family:var(--serif);font-size:19px;margin-bottom:16px}
+.side ol{counter-reset:s;list-style:none}
+.side ol li{counter-increment:s;display:flex;gap:13px;padding:11px 0;font-size:13.5px;color:var(--on-navy);border-top:1px solid rgba(255,255,255,.12)}
+.side ol li::before{content:counter(s);flex-shrink:0;width:24px;height:24px;border-radius:50%;background:var(--brass);color:var(--navy-900);font-weight:800;font-size:12.5px;display:flex;align-items:center;justify-content:center}
+.side ol li b{color:#fff}
+.side .shield{margin-top:16px;background:rgba(200,147,66,.14);border:1px solid rgba(200,147,66,.4);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--brass-soft)}
+.done-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:54px 34px;text-align:center;display:none}
+.done-box .ok{width:64px;height:64px;border-radius:50%;background:var(--brass-soft);color:var(--brass-deep);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.done-box h3{font-family:var(--serif);font-size:23px;color:var(--navy-800);margin-bottom:10px}
+.done-box p{font-size:14.5px;color:var(--ink-soft)}
+
+/* 회원 마당 */
+.gate{background:var(--navy-900);border-radius:18px;color:#fff;padding:58px 34px;text-align:center;position:relative;overflow:hidden}
+.gate .mark{position:absolute;width:380px;left:50%;top:-90px;transform:translateX(-50%);opacity:.06}
+.gate h3{font-family:var(--serif);font-size:25px;position:relative}
+.gate p{color:var(--on-navy);font-size:14.5px;margin:10px auto 24px;max-width:480px;position:relative}
+.gate .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px auto 0;max-width:760px;position:relative}
+.steps3 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:18px 14px;font-size:13px;color:var(--on-navy)}
+.steps3 div b{display:block;color:var(--brass);font-size:14.5px;margin-bottom:4px;font-family:var(--serif)}
+.marea{display:none}
+.mtoolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.mtoolbar select{height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:14px;font-family:inherit;background:#fff}
+.mtable{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;border-collapse:separate;border-spacing:0;overflow:hidden;font-size:14px}
+.mtable th{background:var(--navy-800);color:#fff;font-weight:700;padding:13px 16px;text-align:left;font-size:13.5px}
+.mtable td{padding:13px 16px;border-top:1px solid var(--line);color:var(--ink)}
+.mtable tr:hover td{background:var(--paper)}
+.mtable .pv{color:var(--ink-mute);font-size:12.5px}
+.demobar{background:var(--brass-soft);border:1px solid var(--brass);color:var(--brass-deep);border-radius:12px;padding:12px 18px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.demobar .btn{margin-left:auto}
+
+/* 법문(방침·약관) */
+.law{max-width:860px}
+.law .vmeta{display:flex;gap:16px;font-size:13px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:30px;flex-wrap:wrap}
+.law h3{font-family:var(--serif);font-size:19px;color:var(--navy-800);margin:34px 0 12px;padding-left:14px;border-left:4px solid var(--brass)}
+.law p{font-size:14.5px;color:var(--ink);margin-bottom:10px}
+.law ol{padding-left:22px;margin-bottom:10px}
+.law ol li{font-size:14.5px;margin-bottom:6px}
+.law table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0 16px}
+.law th{background:var(--navy-800);color:#fff;padding:10px 12px;text-align:left;font-weight:700}
+.law td{border:1px solid var(--line);padding:10px 12px;vertical-align:top}
+.law .em{background:var(--brass-soft);border-radius:8px;padding:2px 8px;font-weight:700;color:var(--brass-deep)}
+
+/* 운영 메모 */
+.opnote{margin-top:54px;border:1.5px dashed var(--brass);border-radius:14px;background:var(--white);padding:20px 24px}
+.opnote h6{font-size:12.5px;letter-spacing:.12em;color:var(--brass-deep);font-weight:800;margin-bottom:9px}
+.opnote ul li{font-size:13.5px;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:5px}
+.opnote ul li::before{content:"✎";position:absolute;left:0;color:var(--brass-deep)}
+
+/* CTA 밴드 */
+.band{background:var(--navy-800);color:#fff;border-radius:18px;padding:38px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden;flex-wrap:wrap}
+.band img{position:absolute;right:-40px;bottom:-60px;width:260px;opacity:.09}
+.band h3{font-family:var(--serif);font-size:22px;position:relative}
+.band p{color:var(--on-navy);font-size:14px;margin-top:5px;position:relative}
+.band .btn{position:relative}
+
+/* 푸터 */
+footer{background:var(--navy-900);color:var(--on-navy-2);padding:58px 0 30px;font-size:13.5px;margin-top:0}
+.ft-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ft-brand img{height:44px;margin-bottom:14px}
+.ft-brand b{font-family:var(--serif);color:#fff;font-size:17px;display:block}
+.ft-brand p{margin-top:10px;line-height:1.8}
+footer h6{font-size:12px;letter-spacing:.16em;color:var(--brass);margin-bottom:14px;font-weight:700}
+footer ul li{margin-bottom:9px}
+footer a:hover{color:#fff}
+.ft-univ{display:inline-flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:9px 14px;margin-top:6px;white-space:nowrap}
+.ft-univ img{height:28px;width:auto;flex:none;display:block;margin:0}
+.ft-univ span{font-size:12.5px;font-weight:700;color:var(--navy-800);line-height:1;white-space:nowrap}
+.ft-low{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-top:22px;flex-wrap:wrap}.ft-low .mk{margin-left:auto}.ft-low .mk a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.ft-low .mk{margin-left:0;width:100%}}
+.ft-low .legal{display:flex;flex-wrap:wrap;gap:18px}
+.ft-low .legal a.priv{color:var(--brass);font-weight:700}
+
+/* 로그인 모달 */
+.modal{display:none;position:fixed;inset:0;z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .dim{position:absolute;inset:0;background:rgba(11,31,51,.6);backdrop-filter:blur(2px)}
+.modal .box{position:relative;background:#fff;border-radius:18px;width:min(420px,100%);padding:36px 32px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .2s ease}
+@keyframes pop{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.modal .box{animation:none}}
+.modal .x{position:absolute;top:16px;right:18px;font-size:22px;color:var(--ink-soft);padding:4px 8px}
+.modal .box img{height:52px;margin:0 auto 14px}
+.modal .box h3{font-family:var(--serif);text-align:center;color:var(--navy-800);font-size:21px}
+.modal .note{text-align:center;font-size:13px;color:var(--ink-soft);margin:6px 0 22px}
+.modal label{display:block;font-size:13px;font-weight:700;color:var(--navy-800);margin:14px 0 6px}
+.modal input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;font-size:15px;font-family:inherit}
+.modal input:focus{border-color:var(--pnu);outline:none}
+.modal .btn{width:100%;margin-top:22px}
+.modal .join{margin-top:16px;text-align:center;font-size:13.5px;color:var(--ink-soft)}
+.modal .join a{color:var(--pnu);font-weight:700}
+.modal .approve{margin-top:18px;background:var(--brass-soft);border-radius:10px;padding:12px 14px;font-size:12.5px;color:var(--brass-deep);display:flex;gap:8px;align-items:flex-start}
+
+/* 반응형 */
+@media (max-width:1024px){
+  nav.gnb{display:none}
+  .burger{display:flex}
+  .hd-cta .btn-line{display:none}
+  .feed,.grid3{grid-template-columns:repeat(2,1fr)}
+  .g-grid,.grid4{grid-template-columns:repeat(2,1fr)}
+  .formgrid{grid-template-columns:1fr}
+  .side{position:static}
+}
+@media (max-width:760px){
+  .grid2,.feed,.grid3,.steps3{grid-template-columns:1fr}
+  .g-grid,.grid4{grid-template-columns:repeat(2,1fr)}
+  .ft-grid{grid-template-columns:1fr;gap:30px}
+  .brand .nm span{display:none}
+  .hd{height:68px}
+  .brand img{height:40px}
+  .util .wrap{justify-content:center;gap:14px}
+  .blist .no{display:none}
+  .blist .meta span.vw{display:none}
+  .mtable .hide-m{display:none}
+  .band{padding:28px 24px}
+}
+</style>
+<style>@media(min-width:1100px){.util .ulg{display:none}}@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
+<style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
+</head>
+<body data-page="terms.html">
+
+<!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
+<div class="util">
+  <div class="wrap">
+    <span class="if-out"><a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span><a href="join.html">회원가입</a><span class="dot"></span><a href="#footer">문의하기</a></span>
+    <span class="if-in"><a class="ulg" href="login.html">마이페이지</a><span class="dot ulg"></span><a class="if-adm" href="admin.html">관리자 페이지</a><span class="dot if-adm"></span><a href="index.html" data-out>로그아웃</a></span>
+  </div>
+</div>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="index.html">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjMDA1YWE5Ii8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="부산대학교 기계동문회 엠블럼">
+      <span class="nm"><b>부산대학교 기계동문회</b><span>PNU MECHANICAL ENGINEERING ALUMNI · SINCE 1953</span></span>
+    </a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a class="" href="about.html">동문회 소개</a>
+      <a class="" href="news.html">공지·동문소식</a>
+      <a class="" href="events.html">행사·갤러리</a>
+      <a class="" href="company.html">동문 기업</a>
+      <a class="" href="support.html">장학·후원</a>
+      <a class="" href="members.html">회원 마당 <span class="lk">●</span></a>
+      <a class="" href="mech.html">기계관 <span class="lk">●</span></a>
+      <a class="" href="fee.html">회비 안내</a>
+      <a class="" href="together.html">참여하기</a>
+      </nav>
+    <div class="hd-cta">
+      <button class="btn btn-line" onclick="openLogin(event)">로그인</button>
+      <button class="burger" aria-label="메뉴 열기" onclick="toggleDrawer(true)"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="dim" onclick="toggleDrawer(false)"></div>
+  <div class="panel">
+    <div class="top"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjMDA1YWE5Ii8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiMwMDVhYTkiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iIzAwNWFhOSIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjMDA1YWE5Ii8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt=""><button class="close" aria-label="메뉴 닫기" onclick="toggleDrawer(false)">×</button></div>
+    <a class="m" href="about.html" >동문회 소개</a>
+    <a class="m" href="news.html" >공지·동문소식</a>
+    <a class="m" href="events.html" >행사·갤러리</a>
+    <a class="m" href="company.html">동문 기업</a>
+    <a class="m" href="support.html" >장학·후원</a>
+    <a class="m" href="members.html" >회원 마당 <small>회원 전용</small></a>
+    <a class="m" href="mech.html">기계관 <small>회원 전용</small></a>
+    <a class="m" href="fee.html" >회비 안내</a>
+    <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
+    <div class="auth">
+      <button class="btn btn-line" onclick="toggleDrawer(false);openLogin(event)">로그인</button>
+      <a class="btn btn-brass if-out" href="join.html">회원가입</a>
+      <a class="btn btn-brass if-adm" href="admin.html">관리자 페이지</a>
+      <a class="btn btn-line if-in" href="index.html" data-out>로그아웃</a>
+    </div>
+  </div>
+</div>
+
+<section class="phero">
+  <img class="mark-bg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjZmZmZmZmIi8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="">
+  <div class="wrap">
+    <div class="crumb">홈 / <a href="login.html">마이페이지</a> / <b>관리자 페이지</b></div>
+    <h1>관리자 페이지</h1>
+    <p class="pd">가입 승인과 회비, 글과 팝업을 관리합니다. 운영을 맡은 분만 들어올 수 있습니다.</p>
+    <div style="height:24px"></div>
+  </div>
+</section>
+<div class="wrap">
+  <section class="pane on" id="main">
+
+<style>
+.auth-wrap{padding:10px 0 30px}
+.auth-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px;box-shadow:0 10px 40px rgba(11,31,51,.07);margin-bottom:18px}
+.auth-card h3{font-family:var(--serif);font-size:19px;color:var(--navy-900);margin:0 0 8px}
+.auth-card p.desc{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px}
+.fld{margin-bottom:14px}
+.fld .kd{display:flex;gap:10px}.fld .kd label{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;margin:0;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font-size:14.5px;font-weight:600;cursor:pointer;background:#fff}.fld .kd input{width:auto;padding:0;border:0;margin:0;accent-color:var(--navy-800)}.fld .kd label:has(input:checked){border-color:var(--navy-800);background:var(--paper)}.fld .hn{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-mute);line-height:1.6;word-break:keep-all}
+.me-ph{width:88px;height:88px;border-radius:50%;object-fit:cover;display:block;margin:6px auto 12px}.me-rows a{color:var(--pnu);text-decoration:underline;overflow-wrap:anywhere}
+.fld label{display:block;font-size:13px;font-weight:700;color:var(--navy-900);margin-bottom:6px}
+.fld label small{font-weight:400;color:var(--ink-mute)}
+.fld input{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box}
+.fld input:focus{outline:2px solid var(--brass,var(--brass));border-color:transparent}
+.stat-badge{display:inline-block;padding:5px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.stat-pending{background:var(--brass-soft);color:var(--brass-deep)}
+.stat-approved{background:var(--ok-soft);color:var(--ok)}
+.stat-rejected{background:var(--bad-soft);color:var(--bad)}
+.me-rows{border-top:1px solid var(--line);margin-top:14px}
+.me-rows .r{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
+.me-rows .r b{color:var(--ink-mute);font-weight:600;flex:none}
+.adm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.adm-row .who b{font-size:15px}
+.adm-row .who span{color:var(--ink-mute);font-size:13px;margin-left:8px}
+.adm-row .acts{display:flex;gap:6px}
+.adm-row .acts button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
+.adm-row .acts .ok{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
+.adm-row .acts .no{color:var(--bad)}
+.adm-row .mi{border:1px solid var(--pnu);background:#fff;color:var(--pnu);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}.adm-row .mi[aria-expanded=true]{background:var(--pnu);color:#fff}
+.mib{background:var(--paper);border-radius:0 0 12px 12px;padding:18px 18px 8px;margin-bottom:14px}.mib h4{font-size:14px;color:var(--navy-900);margin:18px 0 0}.mib .me-rows{margin-top:8px}.mib .me-rows .r span{text-align:right;overflow-wrap:anywhere;white-space:pre-line;min-width:0}.mib .me-ph{margin-top:0}
+.mis{display:flex;gap:10px;align-items:center;margin:8px 0 6px}.mis input{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px}.mis span{font-size:13px;color:var(--ink-mute);flex:none}
+.auth-msg{font-size:13.5px;margin-top:10px;color:var(--bad);min-height:18px}
+.logout-line{text-align:center;margin-top:6px}
+.logout-line button{background:none;border:0;color:var(--ink-mute);font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit}
+.hide{display:none!important}
+.spin{text-align:center;color:var(--ink-mute);font-size:14px;padding:40px 0}
+.adw{display:grid;grid-template-columns:196px minmax(0,1fr);gap:28px;align-items:start}.adw.hide{display:none}
+.adn{position:sticky;top:96px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}.adn a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-radius:9px;font-size:15px;font-weight:600;color:var(--ink-soft);white-space:nowrap}.adn a:hover{background:var(--paper)}.adn a[aria-current]{background:var(--navy-800);color:#fff}.adn i{font-style:normal;font-size:12.5px;font-weight:700;background:var(--bad);color:#fff;border-radius:999px;padding:0 7px;line-height:20px}.adn i[hidden]{display:none}
+.ads[hidden]{display:none}.ads .auth-card{box-shadow:none;margin-bottom:20px}.hh{font-size:15px;color:var(--navy-900);margin:24px 0 4px}
+.todo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.todo a{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:#fff;color:var(--ink-soft);font-size:14.5px}.todo a b{display:block;font-family:var(--serif);font-size:32px;line-height:1.3;color:var(--ink-mute)}.todo a.on{border-color:var(--brass);background:var(--brass-soft);color:var(--navy-900)}.todo a.on b{color:var(--navy-900)}.todo a:hover{border-color:var(--pnu)}
+.stt{display:flex;flex-wrap:wrap;gap:10px 34px;font-size:14.5px;color:var(--ink-soft)}.stt b{font-size:20px;color:var(--navy-900);margin-right:4px}
+.lkg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lkg a{border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:700;color:var(--navy-900);font-size:15.5px}.lkg a:hover{border-color:var(--pnu)}.lkg small{display:block;font-weight:400;font-size:13px;color:var(--ink-mute);margin-top:4px;line-height:1.5}
+.mis{flex-wrap:wrap}.mis select{border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px;background:#fff}.mis input{min-width:180px}.adm-row .who{min-width:0;flex:1 1 300px}.adm-row .who small{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.mi2{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.mib .mi2 h4:first-child{margin-top:0}
+@media(max-width:900px){.adw{grid-template-columns:minmax(0,1fr);gap:16px}.adn{position:sticky;top:68px;z-index:20;flex-direction:row;overflow-x:auto;padding:6px;scrollbar-width:none}.adn a{padding:9px 13px;flex:none}.todo{grid-template-columns:1fr 1fr}.lkg{grid-template-columns:1fr 1fr}.mi2{grid-template-columns:minmax(0,1fr)}.mib .mi2>div+div h4:first-child{margin-top:18px}}
+@media(max-width:560px){.lkg{grid-template-columns:1fr}.ads .auth-card{padding:22px 18px}}
+</style>
+
+<div class="auth-wrap">
+  <div id="adLoad" class="spin">확인하는 중입니다.</div>
+  <div id="adGate" class="auth-card hide" style="max-width:560px;margin:0 auto"><h3 id="adGT"></h3><p class="desc" id="adGP"></p><a class="btn btn-brass" href="login.html" id="adGB">로그인</a></div>
+  <div id="adminPanel" class="adw hide">
+    <nav class="adn" id="adn" aria-label="관리자 메뉴"><a href="#home">처리할 일<i hidden></i></a><a href="#member">회원<i hidden></i></a><a href="#dues">회비<i hidden></i></a><a href="#write">글쓰기<i hidden></i></a><a href="#inbox">제보·설문<i hidden></i></a><a href="#popup">팝업<i hidden></i></a><a href="#ai">AI에게 시키기<i hidden></i></a><a href="#data">자료 관리<i hidden></i></a><a href="#set">설정<i hidden></i></a></nav>
+    <div class="adb">
+    <section class="ads" id="s-home" hidden>
+      <div class="todo" id="todo" role="status"></div>
+      <div class="auth-card"><h3>회원 현황</h3><div class="stt" id="stt"></div><h4 class="hh">최근 가입</h4><div id="rcn"></div></div>
+    </section>
+    <section class="ads" id="s-member" hidden>
+      <div class="auth-card">
+    <h3>승인을 기다리는 분</h3>
+    <p class="desc">성명과 학번으로 동문인지, 직함으로 교직원인지 확인한 뒤 승인해 주세요.</p>
+    <div id="admPending"></div>
+      </div>
+      <div class="auth-card">
+    <h3>전체 회원</h3>
+    <div class="mis"><select id="admF" aria-label="회원 나누어 보기"><option value="">모두</option><option value="approved">승인한 회원</option><option value="adm">관리자</option><option value="staff">교직원</option><option value="hidden">명부 비공개</option><option value="rejected">승인 보류</option></select><input id="admQ" type="search" placeholder="이름, 학번, 회사로 찾기" aria-label="회원 찾기"><span id="admN" role="status"></span></div>
+    <div id="admAll"></div>
+    <div id="admNo"></div>
+    <div id="admTest" hidden style="background:var(--paper);border-radius:10px;padding:14px 16px;margin-top:14px"><p class="desc" style="margin:0 0 10px" id="admTestT"></p><button class="btn btn-line" type="button" id="admTestB">시험 회원 모두 지우기</button><p class="auth-msg" id="admTestM" role="status"></p></div>
+      </div>
+    </section>
+    <section class="ads" id="s-dues" hidden>
+      <div class="auth-card">
+    <h3>회비</h3>
+    <p class="desc">회원이 알린 납부를 통장과 맞춰 본 뒤 확인해 주세요. 본인과 운영자만 봅니다.</p>
+    <div id="admDues"></div>
+      </div>
+    </section>
+    <section class="ads" id="s-write" hidden>
+      <div class="auth-card">
+    <h3>AI 글쓰기</h3>
+    <p class="desc">공지문·보도자료·카카오톡 메시지 등 <b>원문을 그대로 붙여넣으면</b> AI(Claude)가 게시판 글로 정리합니다. 내용을 확인·수정한 뒤 등록하세요.</p>
+    <div class="fld"><label>게시 분류</label>
+      <select id="aiCat" style="background:#fff;width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit">
+        <option value="auto">자동 분류 (AI가 판단)</option>
+        <option value="notice">공지사항</option>
+        <option value="feed">동문 동정</option>
+        <option value="news">학부·기계 뉴스</option>
+        <option value="cong">경조사</option>
+      </select></div>
+    <div class="fld"><label>원문</label><textarea id="aiRaw" maxlength="20000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:140px;resize:vertical" placeholder="예) [부산대 소식] 기계공학부 ○○○ 교수 연구팀이 ... / 카톡 공지 원문 / 행사 결과 메모 등"></textarea></div>
+    <button class="btn btn-brass" style="width:100%" id="aiGen">AI 초안 생성</button>
+    <p class="auth-msg" id="aiMsg"></p>
+    <div id="aiPrev" class="hide" style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px">
+      <p style="font-size:13px;font-weight:700;color:var(--navy-900);margin:0 0 12px">AI 초안입니다. 확인한 뒤 등록하세요</p>
+      <div class="fld"><label>분류</label>
+        <select id="aiPcat" style="background:#fff;width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 13px;font-size:14px;font-family:inherit">
+          <option value="notice">공지사항</option><option value="feed">동문 동정</option>
+          <option value="news">학부·기계 뉴스</option><option value="cong">경조사</option>
+        </select></div>
+      <div class="fld"><label>제목</label><input id="aiPtitle" maxlength="120"></div>
+      <div class="fld"><label>본문</label><textarea id="aiPbody" maxlength="4000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:110px;resize:vertical"></textarea></div>
+      <div class="fld"><label>작성자 표기</label><input id="aiPauthor" maxlength="40" value="사무국"></div>
+      <button class="btn btn-brass" style="width:100%" id="aiPublish">게시판에 등록</button>
+      <p class="auth-msg" id="aiPubMsg"></p>
+    </div>
+      </div>
+      <div class="auth-card">
+    <h3>게시 대기 중인 초안</h3>
+    <p class="desc">매주 준비되는 소식 초안입니다. 읽어 보시고 게시하거나 지우세요.</p>
+    <div id="admDrafts"></div>
+      </div>
+    </section>
+    <section class="ads" id="s-inbox" hidden>
+      <div class="auth-card">
+    <h3>받은 제보·신청</h3>
+    <p class="desc">처리가 끝난 건은 지워 주세요. 개인정보는 처리 후 지체 없이 파기하기로 안내했습니다.</p>
+    <div id="admSubs"></div>
+      </div>
+      <div class="auth-card">
+    <h3>행사 설문 의견</h3>
+    <p class="desc" id="admSv"></p>
+    <div id="admSvC"></div>
+      </div>
+    </section>
+    <section class="ads" id="s-popup" hidden>
+      <div class="auth-card">
+    <h3 id="a-pop">팝업 관리</h3>
+    <p class="desc">켜 둔 팝업이 여러 개면 첫 화면에서 번갈아 나옵니다. 마지막 날이 지나면 저절로 내려갑니다.</p>
+    <div id="ppL"></div>
+    <div class="aib" style="margin-top:14px"><button class="btn btn-line" type="button" id="ppN">팝업 직접 만들기</button></div>
+    <div id="ppP"></div><p class="auth-msg" id="ppM" role="status"></p>
+    
+    
+      </div>
+    </section>
+    <section class="ads" id="s-ai" hidden>
+      <div class="auth-card">
+    <h3 id="a-cmd">AI에게 시키기</h3>
+    <p class="desc">하실 일을 말하듯 적어 주세요. AI가 할 일을 정리해 보여 드리고, <b>확인하신 뒤에만</b> 실행합니다. 팝업, 공지와 동문 소식, 행사 기록, 굿즈를 다룰 수 있습니다.</p>
+    <div class="fld"><textarea id="cmT" maxlength="4000" aria-label="AI에게 시킬 일" placeholder="예) 1월 23일까지 신년 모임 안내 팝업을 띄워 줘. 설문으로 가는 버튼도 넣어 줘."></textarea></div>
+    <div class="cme"><button type="button">설문 참여 부탁 팝업을 2주 동안 띄워 줘</button><button type="button">새해 인사 팝업을 내려 줘</button><button type="button">이 내용을 공지로 올리고 맨 위에 고정해 줘:</button></div>
+    <div class="fld"><label for="cmF">사진 <small>팝업이나 글에 넣을 때만</small></label><input id="cmF" type="file" accept="image/*"></div>
+    <div class="aib"><button class="btn btn-brass" type="button" id="cmG">할 일 정리하기</button></div>
+    <p class="auth-msg" id="cmM" role="status"></p>
+    <div id="cmP"></div>
+      </div>
+    </section>
+    <section class="ads" id="s-data" hidden>
+      <div class="auth-card">
+    <h3>자료 관리</h3><p class="desc">자료마다 고치는 단추가 그 화면 안에 있습니다. 누르면 관리하는 자리로 갑니다.</p>
+    <div class="lkg"><a href="news.html#notice">공지·동정·뉴스 사진<small>카드를 펼치면 사진을 바꿀 수 있습니다</small></a><a href="events.html#manage">행사 기록과 사진<small>행사 추가, 신청자, 사진 올리기</small></a><a href="goods.html#manage">굿즈와 신청<small>품목과 받은 신청</small></a><a href="members.html#region">지역 모임<small>지역 소개와 모임 글</small></a><a href="members.html#club">소모임<small>소모임 소개와 모임 글</small></a><a href="hall.html#manage">명예의 전당<small>명단 추가와 고치기</small></a><a href="newsletter.html#download">소식지<small>파일 올리기</small></a><a href="company.html">동문기업 인증<small>인증 기업과 명판</small></a><a href="mech.html">기계관<small>제보와 문의, 방 열기</small></a></div>
+      </div>
+    </section>
+    <section class="ads" id="s-set" hidden>
+      <div class="auth-card">
+    <h3 id="a-oc">카카오톡방 안내</h3>
+    <p class="desc">입장 주소와 참여코드는 가입 승인을 받은 동문께만 보입니다. 방을 새로 만들거나 참여코드를 바꾸면 여기서 고쳐 주세요.</p>
+    <form id="ocF"><div class="fld"><label for="ocU">입장 주소</label><input id="ocU" maxlength="200" placeholder="https://open.kakao.com/o/…" spellcheck="false"></div>
+      <div class="fld"><label for="ocC">참여코드 <small>없으면 비워 두세요</small></label><input id="ocC" maxlength="30" autocomplete="off"></div>
+      <label class="aic"><input type="checkbox" id="ocA"> 홈페이지에 카카오톡방 안내하기</label>
+      <div class="aib" style="margin-top:14px"><button class="btn btn-brass" type="submit">저장</button></div></form>
+    <p class="auth-msg" id="ocM" role="status"></p>
+      </div>
+      <div class="auth-card" id="emCard" hidden>
+<div id="emAdm" hidden>
+    <h3 id="a-em">이메일 로그인</h3>
+    <p class="desc">메일로 로그인 링크를 보내고, 회원이 링크를 누르면 로그인됩니다. 동문회 메일 계정을 Supabase에 연결한 뒤에 켜 주세요. 연결하기 전에 켜면 회원에게 메일이 가지 않습니다.</p>
+    <p class="desc"><b id="emS"></b></p><button class="btn btn-line" id="emO" type="button"></button><p class="auth-msg" id="emOM" role="status"></p></div>
+      </div>
+      <div class="auth-card">
+    <h3 id="a-set">AI 연결 설정</h3>
+    <p class="desc">Claude API 키와 워크스페이스 정보를 적는 곳입니다. 키는 암호화해 서버에만 두고, 저장한 뒤에는 끝 네 글자만 보입니다. 주 관리자만 바꿀 수 있습니다.</p>
+    <div id="aiState" class="ais" role="status">불러오는 중입니다.</div>
+    <form id="aiKeyF" autocomplete="off">
+      <div class="fld"><label for="aiKey">API 키 <small>ANTHROPIC_API_KEY · sk-ant- 로 시작</small></label><input id="aiKey" type="password" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" maxlength="400" placeholder="여기에 붙여 넣으세요"></div>
+      <div class="aib"><button class="btn btn-brass" type="submit" id="aiKeyS">키 저장</button><button class="btn btn-line" type="button" id="aiKeyD" hidden>키 지우기</button><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">키 만드는 곳</a></div>
+    </form>
+    <form id="aiSetF">
+      <div class="ai2"><div class="fld"><label for="aiWn">워크스페이스 이름</label><input id="aiWn" maxlength="60" placeholder="예) 기계동문회 홈페이지"></div>
+      <div class="fld"><label for="aiWi">워크스페이스 ID <small>선택</small></label><input id="aiWi" maxlength="70" placeholder="wrkspc_…" spellcheck="false"></div>
+      <div class="fld"><label for="aiMo">모델</label><select id="aiMo"><option value="claude-haiku-5-5">Haiku 5.5 · 빠르고 저렴</option><option value="claude-sonnet-5-6">Sonnet 5.6 · 고른 성능</option><option value="claude-opus-5-6">Opus 5.6 · 길고 복잡한 글</option></select></div>
+      <div class="fld"><label for="aiLi">한 달 사용 한도 <small>글 건수</small></label><input id="aiLi" type="number" min="1" max="5000" inputmode="numeric"></div></div>
+      <label class="aic"><input type="checkbox" id="aiEn"> AI 기능 사용</label>
+      <p class="desc" style="margin:10px 0 14px">API 키는 만들 때 고른 워크스페이스에 묶입니다. 이름과 ID는 어느 워크스페이스의 키인지 알아보려고 적어 두는 칸입니다.</p>
+      <div class="aib"><button class="btn btn-brass" type="submit">설정 저장</button><button class="btn btn-line" type="button" id="aiChk">연결 확인</button></div>
+    </form>
+    <p class="auth-msg" id="aiSetM" role="status"></p>
+    
+      </div>
+    </section>
+    </div>
+  </div>
+</div>
+<style>.auth-card textarea#cmT,.opc textarea{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font:inherit;font-size:14.5px;box-sizing:border-box;min-height:104px;resize:vertical}.cme{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cme button{border:1px solid var(--line-2);border-radius:999px;background:#fff;padding:8px 14px;font:inherit;font-size:13px;color:var(--navy-800);cursor:pointer;text-align:left}.cme button:hover{border-color:var(--brass)}
+.ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:var(--pnu);text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-oc,#a-set{scroll-margin-top:100px}
+.cmr{background:var(--paper);border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.7;margin-bottom:12px;white-space:pre-line}.opc{border:1px solid var(--line-2);border-radius:12px;padding:16px;margin-bottom:12px}.opc>b{display:block;font-size:15.5px;color:var(--navy-900);margin-bottom:10px}.opc .tg0{font-size:14px;color:var(--ink-soft);margin:-4px 0 10px;overflow-wrap:anywhere}.opc label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}.opc input:not([type=checkbox]),.opc select{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;box-sizing:border-box;background:#fff}.opc .d2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.opc label.ck{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.opc label.ck input{width:17px;height:17px}
+.ppr{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.ppr img,.ppr i{width:52px;height:65px;object-fit:cover;border-radius:7px;background:var(--navy-800);display:block}.ppr b{font-size:15px;color:var(--navy-900);display:block}.ppr small{font-size:13px;color:var(--ink-mute);display:block;line-height:1.6}.ppr .on{color:var(--ok);font-weight:700}.ppr div:last-child{display:flex;flex-direction:column;gap:6px}.ppr button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ppr button.dl{color:var(--bad)}@media(max-width:480px){.opc .d2{grid-template-columns:1fr}.ppr{grid-template-columns:44px 1fr auto;gap:10px}}</style><style>.ais{background:var(--paper);border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.7;margin-bottom:16px}.ais b{color:var(--navy-900)}.aib{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.aib a{font-size:13.5px;color:var(--pnu);text-decoration:underline}.aib [hidden]{display:none}.ai2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.ai2 select{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 10px;font:inherit;font-size:14.5px;background:#fff}.aic{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700}.aic input{width:18px;height:18px}@media(max-width:560px){.ai2{grid-template-columns:1fr}}</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/talk.js"></script>
+<script src="assets/club.js"></script>
+<script>
+(function(){
+var SB_URL='https://uzfocbhtydbxtsginzkb.supabase.co';
+var SB_KEY='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
+var sb=window.supabase.createClient(SB_URL,SB_KEY),CUR=null;
+function $(id){return document.getElementById(id)}
+function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML}
+function lab(p){return p&&p.kind==='staff'&&p.staff_title?p.staff_title+' '+(p.name||''):(p&&p.name)||''}
+async function phUrl(path){if(!path)return null;var r=await sb.storage.from('member-photos').createSignedUrl(path,3600);return r.data?r.data.signedUrl:null}
+var STAT={pending:['승인 대기','stat-pending'],approved:['승인 완료','stat-approved'],rejected:['승인 보류','stat-rejected']};
+var ROLE={owner:'주 관리자',admin:'부 관리자',member:''};
+// 왼쪽 메뉴
+var OLD={'a-cmd':'ai','a-pop':'popup','a-oc':'set','a-em':'set','a-set':'set'};
+function tab(){var h=location.hash.slice(1);h=OLD[h]||h;if(!$('s-'+h))h='home';document.querySelectorAll('.ads').forEach(function(s){s.hidden=s.id!=='s-'+h});document.querySelectorAll('.adn a').forEach(function(a){if(a.getAttribute('href')==='#'+h){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-40}else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',function(){tab();if(CUR)duesN();var t=$('adminPanel').getBoundingClientRect().top+scrollY-90;if(scrollY>t)scrollTo({top:t})});
+// 처리할 일
+var TODO={member:0,dues:0,write:0,inbox:0},TN={member:'가입 승인',dues:'회비 확인',write:'게시할 초안',inbox:'받은 제보'};
+function todo(k,n){TODO[k]=n;var b=document.querySelector('.adn a[href="#'+k+'"] i');b.textContent=n;b.hidden=!n;$('todo').innerHTML=Object.keys(TODO).map(function(x){return '<a href="#'+x+'"'+(TODO[x]?' class="on"':'')+'><b>'+TODO[x]+'</b>'+TN[x]+'</a>'}).join('')}
+function home(rows){
+  var R=rows.filter(function(x){return x.name&&!x.is_test}),ok=R.filter(function(x){return x.status==='approved'}),c=function(f){return ok.filter(f).length};
+  todo('member',rows.filter(function(x){return x.status==='pending'&&x.name}).length);
+  $('stt').innerHTML=[['승인 회원',ok.length],['동문',c(function(x){return x.kind!=='staff'})],['교직원',c(function(x){return x.kind==='staff'})],['명부 공개',c(function(x){return x.show_in_directory})]].map(function(x){return '<span><b>'+x[1]+'</b>'+x[0]+'</span>'}).join('');
+  $('rcn').innerHTML=R.slice(0,5).map(function(x){var s=STAT[x.status]||STAT.pending;return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b><span>'+esc([x.cohort&&x.cohort+'학번',x.company].filter(Boolean).join(' · '))+'</span></div><span><span style="font-size:13.5px;color:var(--ink-mute);margin-right:10px">'+esc(mday(x.created_at))+'</span><span class="stat-badge '+s[1]+'">'+s[0]+'</span></span></div>'}).join('')||'<p class="desc">아직 가입한 회원이 없습니다.</p>';
+}
+async function duesN(){var r=await sb.from('dues').select('id').eq('status','reported');todo('dues',(r.data||[]).length)}
+async function boot(){
+  var gate=function(t,p,b){$('adLoad').classList.add('hide');$('adGate').classList.remove('hide');$('adGT').textContent=t;$('adGP').textContent=p;$('adGB').textContent=b};
+  var s=await sb.auth.getSession(),u=s.data&&s.data.session;
+  if(!u)return gate('로그인이 필요합니다','관리자 페이지는 운영을 맡은 분만 들어올 수 있습니다.','로그인');
+  var r=await sb.from('profiles').select('*').eq('id',u.user.id).maybeSingle();CUR=r.data;
+  if(r.error)return gate('화면을 불러오지 못했습니다','잠시 뒤 새로 고쳐 주세요.','마이페이지');
+  if(!CUR||CUR.status!=='approved'||(CUR.role!=='admin'&&CUR.role!=='owner'))return gate('들어올 수 없는 화면입니다','관리자 페이지는 운영을 맡은 분만 들어올 수 있습니다.','마이페이지');
+  $('adLoad').classList.add('hide');$('adminPanel').classList.remove('hide');tab();loadAdmin();duesN();
+}
+async function loadAdmin(){
+  CLUB.dues($('admDues'),sb);
+  loadInbox();loadAi();loadPop();loadOc();if(CUR.role==='owner')loadEm();
+  var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
+  var rows=r.data||[];
+  var pend=rows.filter(function(x){return x.status==='pending'&&x.name});
+  var all=rows.filter(function(x){return x.name});
+  ALLM=pend.concat(all);
+  $('admPending').innerHTML=pend.length?pend.map(admRow).join(''):'<p class="desc" style="color:var(--ink-mute)">대기 중인 신청이 없습니다.</p>';
+  home(rows);
+  $('admAll').innerHTML=all.map(function(x){
+    var st=STAT[x.status]||STAT.pending;
+    var rb=ROLE[x.role]?'<span class="stat-badge" style="background:var(--navy-100);color:var(--pnu);margin-right:6px">'+ROLE[x.role]+'</span>':'';
+    var act='';
+    if(CUR.role==='owner'&&x.role!=='owner'&&x.status==='approved'){
+      act=x.role==='admin'
+        ?' <button class="del-role" data-role="'+x.id+'" data-to="member" style="border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--bad)">부 관리자 해제</button>'
+        :' <button class="del-role" data-role="'+x.id+'" data-to="admin" style="border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit">부 관리자 지정</button>';
+    }
+    if(x.status==='rejected')act=' <button class="mi" data-approve="'+x.id+'">승인하기</button>';
+    return '<div class="adm-row" data-mf="'+[x.status,x.role!=='member'?'adm':'',x.kind==='staff'?'staff':'',x.status==='approved'&&!x.show_in_directory?'hidden':''].filter(Boolean).join(' ')+'" data-mq="'+esc([x.name,x.staff_title,x.cohort&&x.cohort+'학번',x.company,x.job_title,x.region,x.field].filter(Boolean).join(' ').toLowerCase()).replace(/"/g,'&quot;')+'"><div class="who"><b>'+esc(lab(x))+(x.is_test?' <span class="stat-badge" style="background:var(--brass-deep);color:#fff">시험</span>':'')+(x.status==='approved'&&!x.show_in_directory?' <span class="stat-badge" style="background:var(--brass-soft);color:var(--brass-deep)">명부 비공개</span>':'')+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+'</span>'+(x.company||x.job_title?'<small>'+esc([x.company,x.job_title].filter(Boolean).join(' · '))+'</small>':'')+'</div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+mib(x)+'</span></div>';
+  }).join('');
+  mInfo(rows);
+  var tst=all.filter(function(x){return x.is_test});$('admTest').hidden=!(tst.length&&CUR.role==='owner');$('admTestT').textContent='평가용 시험 회원 '+tst.length+'명이 있습니다. 공식 오픈 전에 지워 주세요. 시험 회원이 쓴 글과 댓글, 신청, 회비 알림도 함께 지워집니다.';
+  $('admTestB').onclick=async function(){if(!confirm('시험 회원 '+tst.length+'명과 그분들이 쓴 글을 모두 지울까요? 되돌릴 수 없습니다.'))return;var b=this;b.disabled=true;$('admTestM').textContent='지우는 중입니다.';var r=await sb.functions.invoke('withdraw',{body:{confirm:'시험 회원을 지웁니다'}});b.disabled=false;if(r.error||!r.data||!r.data.ok){var t='';try{t=(await r.error.context.json()).error}catch(e){}$('admTestM').textContent=t||'지우지 못했습니다. 잠시 뒤 다시 해 주세요.';return}$('admTestM').textContent='';loadAdmin()};
+  document.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-approve'),'approved')}});
+  document.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-reject'),'rejected')}});
+  document.querySelectorAll('[data-role]').forEach(function(b){
+    b.onclick=async function(){
+      var to=b.getAttribute('data-to');
+      if(!confirm(to==='admin'?'이 회원을 부 관리자로 지정할까요?\n(가입 승인·글 관리 권한이 부여됩니다)':'부 관리자 권한을 해제할까요?'))return;
+      var rr=await sb.rpc('admin_set_role',{target:b.getAttribute('data-role'),new_role:to});
+      if(rr.error){alert('처리 실패: '+rr.error.message);return}
+      loadAdmin();
+    };
+  });
+}
+var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',help:'사업 참여',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',cong:'경조사'};
+var EMP=function(t){return '<p class="desc" style="color:var(--ink-mute)">'+t+'</p>'},BOX='style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px"';
+async function loadInbox(){
+  var d=await sb.from('posts').select('*').eq('status','draft').order('created_at',{ascending:false});
+  todo('write',(d.data||[]).length);
+  $('admDrafts').innerHTML=(d.data||[]).length?d.data.map(function(x){return '<div '+BOX+'><small style="color:var(--ink-mute)">'+esc(CATN[x.category])+' · '+esc(x.published_at)+'</small><b style="display:block;margin:4px 0 8px">'+esc(x.title)+'</b><p style="font-size:14px;line-height:1.7;white-space:pre-line;max-height:220px;overflow:auto">'+esc(x.body||'')+'</p>'+(/^https?:/.test(x.link_url||'')?'<p style="margin-top:8px;font-size:13px"><a href="'+esc(x.link_url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" style="color:var(--pnu);text-decoration:underline">출처 보기</a></p>':'')+'<div class="acts" style="margin-top:12px"><button class="btn btn-brass btn-sm" data-pub="'+x.id+'">게시하기</button> <button class="btn btn-line btn-sm" data-dpo="'+x.id+'">초안 지우기</button></div></div>'}).join(''):EMP('기다리는 초안이 없습니다.');
+  var q=await sb.from('submissions').select('*').order('created_at',{ascending:false});
+  todo('inbox',(q.data||[]).length);
+  $('admSubs').innerHTML=(q.data||[]).length?q.data.map(function(x){return '<div '+BOX+'><small style="color:var(--ink-mute)">'+esc(KIND[x.kind])+' · '+esc(String(x.created_at).slice(0,10))+'</small><b style="display:block;margin:4px 0">'+esc(x.title)+'</b><p style="font-size:14px">'+esc(x.name)+(x.cohort?' · '+esc(x.cohort)+'학번':'')+' · '+esc(x.contact)+'</p><p style="font-size:14px;line-height:1.7;white-space:pre-line;margin-top:6px;overflow-wrap:anywhere">'+esc(x.body||'')+(x.link?'\n'+esc(x.link):'')+'</p><div style="margin-top:12px"><button class="btn btn-line btn-sm" data-dsu="'+x.id+'">처리 끝, 지우기</button></div></div>'}).join(''):EMP('받은 제보가 없습니다.');
+  var v=await sb.from('survey_responses').select('comment,cohort_band,created_at').order('created_at',{ascending:false}),vr=v.data||[];
+  $('admSv').innerHTML='응답 '+vr.length+'건. 항목별 집계는 <a href="together.html#survey" style="color:var(--pnu);text-decoration:underline">참여하기</a> 화면에 나옵니다.';
+  $('admSvC').innerHTML=vr.filter(function(x){return x.comment}).map(function(x){return '<div '+BOX+'><p style="font-size:14px;overflow-wrap:anywhere">'+esc(x.comment)+'</p></div>'}).join('');
+  var act=function(a,ask,fn){document.querySelectorAll('['+a+']').forEach(function(b){b.onclick=async function(){if(!confirm(ask))return;var r=await fn(b.getAttribute(a));if(r.error){alert('처리하지 못했습니다: '+r.error.message);return}loadInbox()}})};
+  act('data-pub','이 글을 게시판에 올릴까요?',function(id){return sb.from('posts').update({status:'published'}).eq('id',id)});
+  act('data-dpo','이 초안을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('posts').delete().eq('id',id)});
+  act('data-dsu','이 접수 내용을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('submissions').delete().eq('id',id)});
+}
+var ALLM=[];function yn(c){var m=String(c||'').match(/\d{2,4}/);return m?m[0].slice(-2):''}
+function admRow(x){
+  var dup=(ALLM||[]).some(function(y){return y.id!==x.id&&y.name&&y.name===x.name&&yn(y.cohort)===yn(x.cohort)});
+  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b>'+(dup?'<span style="color:var(--bad);font-weight:700">같은 이름과 학번의 회원이 있습니다. 다른 로그인 방법으로 다시 가입하신 분인지 확인해 주세요.</span>':'')+'<span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 계정 이름 '+esc(x.nickname):'')+'</span>'+(x.company||x.job_title?'<small>'+esc([x.company,x.job_title].filter(Boolean).join(' · '))+'</small>':'')+'</div>'+
+    '<div class="acts">'+mib(x)+'<button class="ok" data-approve="'+x.id+'">승인</button><button class="no" data-reject="'+x.id+'">보류</button></div></div>';
+}
+// 주 관리자: 회원 정보 보기
+function mib(x){return CUR.role==='owner'?' <button type="button" class="mi" data-mi="'+x.id+'" aria-expanded="false">정보 보기</button>':''}
+function mInfo(rows){
+  var q=$('admQ'),L=$('admAll').querySelectorAll('.adm-row'),g=$('admF'),f=function(){var w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;L.forEach(function(r){var ok=w.every(function(z){return r.dataset.mq.indexOf(z)>-1})&&(!g.value||r.dataset.mf.split(' ').indexOf(g.value)>-1),b=r.nextElementSibling;r.style.display=ok?'':'none';if(b&&b.className==='mib')b.style.display=ok?'':'none';if(ok)n++});$('admN').textContent=n+'명'};q.oninput=g.onchange=f;f();
+  var no=rows.filter(function(x){return !x.name});
+  $('admNo').innerHTML=CUR.role==='owner'&&no.length?'<p class="desc" style="margin:18px 0 0"><b>로그인만 하고 이름을 적지 않은 계정</b></p>'+no.map(function(x){return '<div class="adm-row"><div class="who"><b>'+esc(x.nickname||'이름 없음')+'</b><span>계정 이름 · '+esc(mday(x.created_at))+' 로그인</span></div><span>'+mib(x)+'</span></div>'}).join(''):'';
+  $('adminPanel').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){
+    var r=b.closest('.adm-row'),o=r.nextElementSibling;if(o&&o.className==='mib'){o.remove();b.setAttribute('aria-expanded','false');b.textContent='정보 보기';return}
+    var h=document.createElement('div');h.className='mib';r.after(h);b.setAttribute('aria-expanded','true');b.textContent='닫기';mShow(h,rows.filter(function(x){return x.id===b.getAttribute('data-mi')})[0])}});
+}
+function mday(v,t){if(!v)return '';return new Date(v).toLocaleString('ko-KR',t?{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}:{timeZone:'Asia/Seoul',dateStyle:'medium'})}
+async function mShow(h,x){
+  function el(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
+  function sec(n,L){if(n)H.appendChild(el('h4',null,n));var w=el('div','me-rows');L.forEach(function(a){var r=el('div','r'),v=a[1];r.appendChild(el('b',null,a[0]));
+    if(a[2]&&v){var k=el('span'),l=el('a',null,v);l.href=a[2]+v;if(!a[2]){l.target='_blank';l.rel='noopener noreferrer'}k.appendChild(l);r.appendChild(k)}else r.appendChild(el('span',null,v||'적지 않음'));w.appendChild(r)});H.appendChild(w)}
+  h.textContent='';var G=el('div','mi2'),H=el('div'),H2=el('div');G.appendChild(H);G.appendChild(H2);h.appendChild(G);if(x.photo_path)phUrl(x.photo_path).then(function(u){if(u){var i=el('img','me-ph');i.alt=lab(x)+' 사진';i.src=u;G.firstChild.prepend(i)}});
+  sec('소개',[['성명',lab(x)],['계정 이름',x.nickname],['구분',x.kind==='staff'?'교직원':'동문'],['학번',x.cohort],['전화번호',x.phone,'tel:'],['연락 이메일',x.contact_email,'mailto:'],['소속',x.company],['직함',x.job_title],['경력',x.career],['지역',x.region],['분야',x.field],['직무',x.job_function],['도울 수 있는 일',x.offer],['찾는 일',x.seek]]);
+  var K=[['홈페이지',x.homepage],['SNS',x.link_sns],['그 밖의 링크',x.link_etc]].filter(function(a){return /^https?:\/\//i.test(a[1]||'')});
+  if(K.length){sec('링크',[]);var w=H.lastChild;K.forEach(function(a){var r=el('div','r'),s=el('span'),l=el('a',null,a[1]);l.href=a[1];l.target='_blank';l.rel='noopener noreferrer';s.appendChild(l);r.appendChild(el('b',null,a[0]));r.appendChild(s);w.appendChild(r)})}
+  var m=el('p','desc','가입과 활동 기록을 불러오는 중입니다.');m.setAttribute('role','status');H2.appendChild(m);
+  var r=await sb.rpc('owner_member_info',{p_id:x.id});if(!h.isConnected)return;if(r.error||!r.data){m.textContent='가입과 활동 기록을 불러오지 못했습니다. 닫았다가 다시 열어 주세요.';return}m.remove();H=H2;
+  var d=r.data,N={kakao:'카카오',google:'구글','custom:naver':'네이버',naver:'네이버',email:'이메일'};
+  sec('가입 정보',[['회원 번호',x.member_no?String(x.member_no):'승인하면 정해집니다'],['상태',(STAT[x.status]||STAT.pending)[0]+(ROLE[x.role]?', '+ROLE[x.role]:'')],['명부 공개',x.show_in_directory?'공개':'비공개'],['로그인 방법',(d.login||[]).map(function(k){return N[k]||k}).join(', ')||(x.is_test?'시험 회원':'확인되지 않음')],['로그인 이메일',d.login_email||'없음'],['가입한 날',mday(x.created_at,1)],['승인한 날',mday(x.approved_at,1)||'아직 승인 전'],['마지막 로그인',mday(d.last_login,1)||'기록 없음']]);
+  var D=(d.dues||[]).filter(function(z){return z.status!=='void'}),E=d.events||[];
+  sec('활동',[['회비',D.map(function(z){return (z.kind==='life'?'종신회비':z.year+'년 연회비')+' '+Number(z.amount).toLocaleString('ko-KR')+'원, '+(z.status==='confirmed'?'확인':'확인 중')}).join('\n')||'납부 기록 없음'],['행사 신청',E.map(function(z){return z.title+(z.guests?' (함께 '+z.guests+'명)':'')+(z.status==='cancelled'?', 취소':'')}).join('\n')||'신청 기록 없음'],['쓴 글',d.posts+'건'],['쓴 댓글',d.comments+'건']]);
+}
+async function setStatus(id,st){
+  var r=await sb.rpc('admin_set_status',{target:id,new_status:st});
+  if(r.error){alert('처리 실패: '+r.error.message);return}
+  loadAdmin();
+}
+// ---- AI에게 시키기 · 팝업 ----
+var OPN={popup_create:'새 팝업 띄우기',popup_update:'팝업 고치기',popup_on:'팝업 다시 띄우기',popup_off:'팝업 내리기',post_create:'새 글 올리기',post_update:'글 고치기',post_pin:'글을 맨 위에 고정',post_unpin:'글 고정 풀기',post_hide:'글 숨기기',post_show:'숨긴 글 다시 올리기',event_create:'행사 기록 추가',goods_update:'굿즈 고치기'};
+var OPF={popup_create:['title','body','link_url','link_label','starts_at','ends_at','use_image'],popup_update:['title','body','link_url','link_label','starts_at','ends_at','use_image'],post_create:['category','title','body','pinned','use_image'],post_update:['title','body','use_image'],event_create:['title','held_on','place','headcount','summary','body'],goods_update:['price','status','description']};
+var FL={title:'제목',body:'내용',link_url:'버튼을 누르면 갈 곳',link_label:'버튼 글자',starts_at:'띄우는 날',ends_at:'마지막 날',use_image:'고른 사진 넣기',category:'게시판',pinned:'맨 위에 고정',held_on:'날짜',place:'장소',headcount:'참석 인원',summary:'한 줄 소개',price:'값 (원)',status:'상태',description:'설명'};
+var SEL={category:[['notice','공지사항'],['feed','동문 동정'],['news','학부·기계 뉴스'],['cong','경조사']],status:[['idea','의견 받는 중'],['open','신청받는 중'],['soldout','마감'],['hidden','숨김']]};
+var PP=[],NM={};
+function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function kday(n){return new Date(Date.now()+9*36e5+(n||0)*864e5).toISOString().slice(0,10)}
+function note(id,t,ok){$(id).style.color=ok?'var(--ok)':'var(--bad)';$(id).textContent=t}
+async function shr(f){var bm=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.88)})}
+// 작업 카드: 실행 전에 고칠 수 있음
+function cards(host,ops,cmd,file,msg){
+  host.textContent='';if(!ops.length)return;
+  var C=ops.map(function(o){var d=mk('div','opc');d.appendChild(mk('b',null,OPN[o.type]));
+    if(o.id)d.appendChild(mk('p','tg0','대상: '+(NM[o.id]||'목록에서 찾지 못한 항목')));
+    var box=d,I={};(OPF[o.type]||[]).forEach(function(k){
+      var upd=/_update$/.test(o.type);if(upd&&!(k in o)&&k!=='use_image')return;if(k==='use_image'&&!file&&!o._pick)return;
+      var id='op'+Math.random().toString(36).slice(2),L=mk('label',null,FL[k]),n;L.htmlFor=id;
+      if(k==='use_image'){if(o._pick){n=mk('input');n.type='file';n.accept='image/*';L.textContent='사진 (선택)'}else if(!file)return;else{n=mk('input');n.type='checkbox';n.checked=o.use_image!==false;L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}}
+      else if(k==='pinned'){n=mk('input');n.type='checkbox';n.checked=!!o[k];L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}
+      else if(SEL[k]){n=mk('select');SEL[k].forEach(function(s){var q=mk('option',null,s[1]);q.value=s[0];n.appendChild(q)})}
+      else if(k==='body'||k==='description'){n=mk('textarea')}
+      else{n=mk('input');n.type=/_at$|held_on/.test(k)?'date':/price|headcount/.test(k)?'number':'text';if(k==='title')n.maxLength=o.type.indexOf('popup')?120:80}
+      n.id=id;if(n.type!=='file')n.value=o[k]==null?(k==='starts_at'?kday():''):o[k];I[k]=n;
+      if(k==='starts_at'){box=mk('div','d2');d.appendChild(box)}else if(k!=='ends_at')box=d;
+      var w=(k==='starts_at'||k==='ends_at')?mk('div'):d;w.appendChild(L);w.appendChild(n);if(w!==d)box.appendChild(w);
+      if(k==='link_url')n.placeholder='together.html#survey 또는 https://…';
+    });host.appendChild(d);return {o:o,I:I}});
+  var bar=mk('div','aib'),go=mk('button','btn btn-brass',ops.length>1?'확인했습니다. '+ops.length+'건 실행':'확인했습니다. 실행'),no=mk('button','btn btn-line','그만두기');go.type=no.type='button';bar.appendChild(go);bar.appendChild(no);host.appendChild(bar);
+  no.onclick=function(){host.textContent='';note(msg,'',1)};
+  go.onclick=async function(){
+    go.disabled=true;note(msg,'실행하는 중입니다.',1);var up=null;
+    try{
+      var out=[],need=null;
+      C.forEach(function(c){var r={type:c.o.type};if(c.o.id)r.id=c.o.id;Object.keys(c.I).forEach(function(k){var n=c.I[k];if(k==='use_image'){if(n.type==='file'?n.files[0]:n.checked){need=n.type==='file'?n.files[0]:file;r._im=1}}else r[k]=n.type==='checkbox'?n.checked:n.value.trim()});
+        if(('title' in r)&&r.title.length<2)throw new Error('제목을 적어 주세요.');if(r.type==='popup_create'&&!r.body&&!r._im)throw new Error('팝업 내용이나 사진을 넣어 주세요.');if(r.link_url&&!/^(https:\/\/[^\s"<>]+|[a-z]+\.html(#[A-Za-z0-9-]+)?)$/.test(r.link_url))throw new Error('버튼 주소는 https:// 로 시작하거나 together.html 같은 우리 화면이어야 합니다.');if(r.ends_at&&r.starts_at&&r.ends_at<r.starts_at)throw new Error('마지막 날이 띄우는 날보다 빠릅니다.');out.push(r)});
+      if(need){var n='popup-'+crypto.randomUUID()+'.jpg',q=await sb.storage.from('post-images').upload(n,await shr(need),{contentType:'image/jpeg'});if(q.error)throw q.error;up=n;var u=sb.storage.from('post-images').getPublicUrl(n).data.publicUrl;out.forEach(function(r){if(r._im)r.image_url=u})}
+      out.forEach(function(r){delete r._im});
+      var z=await sb.rpc('admin_apply',{p_command:cmd,p_ops:out});if(z.error)throw new Error(z.error.code==='P0001'?z.error.message:'적은 값을 다시 확인해 주세요. ('+z.error.message+')');
+      up=null;host.textContent='';await loadPop();note(msg,z.data+'건을 실행했습니다. 홈페이지에 바로 반영됩니다.',1);
+    }catch(e){if(up)await sb.storage.from('post-images').remove([up]);go.disabled=false;note(msg,e.message||'실행하지 못했습니다. 다시 시도해 주세요.')}
+  };
+}
+async function loadPop(){
+  var r=await sb.from('popups').select('*').order('created_at',{ascending:false}),w=$('ppL'),t=kday();w.textContent='';PP=r.data||[];
+  var ps=await sb.from('posts').select('id,title').order('published_at',{ascending:false}).limit(60),gs=await sb.from('goods').select('id,name');NM={};PP.forEach(function(p){NM[p.id]=p.title});(ps.data||[]).forEach(function(p){NM[p.id]=p.title});(gs.data||[]).forEach(function(p){NM[p.id]=p.name});
+  if(!PP.length){w.appendChild(mk('p','desc','만들어 둔 팝업이 없습니다.'));return}
+  PP.forEach(function(p){var d=mk('div','ppr'),v=p.image_url?mk('img'):mk('i');if(p.image_url){v.src=p.image_url.replace(/^https:\/\/pnume\.me\//,'');v.alt=''}d.appendChild(v);
+    var m=mk('div'),st=!p.active?'내려 둠':p.starts_at>t?'띄울 예정':p.ends_at&&p.ends_at<t?'기간이 끝남':'띄우는 중';m.appendChild(mk('b',null,p.title));m.appendChild(mk('small',st==='띄우는 중'?'on':null,st));m.appendChild(mk('small',null,p.starts_at+' ~ '+(p.ends_at||'기한 없음')));d.appendChild(m);
+    var a=mk('div'),b1=mk('button',null,'고치기'),b2=mk('button',null,p.active?'내리기':'띄우기'),b3=mk('button','dl','지우기');
+    b1.onclick=function(){cards($('ppP'),[{type:'popup_update',id:p.id,title:p.title,body:p.body,link_url:p.link_url||'',link_label:p.link_label||'',starts_at:p.starts_at,ends_at:p.ends_at||'',_pick:1}],'직접 고침',null,'ppM');note('ppM','',1);$('ppP').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    var run=async function(ty){var z=await sb.rpc('admin_apply',{p_command:'직접 조작',p_ops:[{type:ty,id:p.id}]});if(z.error){note('ppM','처리하지 못했습니다: '+z.error.message);return}if(ty==='popup_delete'){var f=(p.image_url||'').split('/post-images/')[1];if(f)await sb.storage.from('post-images').remove([f])}await loadPop();note('ppM','처리했습니다.',1)};
+    b2.onclick=function(){run(p.active?'popup_off':'popup_on')};b3.onclick=function(){if(confirm('「'+p.title+'」 팝업을 지울까요? 되돌릴 수 없습니다.'))run('popup_delete')};
+    [b1,b2,b3].forEach(function(b){b.type='button';a.appendChild(b)});d.appendChild(a);w.appendChild(d)});
+}
+$('ppN').onclick=function(){cards($('ppP'),[{type:'popup_create',starts_at:kday(),ends_at:kday(14),_pick:1}],'직접 만듦',null,'ppM');note('ppM','',1)};
+document.querySelectorAll('.cme button').forEach(function(b){b.onclick=function(){$('cmT').value=b.textContent+(/:$/.test(b.textContent)?'\n':'');$('cmT').focus()}});
+$('cmG').onclick=async function(){
+  var t=$('cmT').value.trim(),f=$('cmF').files[0]||null;if(t.length<4){note('cmM','하실 일을 적어 주세요.');return}
+  $('cmG').disabled=true;$('cmP').textContent='';note('cmM','AI가 할 일을 정리하는 중입니다.',1);
+  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-command',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({text:t,has_image:!!f})}),j=await r.json();
+    if(!r.ok||j.error){note('cmM',j.error||'요청을 처리하지 못했습니다.');return}
+    note('cmM',j.ops.length?'아래 내용을 확인하고 고친 뒤 실행해 주세요.':'',1);cards($('cmP'),j.ops,t,f,'cmM');if(j.reply)$('cmP').insertBefore(mk('div','cmr',j.reply),$('cmP').firstChild);loadAi()}
+  catch(e){note('cmM','연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  finally{$('cmG').disabled=false}
+};
+async function loadEm(){$('emCard').hidden=false;var r=await sb.rpc('login_flags'),on=!!(r.data&&r.data.email);if(r.error)return;$('emAdm').hidden=false;$('emS').textContent=on?'지금 켜져 있습니다. 로그인 화면에 단추가 보입니다.':'지금 꺼져 있습니다. 로그인 화면에 단추가 보이지 않습니다.';$('emO').textContent=on?'끄기':'켜기';
+  $('emO').onclick=async function(){if(!on&&!confirm('메일 계정을 연결하셨나요? 켜면 로그인 화면에 이메일 단추가 바로 나옵니다.'))return;var z=await sb.rpc('login_flag_set',{p_on:!on});if(z.error){$('emOM').textContent=z.error.message;return}$('emOM').textContent='';loadEm()}}
+async function loadOc(){var r=(await sb.from('member_links').select('*').eq('key','openchat').maybeSingle()).data;if(!r){note('ocM','안내 정보를 불러오지 못했습니다.');return}$('ocU').value=r.url;$('ocC').value=r.code||'';$('ocA').checked=r.active}
+$('ocF').onsubmit=async function(e){e.preventDefault();var u=$('ocU').value.trim();if(!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9\/_?=&-]+$/.test(u)){note('ocM','입장 주소는 https://open.kakao.com/ 으로 시작합니다.');return}
+  var r=await sb.from('member_links').update({url:u,code:$('ocC').value.trim()||null,active:$('ocA').checked}).eq('key','openchat').select('key');if(r.error||!r.data.length){note('ocM','저장하지 못했습니다'+(r.error?': '+r.error.message:'.'));return}note('ocM','저장했습니다. 승인 회원 화면에 바로 반영됩니다.',1)};
+async function loadAi(){
+  var own=CUR.role==='owner',r=await sb.from('ai_settings').select('*').eq('id',1).maybeSingle(),s=r.data;
+  if(!s){$('aiState').textContent='설정을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
+  var u=await sb.rpc('ai_month_count'),d=function(x){return new Date(x).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})};
+  $('aiState').innerHTML=(s.key_hint?'<b>등록된 키</b> ••••'+esc(s.key_hint)+' · '+esc(d(s.key_set_at)):'<b>등록된 키가 없습니다.</b> 키를 저장하면 AI에게 시키기와 AI 글쓰기를 쓸 수 있습니다.')
+    +(s.checked_at?'<br><b>연결 '+(s.check_ok?'정상':'안 됨')+'</b> '+esc(s.check_msg)+' · '+esc(d(s.checked_at)):'')+'<br><b>이번 달</b> '+(u.data||0)+' / '+s.monthly_limit+'건'+(s.enabled?'':' · 꺼 두었습니다');
+  $('aiWn').value=s.workspace_name||'';$('aiWi').value=s.workspace_id||'';$('aiMo').value=s.model;$('aiLi').value=s.monthly_limit;$('aiEn').checked=s.enabled;
+  $('aiKeyD').hidden=!s.key_hint||!own;
+  ['aiKey','aiKeyS','aiWn','aiWi','aiMo','aiLi','aiEn'].forEach(function(i){$(i).disabled=!own});$('aiSetF').querySelector('[type=submit]').disabled=!own;
+}
+function aiSay(t,ok){var m=$('aiSetM');m.style.color=ok?'var(--ok)':'var(--bad)';m.textContent=t}
+async function aiCheck(){
+  aiSay('연결을 확인하는 중입니다.',1);$('aiChk').disabled=true;
+  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({action:'check'})}),j=await r.json();
+    await loadAi();aiSay(j.message||j.error||'확인하지 못했습니다.',!!j.ok)}
+  catch(e){aiSay('연결을 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
+  $('aiChk').disabled=false}
+$('aiChk').onclick=aiCheck;
+$('aiKeyF').onsubmit=async function(e){e.preventDefault();var k=$('aiKey').value.trim();if(!k){aiSay('API 키를 붙여 넣어 주세요.');return}
+  $('aiKeyS').disabled=true;var r=await sb.rpc('ai_set_key',{p_key:k});$('aiKey').value='';k=null;$('aiKeyS').disabled=false;
+  if(r.error){aiSay(r.error.code==='P0001'?r.error.message:'키를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');return}await loadAi();aiCheck()};
+$('aiKeyD').onclick=async function(){if(!confirm('저장한 API 키를 지울까요? 지우면 AI 기능이 멈춥니다.'))return;var r=await sb.rpc('ai_clear_key');if(r.error){aiSay('지우지 못했습니다: '+r.error.message);return}await loadAi();aiSay('키를 지웠습니다. 콘솔에서도 쓰지 않는 키는 폐기해 주세요.',1)};
+$('aiSetF').onsubmit=async function(e){e.preventDefault();var i=$('aiWi').value.trim(),n=+$('aiLi').value;
+  if(i&&!/^wrkspc_[A-Za-z0-9]{4,60}$/.test(i)){aiSay('워크스페이스 ID는 wrkspc_ 로 시작합니다. 모르시면 비워 두셔도 됩니다.');return}
+  if(!(n>=1&&n<=5000)){aiSay('한 달 사용 한도는 1건에서 5,000건 사이로 적어 주세요.');return}
+  var r=await sb.rpc('ai_save_settings',{p_workspace_name:$('aiWn').value,p_workspace_id:i,p_model:$('aiMo').value,p_enabled:$('aiEn').checked,p_limit:n});
+  if(r.error){aiSay('저장하지 못했습니다: '+r.error.message);return}await loadAi();aiSay('설정을 저장했습니다.',1)};
+
+var AI_TAG=null,AI_SRC=null;
+$('aiGen').onclick=async function(){
+  var raw=$('aiRaw').value.trim(),msg=$('aiMsg');
+  if(raw.length<10){msg.textContent='원문을 붙여넣어 주세요 (10자 이상).';return}
+  msg.style.color='var(--ink-mute)';msg.textContent='AI가 초안을 작성하는 중… (수 초)';
+  $('aiGen').disabled=true;
+  try{
+    var s=await sb.auth.getSession();
+    var res=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',
+      headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},
+      body:JSON.stringify({raw:raw,category:$('aiCat').value})});
+    var j=await res.json();
+    if(!res.ok||j.error){msg.style.color='var(--bad)';msg.textContent=j.error||('오류 '+res.status);return}
+    msg.textContent='';
+    $('aiPrev').classList.remove('hide');
+    $('aiPcat').value=j.draft.category;
+    $('aiPtitle').value=j.draft.title;
+    $('aiPbody').value=j.draft.body;
+    $('aiPauthor').value=j.draft.author||'사무국';
+    AI_TAG=j.draft.author_tag;AI_SRC=j.draft.source;
+    $('aiPrev').scrollIntoView({behavior:'smooth'});
+  }catch(e){msg.style.color='var(--bad)';msg.textContent='호출 실패: '+e.message}
+  finally{$('aiGen').disabled=false}
+};
+$('aiPublish').onclick=async function(){
+  var pm=$('aiPubMsg');
+  var post={category:$('aiPcat').value,title:$('aiPtitle').value.trim(),body:$('aiPbody').value.trim()||null,
+            author:$('aiPauthor').value.trim()||'사무국',author_tag:AI_TAG,source:AI_SRC};
+  if(!post.title){pm.textContent='제목이 비어 있습니다.';return}
+  pm.style.color='var(--ink-mute)';pm.textContent='등록 중…';
+  var r=await sb.from('posts').insert(post);
+  if(r.error){pm.style.color='var(--bad)';pm.textContent='등록 실패: '+r.error.message;return}
+  pm.style.color='var(--ok)';pm.textContent='✅ 등록되었습니다 — 공지·동문소식 페이지에서 확인하세요.';
+  $('aiRaw').value='';
+};
+boot();
+})();
+</script>
+
+  </section>
+</div>
+
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjZmZmZmZmIi8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="부산대학교 기계동문회">
+        <b>부산대학교 기계동문회</b>
+        <p>기계동문회사무국 <span style="white-space:nowrap">051-510-1463</span><br>기계공학부사무실 <span style="white-space:nowrap">051-510-1420</span><br>이메일 minseokim@pusan.ac.kr (사무국)</p>
+        <a class="ft-univ" href="https://me.pusan.ac.kr" target="_blank" rel="noopener">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMTkzIiBoZWlnaHQ9IjE4OCIgdmlld0JveD0iMCAwIDE5MyAxODgiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtMjE0LDU1NC44ODk4KSIgZD0iTTIxNCAzNjYuODg5NzhINDA3VjU1NC44ODk4SDIxNFoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+CjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwXzEpIj4KPGcgaW5rc2NhcGU6Z3JvdXBtb2RlPSJsYXllciIgaW5rc2NhcGU6bGFiZWw9IkxheWVyIDEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwxLC0yMTQsNTU0Ljg4OTgpIiBkPSJNMzMyLjEzNjczLTQ4NS42NDU1QzMxNS40MzY1My00ODUuMTExMzQgMzEwLjE4OTQ2LTQ3NS4yMzYzNCAzMTAuMTg5NDYtNDc1LjIzNjM0IDMwNC44OTY0OS00ODUuNTc4MTQgMjg4LjgyMjI4LTQ4NS42MDE1NyAyODguODIyMjgtNDg1LjYwMTU3SDIyMC4wMDQ4OVYtMzgwLjMzNzlIMjg3LjM4NTc1QzI5Ni41ODIwNC0zODAuMzM3OSAyOTkuODM0OTctMzc1Ljk2Mzg4IDMwMC45MDcyNC0zNzIuODU0NUgzMTkuNTM2MTRDMzIyLjc2MTczLTM4MC43MzczIDMzMi4xNTA0LTM4MC4yODMyIDMzMi4xNTA0LTM4MC4yODMySDQwMC42NjMxVi00ODUuNjQ1NUgzMzIuMTM2NzNaTTM5MS45MTUwNS0zODkuMDE0NjYgMzMxLjE0MDY0LTM4OS4wMjkzQzMxMi4zNjEzNC0zODguODgxODUgMzEwLjAzNDE5LTM3Ni40MDQzIDMxMC4wMzQxOS0zNzYuNDA0MyAzMDYuMTc0OC0zOTAuNTQ5OCAyODguMDk3NjctMzg5LjAyOTMgMjg4LjA5NzY3LTM4OS4wMjkzSDIyOC43MDU1N1YtNDc2LjkwNDNIMjg1Ljk2NjhDMzA1LjAxNTY0LTQ3Ni41NDIgMzEwLjA4Mzk5LTQ2MS4zMzk4NSAzMTAuMDgzOTktNDYxLjMzOTg1IDMxNi4zMTM0OS00NzYuNzUgMzM2LTQ3Ni44ODk2NiAzMzYtNDc2Ljg4OTY2TDM5MS45MTUwNS00NzYuODk1NVYtMzg5LjAxNDY2WiIgZmlsbD0iIzAwYTY1MCIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwxLC0yMTQsNTU0Ljg4OTgpIiBkPSJNMzQ1Ljc5MTAzLTQ0NS4zNDY2OUgzNjEuNDE3Vi00MzYuNDM4NDlIMzQ1Ljc5MTAzVi00NDUuMzQ2NjlaTTMxOC4xODg0OS00MTkuNjc1NzlIMzAyLjU0MlYtNDI3LjY2NTA1SDMxOC4xODg0OVYtNDE5LjY3NTc5Wk0yNzQuOTYxOS00MTkuNjY1MDVIMjU5LjI4NjYzVi00MjcuNjU5MTlIMjc0Ljk2MTlWLTQxOS42NjUwNVpNMjc0Ljk1MTE4LTQzNi40MTc5OEgyNDkuODQ5MTJWLTQxMC45MTUwNS00MTAuOTA1MjhIMjg0LjQxMzFWLTQxMC45ODUzNkgyODQuMzc4OVYtNDI3LjY1OTE5SDI5My4xMjY5NlYtNDEwLjkwNTI4SDMyNy42MDA2Vi00MjcuNjU5MTlIMzM2LjMyODE0Vi00MTAuOTM0NThIMzcwLjgzNzlWLTQxOS43NDkwM0gzNDUuNzkxMDNWLTQyNy42Njk5M0gzNzAuODQ3NjdWLTQ1NC4xMDQ1SDMzNi4zMjgxNFYtNDM2LjQ0ODI1SDMyNy42MDA2Vi00NTQuMTA0NUgzMTguMTQyNTlWLTQzNi40NTMxNEgzMDIuNTE4NTZWLTQ1NC4xMDQ1SDI5My4xMTMyOVYtNDM2LjQ0ODI1SDI4NC40MDgyVi00NTQuMTA0NUgyNDkuODQyMjlWLTQ0NS4zMjYxOEwyNzQuOTUxMTgtNDQ1LjMyMTNWLTQzNi40MTc5OFoiIGZpbGw9IiMwMGE2NTAiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwtMjE0LDU1NC44ODk4KSIgZD0iTTMwNS4xMjU5OS01MzQuMzU1IDMxMy40NzQ2LTUzNy4xNTk2OUgzMDUuMTI1OTlWLTUzNC4zNTVaIiBmaWxsPSIjMDA1YWFhIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLDEsLTIxNCw1NTQuODg5OCkiIGQ9Ik0zOTEuOTE1MDUtNTAzLjQ5MTJDMzYwLjYzMDg3LTUwMy40OTEyIDM1OS4zODM4LTUwMy40OTEyIDMzNi40OTMxNy01MDMuNDkxMiAzMjEuNzM5MjctNTAzLjQ5MTIgMzE0LjgzMjA0LTUwMi40OTIyIDMxMC4xMzg2OC00OTcuMzU4NCAzMDUuMDc1Mi01MDIuMjk0NDQgMzAxLjEzMjgtNTAzLjQ3NDEzIDI4Ni4zNjgxNy01MDMuNDc0MTMgMjczLjg2MjMtNTAzLjQ3NDEzIDIzOS4xMTk2My01MDMuNDc0MTMgMjI4LjcyMjY2LTUwMy40NzQxM1YtNTMzLjUyMUgyNDYuODMzMDFDMjQ4LjYyNjk2LTUzMy41NTY2NyAyNTAuMTMxODQtNTMzLjEyNzQ3IDI1MS4xMDM1Mi01MzIuNjA2OTYgMjUxLjgyNjY2LTUzMi4yMTM4OSAyNTMuMTM1NzQtNTMxLjMxMDA4IDI1NC4wODM1LTUyOS45OTQxNyAyNTUuMjg3MTEtNTI4LjMxNDQ4IDI2Ni4wMzgxLTUxMi40MTMxIDI2Ni4wMzgxLTUxMi40MTMxSDI5Ni45ODI0M0MyOTYuOTgyNDMtNTEyLjQxMzEgMjk5Ljg3NS01MTguNDU4NSAzMDEuNjUyMzUtNTIyLjY0MDE2IDMwMy40NTMxNC01MjYuODgzMyAzMDIuODMzLTUyOS44NDQ3IDI5OC45OTcwOC01MzAuMTQ5NCAyOTUuNzY4NTYtNTMwLjQwMDkgMjkzLjczNjM0LTUyOS42MjE2IDI5My4zODU3NS01MjguMjc4OEwyOTIuMDE4NTYtNTMzLjAxMTdDMjkxLjIwNzA0LTUzNS40MjM4IDI5MS43ODQxOS01MzcuMTYzMSAyOTUuMDk1Ny01MzcuMTYzMUgzMDUuMTI1OTlDMzA1LjEyNTk5LTUzNy4wNzQ3IDMwNS4zMjgxNC01NDAuNDQ3NzggMzEwLjg0NzY3LTU0MC40NDc3OEgzMjcuMzc1OTlMMzIyLjcxNzc4LTUzNi4xMDk0Vi01MTIuNDI2NzhIMzU0LjgxODM3QzM1NC44MTgzNy01MTIuNDI2NzggMzY1LjAyNTQtNTI4LjMxNDQ4IDM2Ni4yMzkyNy01MjkuOTk0MTcgMzY3LjE3MTg5LTUzMS4zMTAwOCAzNjguNDY5NzQtNTMyLjIxMzg5IDM2OS4yMTc3OC01MzIuNjA2OTYgMzcwLjE2ODk2LTUzMy4xMjc0NyAzNzEuNjc4Ny01MzMuNTY0OTcgMzczLjQ1ODk5LTUzMy42MDA2TDM5MS45MTUwNS01MzMuNTkzNzhWLTUwMy40OTEyWk0yODcuMDk2NjktNTIyLjI4MjdDMjkwLjE2MDE3LTUyNS41MjY4OCAyOTMuMzUzNTMtNTI1LjEyNjQ5IDI5My4zNTM1My01MjMuNzQ2NiAyOTMuMzUzNTMtNTIyLjM0Mzc4IDI5MS43NzkzLTUyMC42OTI5IDI5MS43NzkzLTUyMC42OTI5SDI3MS45Nzg1M0wyNjEuMTM0NzgtNTM2LjQ4MDQ5QzI1OC40MjM4NC01NDAuNTQyOTkgMjU0Ljk1ODUtNTQyLjI5Nzg4IDI0OS4yMTA5NC01NDIuMjk3ODggMjQzLjQzNjA0LTU0Mi4yOTc4OCAyMzIuNDk3NTYtNTQyLjI5Nzg4IDIyMC4wMzU2NS01NDIuMjk3ODhWLTQ5NC43ODAyOEMyMzcuNzczNDQtNDk0Ljc4NTE3IDI4MS40MTctNDk0LjgwOTU4IDI4Ni41MzAyOC00OTQuNzgwMjggMzA2LjE4OTQ2LTQ5NC41OTY2OSAzMTAuMDQ5OC00ODYuMTU0MyAzMTAuMDQ5OC00ODYuMTU0MyAzMTQuMTU4Mi00OTIuNzI0NiAzMjIuMDg3OS00OTQuNzQzMTcgMzM0LjMwOTU4LTQ5NC43NTk3OCAzNDAuMzgzOC00OTQuNzU5NzggMzgzLjE2Ny00OTQuNzU5NzggNDAwLjY0MjU5LTQ5NC43NTk3OEw0MDAuNjYzMS01NDIuMjk3ODhDMzg3Ljc2NTY0LTU0Mi4yOTc4OCAzNzYuODQxOC01NDIuMjk3ODggMzcxLjA3MjI4LTU0Mi4yOTc4OCAzNjUuMzU3NDMtNTQyLjI5Nzg4IDM2MS44OTA2NC01NDAuNTQyOTkgMzU5LjE5MjM5LTUzNi40ODA0OUgzNTkuMTczODRMMzQ4LjA4NjktNTIwLjY5MjlDMzQ4LjA4NjktNTIwLjY5MjkgMzM5LjI0MDI0LTUyMC42OTI5IDMzMS42NjAxNy01MjAuNjkyOVYtNTM0Ljc0ODA3TDM0Mi45MDQzLTU0NS44NDMyOSAzMzEuMjgzMi01NDUuODM2NCAzMzQuMjEwOTUtNTQ4LjQyNjc4SDMxMC42NzU3OUMzMDUuOTU1MDktNTQ4LjQyNjc4IDMwMi4yMTM4OC01NDYuNDc0NiAzMDAuODY2Mi01NDMuNzc2ODhIMjkyLjU5Mjc4QzI4NC45NTIxNi01NDMuNzc2ODggMjgyLjE3MDktNTM5LjQzMzYgMjgzLjcyODUzLTUzMy43NTM5TDI4Ny4wOTY2OS01MjIuMjgyN1oiIGZpbGw9IiMwMDVhYWEiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwtMjE0LDU1NC44ODk4KSIgZD0iTTI5Ni40NTgtNDAxLjU2OTM1QzI5Ny42NTA0LTQwMS45ODczIDI5OC42OTQzNS00MDIuODM1OTUgMjk5LjMxODM3LTQwMy44OTQ1NEgyOTkuMzU4NFYtMzk2LjM4NzdDMjk5LjM1ODQtMzk1LjYyMzA2IDI5OS4zMDM3LTM5NS4wMjQ0IDMwMC4wMTY2LTM5NC41NDg4NFYtMzk0LjUwNjg1SDI5Ny4yMjU2Vi0zOTQuNTQ4ODRDMjk4LjA1NTY3LTM5NC45NDUzIDI5OC0zOTUuNTc1MiAyOTgtMzk2LjM4NzdWLTQwMS41MzAyOEgyOTYuNDU4Vi00MDEuNTY5MzVaIiBmaWxsPSIjMDBhNjUwIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLDEsLTIxNCw1NTQuODg5OCkiIGQ9Ik0zMDMuMjgxMjYtMzk1LjA3MzI1QzMwNS40MTUwNS0zOTUuNTEyNyAzMDcuMzYyMy0zOTcuNDY0ODUgMzA3LjM2MjMtMzk5LjY5MjM5IDMwNy4zNjIzLTQwMS4wNDM5NiAzMDYuNjA4NC00MDIuNTM4MSAzMDUuMDcxMy00MDIuNTM4MSAzMDMuOTI3NzQtNDAyLjUzODEgMzAzLjEyNTk5LTQwMS42NDQ1NCAzMDMuMTI1OTktNDAwLjUzODEgMzAzLjEyNTk5LTM5OS4zMTM0OSAzMDMuOTI3NzQtMzk4LjM2MDM2IDMwNS4xNDY0OS0zOTguMzYwMzYgMzA1LjYzOTY2LTM5OC4zNjAzNiAzMDYuMTM4NjgtMzk4LjUwOTc4IDMwNi41NjkzNS0zOTguNzkzOTZMMzA1LjY1NzI0LTM5Ny42NjUwNUMzMDUuMzEzNDktMzk3LjU0NDkzIDMwNC45NDMzNy0zOTcuNDg1MzYgMzA0LjU3NjE4LTM5Ny40ODUzNiAzMDMuMDE1NjQtMzk3LjQ4NTM2IDMwMS43ODMyLTM5OC42Njc5OCAzMDEuNzgzMi00MDAuMjMyNDMgMzAxLjc4MzItNDAyLjE5NDM1IDMwMy4zNjIzLTQwMy40ODkyNyAzMDUuMjM4MjktNDAzLjQ4OTI3IDMwNy4zMjgxNC00MDMuNDg5MjcgMzA4LjcwMDItNDAxLjgzODg4IDMwOC43MDAyLTM5OS44MTY0IDMwOC43MDAyLTM5OC4zMTkzNSAzMDcuODk2NDktMzk2LjgyNjE4IDMwNi43MDUwOS0zOTUuODg0NzggMzA1LjQ5NTEzLTM5NC45MTg5NiAzMDQuMTM2NzMtMzk0LjQyOTcgMzAyLjYxOTE1LTM5NC4yMzkyN0wzMDMuMjgxMjYtMzk1LjA3MzI1WiIgZmlsbD0iIzAwYTY1MCIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwxLC0yMTQsNTU0Ljg4OTgpIiBkPSJNMzEzLjgzNjktMzk2LjMyMjI4Vi0zOTUuOTcxNjlDMzEzLjgzNjktMzk1LjI4ODEgMzEzLjkyODctMzk0LjgxNDQ2IDMxMy4xOTYzLTM5NC41NDg4NFYtMzk0LjUwNjg1SDMxNS43NzczNVYtMzk0LjU0ODg0QzMxNS4yMDcwNC0zOTQuODM4ODggMzE1LjE4NjUzLTM5NS40Njc3OCAzMTUuMTg2NTMtMzk2LjA1MDc5Vi0zOTYuMzIyMjhIMzE2LjIzNjM0TDMxNi44Nzk4OS0zOTcuOTIzODRDMzE2LjQxNTA1LTM5Ny41MzEyNiAzMTUuNzk1OS0zOTcuMzY3MiAzMTUuMTg2NTMtMzk3LjM2NzJWLTQwMy4yNzE0OUgzMTMuMzQ0NzRMMzA5LjE5NTMtMzk2LjMyMjI4SDMxMy44MzY5Wk0zMTMuODM2OS0zOTcuMzY3MkMzMTIuNjgwNjctMzk3LjM2NzIgMzExLjcyOTUtMzk3LjQzMDY3IDMxMS4wMDI5NC0zOTcuNDY0ODVMMzEzLjgzNjktNDAyLjI5Mjk4Vi0zOTcuMzY3MloiIGZpbGw9IiMwMGE2NTAiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsMSwtMjE0LDU1NC44ODk4KSIgZD0iTTMyMy4yNzU0LTQwMi42ODI2M0MzMjIuMzcwMTMtNDAyLjU0ODg0IDMyMS4zMTM0OS00MDEuODczMDYgMzIwLjY0ODQ1LTQwMS4yNTk3OCAzMTkuNzQ2MS00MDAuNDExMTQgMzE5LjIxMTktMzk5LjI4NzEgMzE5LjIxMTktMzk4LjAyNDQgMzE5LjIxMTktMzk2LjY1NjI2IDMxOS45OTgwNi0zOTUuMTczODQgMzIxLjU1ODYtMzk1LjE3Mzg0IDMyMi43MjI2Ny0zOTUuMTczODQgMzIzLjQxNTA1LTM5Ni4wNzQyMyAzMjMuNDE1MDUtMzk3LjIwMTE4IDMyMy40MTUwNS0zOTguNTMzMiAzMjIuNzA4OTktMzk5LjQxODk2IDMyMS4zNTQ1LTM5OS40MTg5NiAzMjAuODM5ODUtMzk5LjQxODk2IDMyMC4zNDg2NC0zOTkuMjU4OCAzMTkuODg1NzUtMzk4Ljk3MDdMMzIwLjcyOTUtNDAwLjA2MzQ5QzMyMS4wOTM3Ni00MDAuMjMyNDMgMzIxLjQ5NDE1LTQwMC4zMjIyOCAzMjEuOTEyMS00MDAuMzIyMjggMzIzLjU3NTItNDAwLjMyMjI4IDMyNC43NzE0OS0zOTkuMTczODQgMzI0Ljc3MTQ5LTM5Ny40OTUxMyAzMjQuNzcxNDktMzk1LjYxMTM0IDMyMy4yNjU2NC0zOTQuMjkwMDUgMzIxLjQxMDE3LTM5NC4yOTAwNSAzMTkuMzE3MzktMzk0LjI5MDA1IDMxNy44NjMyOS0zOTUuOTcxNjkgMzE3Ljg2MzI5LTM5OC4wMTI3IDMxNy44NjMyOS00MDEuMTkwNDQgMzIxLjA0NDkzLTQwMy4yNjM2OCAzMjMuOTExMTQtNDAzLjUxNjZMMzIzLjI3NTQtNDAyLjY4MjYzWiIgZmlsbD0iIzAwYTY1MCIvPgo8L2c+CjwvZz4KPC9zdmc+Cg==" alt="부산대학교 심벌"><span>부산대학교 기계공학부</span>
+        </a>
+      </div>
+      <div>
+        <h6>동문회</h6>
+        <ul>
+          <li><a href="about.html">동문회 소개</a></li>
+          <li><a href="news.html">공지·동문소식</a></li>
+          <li><a href="newsletter.html">뉴스레터</a></li>
+          <li><a href="events.html">행사·갤러리</a></li>
+          <li><a href="seminar.html">기술·산업 세미나</a></li>
+          <li><a href="together.html">참여하기</a></li>
+          <li><a href="http://loveme.pusan.ac.kr" target="_blank" rel="noopener">기존 사이트·자료실</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>후원과 기업</h6>
+        <ul>
+          <li><a href="support.html">장학·후원</a></li>
+          <li><a href="hall.html">명예의 전당</a></li>
+          <li><a href="goods.html">동문회 굿즈</a></li>
+          <li><a href="fee.html">회비 안내</a></li>
+          <li><a href="company.html">동문 기업</a></li>
+        </ul>
+      </div>
+      <div>
+        <h6>회원 서비스</h6>
+        <ul>
+          <li><a href="login.html">로그인</a></li>
+          <li class="if-out"><a href="join.html">회원가입</a></li>
+          <li><a href="members.html">회원 마당 (회원 전용)</a></li>
+          <li><a href="mech.html">기계관 (회원 전용)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-low">
+      <div class="legal">
+        <a href="map.html">홈페이지 한눈에 보기</a>
+        <a class="priv" href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+        <a href="privacy.html#email">이메일무단수집거부</a>
+      </div>
+      <span class="mk">홈페이지 구축 후원 <a href="https://misols.com" target="_blank" rel="noopener">마이솔스㈜</a></span>
+      <span>© 2026 Pusan National University Mechanical Engineering Alumni Association.</span>
+    </div>
+  </div>
+</footer>
+<script>
+function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
+function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){toggleDrawer(false);}});
+function showPane(id,btn){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
+  document.querySelectorAll('.subtabs a').forEach(function(t){t.classList.remove('on')});
+  var el=document.getElementById(id); if(el)el.classList.add('on');
+  if(btn)btn.classList.add('on');
+  history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0});
+}
+(function(){
+  var h=location.hash.replace('#','');
+  if(h && document.getElementById(h) && document.getElementById(h).classList.contains('pane')){
+    document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on')});
+    document.getElementById(h).classList.add('on');
+    document.querySelectorAll('.subtabs a').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-pane')===h)});
+  }
+})();
+function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,10);var on=b.classList.toggle('liked');n.textContent=on?v+1:v-1;b.firstChild.textContent=(on?'♥ ':'♡ ');}
+
+</script>
+<script src="assets/member.js" defer></script>
+</body>
+</html>

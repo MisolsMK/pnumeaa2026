@@ -18,6 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/site.css">
+<script src="assets/head.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -359,9 +360,8 @@ footer a:hover{color:#fff}
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span>
-    <a href="join.html">회원가입</a><span class="dot"></span>
-    <a href="#footer">문의하기</a>
+    <span class="if-out"><a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span><a href="join.html">회원가입</a><span class="dot"></span><a href="#footer">문의하기</a></span>
+    <span class="if-in"><a class="ulg" href="login.html">마이페이지</a><span class="dot ulg"></span><a class="if-adm" href="admin.html">관리자 페이지</a><span class="dot if-adm"></span><a href="index.html" data-out>로그아웃</a></span>
   </div>
 </div>
 <header>
@@ -402,7 +402,9 @@ footer a:hover{color:#fff}
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
     <div class="auth">
       <button class="btn btn-line" onclick="toggleDrawer(false);openLogin(event)">로그인</button>
-      <a class="btn btn-brass" href="join.html">회원가입</a>
+      <a class="btn btn-brass if-out" href="join.html">회원가입</a>
+      <a class="btn btn-brass if-adm" href="admin.html">관리자 페이지</a>
+      <a class="btn btn-line if-in" href="index.html" data-out>로그아웃</a>
     </div>
   </div>
 </div>
@@ -410,9 +412,9 @@ footer a:hover{color:#fff}
 <section class="phero">
   <img class="mark-bg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4bWxuczppbmtzY2FwZT0iaHR0cDovL3d3dy5pbmtzY2FwZS5vcmcvbmFtZXNwYWNlcy9pbmtzY2FwZSIgdmVyc2lvbj0iMS4xIiB3aWR0aD0iMjYxIiBoZWlnaHQ9IjEzNSIgdmlld0JveD0iMCAwIDI2MSAxMzUiPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwXzEiPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwtNTUyLDQ2NykiIGQ9Ik01NTIgMzMySDgxM1Y0NjdINTUyWiIgY2xpcC1ydWxlPSJldmVub2RkIi8+CjwvY2xpcFBhdGg+CjxjbGlwUGF0aCBpZD0iY2xpcF8yIj4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsLTU1Miw0NjcpIiBkPSJNMCA3NjhIMTM2NlYwSDBaIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXBfMSkiPgo8ZyBpbmtzY2FwZTpncm91cG1vZGU9ImxheWVyIiBpbmtzY2FwZTpsYWJlbD0iJiN4QjgwODsmI3hDNzc0OyYjeEM1QjQ7IDEiPgo8ZyBjbGlwLXBhdGg9InVybCgjY2xpcF8yKSI+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMS42MjI5ODksMTI5LjY2MTEpIiBkPSJNMCAwVjMuNzc4SC0xLjA2MkwtLjQ4IDQuOUgxLjIyOVYwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjcuODcwMTIsMTI3LjE1NjMxKSIgZD0iTTAgMEMuMjMxIDAgLjQxNCAuMDY2IC41NDcgLjIwMiAuNjgxIC4zMzggLjc0NyAuNTIxIC43NDcgLjc1NyAuNzQ3IC45OTEgLjY4IDEuMTc2IC41NDYgMS4zMTIgLjQxMSAxLjQ0OSAuMjI5IDEuNTE3IDAgMS41MTctLjIyOSAxLjUxNy0uNDEyIDEuNDQ5LS41NDYgMS4zMTItLjY4IDEuMTc2LS43NDcgLjk5MS0uNzQ3IC43NTctLjc0NyAuNTIxLS42OCAuMzM4LS41NDYgLjIwMi0uNDEyIC4wNjYtLjIyOSAwIDAgME0uMDYxLS43OTJDLS4wMTYtLjgxMy0uMDk4LS44MzItLjE4NS0uODQ2LS4yNzEtLjg1OC0uMzYxLS44NjYtLjQ1Ni0uODY2LS44NzUtLjg2Ni0xLjIyMy0uNzE5LTEuNDk3LS40MjUtMS43NzItLjEzMS0xLjkwOSAuMjQxLTEuOTA5IC42OTEtMS45MDkgMS4yNC0xLjczOCAxLjY3OC0xLjM5NiAyLjAwNy0xLjA1NCAyLjMzNi0uNTk1IDIuNS0uMDIxIDIuNSAuNTU0IDIuNSAxLjAxMSAyLjMzOCAxLjM0OSAyLjAxNCAxLjY4NyAxLjY4OCAxLjg1NSAxLjI1MyAxLjg1NSAuNzA1IDEuODU1IC40MTIgMS43OSAuMTA0IDEuNjU5LS4yMjIgMS41MjgtLjU0OCAxLjI5OS0uOTYxIC45Ny0xLjQ2MUwuMjg0LTIuNTA1SC0xLjA5MloiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTM1LjA3ODEzLDEyNC43NjA3MSkiIGQ9Ik0wIDBWLTEuMDExSC0xLjg3NkwtMS45NzQtMS42NDZDLTEuODcyLTEuNjI0LTEuNzcxLTEuNjA2LTEuNjY4LTEuNTk2LTEuNTY1LTEuNTg0LTEuNDY1LTEuNTc4LTEuMzY1LTEuNTc4LS44NjMtMS41NzgtLjQ2Ny0xLjcyOS0uMTc2LTIuMDI5IC4xMTUtMi4zMyAuMjYtMi43MzggLjI2LTMuMjU0IC4yNi0zLjgwNCAuMDc5LTQuMjM3LS4yODItNC41NTYtLjY0NC00Ljg3NC0xLjEzOS01LjAzMi0xLjc2OC01LjAzMi0yLjA2Ny01LjAzMi0yLjM0Ny00Ljk5OS0yLjYwNS00LjkzMS0yLjg2NS00Ljg2My0zLjA5My00Ljc2Ni0zLjI4OC00LjYzN0wtMy4yLTMuNDQtMy4wOTYtMy40NjFDLTIuOTc0LTMuNjQzLTIuODEyLTMuNzg3LTIuNjA5LTMuODkyLTIuNDA2LTMuOTk2LTIuMTg4LTQuMDQ5LTEuOTUzLTQuMDQ5LTEuNjQxLTQuMDQ5LTEuMzk4LTMuOTc1LTEuMjI3LTMuODI0LTEuMDU2LTMuNjc1LS45Ny0zLjQ2My0uOTctMy4xOS0uOTctMi45MjktMS4wNjItMi43MTUtMS4yNDctMi41NDktMS40MzItMi4zODItMS42NzItMi4yOTktMS45NjctMi4yOTktMi4xNjUtMi4yOTktMi4zNDUtMi4zMzItMi41MDQtMi4zOTgtMi42NjQtMi40NjUtMi44MDktMi41NjUtMi45MzctMi43TC0zLjEwMy0yLjYwMy0yLjY5MyAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzcuMzc1LDEyOC4wMjI0OSkiIGQ9Ik0wIDBIMS4yNTRWLS4wOEMxLjI1NC0uMjk3IDEuMzA0LS40NjEgMS40MDUtLjU3MiAxLjUwNy0uNjg0IDEuNjU3LS43MzkgMS44NTUtLjczOSAyLjA2My0uNzM5IDIuMjIxLS42ODcgMi4zMzItLjU3OSAyLjQ0Mi0uNDcyIDIuNDk3LS4zMTcgMi40OTctLjExNCAyLjQ5NyAuMTEyIDIuNDM4IC4yOCAyLjMxOSAuMzg3IDIuMjAxIC40OTQgMi4wMTYgLjU0OCAxLjc2NCAuNTQ4IDEuNzI0IC41NDggMS42OTIgLjU0NyAxLjY3MSAuNTQ2IDEuNjQ5IC41NDUgMS42MyAuNTQ1IDEuNjExIC41NDVWMS4zMzlIMS42ODNDMS45MSAxLjMzOSAyLjA4NSAxLjM4OCAyLjIwNiAxLjQ4NyAyLjMyOCAxLjU4NyAyLjM4OSAxLjczIDIuMzg5IDEuOTIgMi4zODkgMi4wNyAyLjMzOCAyLjE5NCAyLjIzNSAyLjI4OCAyLjEzMyAyLjM4MyAyLjAwMiAyLjQzIDEuODQyIDIuNDMgMS42NyAyLjQzIDEuNTM3IDIuMzg0IDEuNDQyIDIuMjkxIDEuMzQ4IDIuMTk5IDEuMjk5IDIuMDY5IDEuMjk0IDEuODk5SC4wOThDLjEwNiAyLjM2MSAuMjY5IDIuNzIxIC41ODMgMi45NzYgLjg5NiAzLjIzMiAxLjMzNyAzLjM1OSAxLjkwMiAzLjM1OSAyLjQwNyAzLjM1OSAyLjgwNCAzLjI0NSAzLjA5NCAzLjAxNyAzLjM4MyAyLjc4OCAzLjUyOCAyLjQ3OCAzLjUyOCAyLjA4NiAzLjUyOCAxLjgzNiAzLjQ2MSAxLjYyMyAzLjMyOCAxLjQ0OSAzLjE5NSAxLjI3NCAzLjAwMiAxLjE0NiAyLjc0NyAxLjA2OCAzLjA1NiAxLjAxMiAzLjI5NiAuODc4IDMuNDY3IC42NjUgMy42MzkgLjQ1MiAzLjcyNCAuMTggMy43MjQtLjE1MSAzLjcyNC0uNjMxIDMuNTU0LTEuMDIxIDMuMjEyLTEuMzIxIDIuODctMS42MjEgMi40MjUtMS43NzEgMS44NzUtMS43NzEgMS4yOTktMS43NzEgLjg0Mi0xLjYxNiAuNTA1LTEuMzA2IC4xNjgtLjk5NiAwLS41NzYgMC0uMDQ3WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMzIuMjI0NjEsMjcuNjY0NjEyKSIgZD0iTTAgMEgtMy4wMDRMLTMuNjk5IDIyLjI1N0guNjk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNDIuMDIxNDksMjguNzg0MjEpIiBkPSJNMCAwLTIuOTUzIC41MjIgLjIyMiAyMi41NjIgNC41NTUgMjEuNzk4WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNTEuNDc1NTksMzEuNTg4ODk4KSIgZD0iTTAgMC0yLjgxNyAxLjAyNCA0LjE0MiAyMi4xODMgOC4yNzEgMjAuNjc1WiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuMzAzNzEsMzUuOTkxNykiIGQ9Ik0wIDAtMi42IDEuNSA3LjkyNCAyMS4xMjUgMTEuNzMzIDE4LjkyNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTY4LjIyNzQ4LDQxLjg2MDgxKSIgZD0iTTAgMC0yLjI5OCAxLjkyNyAxMS40NzYgMTkuNDI2IDE0Ljg0MyAxNi42MDNaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE3NS4wMTM2Nyw0OS4wMTcwOSkiIGQ9Ik0wIDAtMS45MjggMi4yOTcgMTQuNjcyIDE3LjEzOSAxNy41MDIgMTMuNzdaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDEyMi4zODE3NzgsMjguMjYyMjA3KSIgZD0iTTAgMC0yLjk1OS0uNTIyLTcuNTExIDIxLjI3Ni0zLjE3OCAyMi4wNFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTEyLjc4OTEyLDMwLjU2NDUxNSkiIGQ9Ik0wIDAtMi44MTYtMS4wMjQtMTEuMDkgMTkuNjUxLTYuOTU2IDIxLjE1OFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTAzLjc0MjE5LDM0LjQ5MTcpIiBkPSJNMCAwLTIuNTk2LTEuNS0xNC4zMzMgMTcuNDI0LTEwLjUyNCAxOS42MjVaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDk1LjUxNTYyOCwzOS45MzQxMTQpIiBkPSJNMCAwLTIuMjk4LTEuOTI3LTE3LjE0IDE0LjY3Ni0xMy43NyAxNy40OTlaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDg4LjM2MDQxLDQ2LjcyMDIxNikiIGQ9Ik0wIDAtMS45MjctMi4yOTctMTkuNDMgMTEuNDczLTE2LjYwMiAxNC44NDJaIiBmaWxsPSIjZmZmZmZmIi8+CjxwYXRoIHRyYW5zZm9ybT0ibWF0cml4KDEsMCwwLC0xLDE4OS41OTc3Miw1Mi4zNTY5MDQpIiBkPSJNMCAwIDEwLjQ4NiA1LjYzNyA4LjI4NSA5LjQ0NC02Ljk0OSAwWiIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSw3MS44NDg1Nyw1Mi4zNTY5MDQpIiBkPSJNMCAwLTEwLjQ4IDUuNjM3LTguMjg0IDkuNDQ0IDYuOTUgMFoiIGZpbGw9IiNmZmZmZmYiLz4KPHBhdGggdHJhbnNmb3JtPSJtYXRyaXgoMSwwLDAsLTEsMTcwLjI3MzM4LDg3LjIxNDgxKSIgZD0iTTAgMEg0MC40NDZDNTMuOTI5IDAgNjAuNjcgNS4yNDEgNjguMzggMTIuNzkySDI1LjQ5MkMxMC4zMzQgMTIuNzkyIDQuNDc5IDcuMTYzIDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxNjAuODQ4NTcsMTA0LjEwMjUxKSIgZD0iTTAgMEgzMC44MDRDNDggMCA1My4zODMgNS42MiA2MS4wMiAxMi43MzhIMTguNTEyQzcuMTQ1IDEyLjczOCA0LjQzIDcuMTA0IDAgMCIgZmlsbD0iI2ZmZmZmZiIvPgo8cGF0aCB0cmFuc2Zvcm09Im1hdHJpeCgxLDAsMCwtMSwxMjUuMzc1LDg2LjYzMjgxKSIgZD0iTTAgMC0xLjA4MSAxLjU4NEgzLjQ5NVpNNTkuNTk1IDI5Ljg4NkM0MS4xMTQgMjkuODg2IDM3LjI3MSAxOC40MDUgMzQuMDY3IDEyLjQzMSAzMC44NjEgNi40NTcgMjQuOTA1LTUuODY5IDE3LjcxOS0xNy43OTIgMTcuMzQ3LTE4LjQwOCAxNi45NTctMTguOTgyIDE2LjU1NS0xOS41M0wxMy44MTMgMS4xNDMgMTguNjM0IDUuMDNIOS43MDVWNS4wMTJDOS42MjEgNS4wMTggOS41MzkgNS4wMzcgOS40NTUgNS4wMzdIMS4xNTNDLS43NDIgNS4wMzctMi41MjQgMy42MDMtMy4wNjMgMS43NjJILTQuMTc3Qy01LjM0OSAxLjc2Mi05LjQ5MyAxLjc1OS05LjIzNi00LjIxNS05LjIzNi00LjIxNS03LjkwNi0yLjcxNC02LjUyNC0yLjcxNEgtMy43MTVMLTUuOTQzLTE5LjUwMkMtNi4zMzgtMTguOTY1LTYuNzIyLTE4LjQwMS03LjA4NS0xNy43OTItMTQuMjcxLTUuODY5LTIwLjIyOSA2LjQ1Ny0yMy40MzQgMTIuNDMxLTI2LjY0IDE4LjQwNS0zMS4xNzYgMjkuODg2LTQ4LjM4NiAyOS44ODZILTY1LjE4OEwtNDUuMjUyLS42NTUtNjIuNDEzIDE1LjkyNkMtNzEuNDE2IDI0Ljk3Ny04Mi43ODYgMjkuODg2LTk0LjgzIDI5Ljg4NkgtMTIwLjE2M0MtMTIwLjI1NyAyOS44ODMtODUuNTM4LTUuMDc0LTg1LjUzOC01LjA3NC03NC4xMDctMTYuNTY0LTY2LjI5Mi0xNy40NjItNTQuMDQxLTE3LjQ2Mi01NC4wNDEtMTcuNDYyLTg3LjIyOSAxNS44NDctODcuNzkxIDE2LjM1Ny04NC41ODMgMTYuMzU3LTgwLjUwNCAxNi40NzYtNzQuOTI5IDExLjg1NEwtNTYuOTA2LTUuMDhDLTQ1LjUyOC0xNi41Mi0zMS4xNTMtMTcuNDctMjQuODczLTE3LjQ3TC00My4xMjEgMTUuMjYzQy00MC41MSAxNC42NDYtMzQuNjE1IDEyLjU0OC0yOS45NiA1LjEyMi0yNC44LTMuMTEtMTQuMzU1LTIwLjU0Ni0xMy44NTQtMjEuMjY4LTkuODY5LTI3Ljg4NS0yLjc4My0zMi4yOSA1LjI5Ny0zMi4yOSAxMy4xODMtMzIuMjkgMjAuMTItMjguMDkzIDI0LjE1Ny0yMS43MzUgMjQuNzc3LTIwLjg4MiAzNS45OTMtMi4xMDMgNDAuODcgNS42MzQgNDguMTQ1IDE3LjE3NSA1OS44MTMgMTYuMzY3IDY1Ljk5NiAxNi4zNjdIMTAxLjVDMTE5LjM5OSAxNi4zNjcgMTMwLjc1NCAyOS44ODYgMTMwLjc1NCAyOS44ODZaIiBmaWxsPSIjZmZmZmZmIi8+CjwvZz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="">
   <div class="wrap">
-    <div class="crumb">홈 / <b>로그인 · 마이페이지</b></div>
-    <h1>로그인 · 마이페이지</h1>
-    <p class="pd">쓰시던 계정으로 로그인하시면 됩니다. 회원 화면은 운영자 승인을 받은 뒤에 열립니다.</p>
+    <div class="crumb">홈 / <b class="if-out">로그인</b><b class="if-in">마이페이지</b></div>
+    <h1><span class="if-out">로그인</span><span class="if-in">마이페이지</span></h1>
+    <p class="pd"><span class="if-out">쓰시던 계정으로 로그인하시면 됩니다. 회원 화면은 운영자 승인을 받은 뒤에 열립니다.</span><span class="if-in">내 정보와 행사 신청, 회비를 한곳에서 봅니다.</span></p>
     <div style="height:24px"></div>
   </div>
 </section>
@@ -420,7 +422,7 @@ footer a:hover{color:#fff}
   <section class="pane on" id="main">
 
 <style>
-.auth-wrap{max-width:560px;margin:0 auto;padding:10px 0 30px}
+.auth-wrap{padding:10px 0 30px}#authGuest,#authProfile{max-width:560px;margin-left:auto;margin-right:auto}
 .auth-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 28px;box-shadow:0 10px 40px rgba(11,31,51,.07);margin-bottom:18px}
 .auth-card h3{font-family:var(--serif);font-size:19px;color:var(--navy-900);margin:0 0 8px}
 .auth-card p.desc{font-size:14px;color:var(--ink-soft);line-height:1.7;margin:0 0 16px}
@@ -447,16 +449,14 @@ footer a:hover{color:#fff}
 .me-rows{border-top:1px solid var(--line);margin-top:14px}
 .me-rows .r{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:14px}
 .me-rows .r b{color:var(--ink-mute);font-weight:600;flex:none}
-.adm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
-.adm-row .who b{font-size:15px}
-.adm-row .who span{color:var(--ink-mute);font-size:13px;margin-left:8px}
-.adm-row .acts{display:flex;gap:6px}
-.adm-row .acts button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit}
-.adm-row .acts .ok{background:var(--navy-900);color:#fff;border-color:var(--navy-900)}
-.adm-row .acts .no{color:var(--bad)}
-.adm-row .mi{border:1px solid var(--pnu);background:#fff;color:var(--pnu);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}.adm-row .mi[aria-expanded=true]{background:var(--pnu);color:#fff}
-.mib{background:var(--paper);border-radius:0 0 12px 12px;padding:18px 18px 8px;margin-bottom:14px}.mib h4{font-size:14px;color:var(--navy-900);margin:18px 0 0}.mib .me-rows{margin-top:8px}.mib .me-rows .r span{text-align:right;overflow-wrap:anywhere;white-space:pre-line;min-width:0}.mib .me-ph{margin-top:0}
-.mis{display:flex;gap:10px;align-items:center;margin:8px 0 6px}.mis input{flex:1;min-width:0;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px}.mis span{font-size:13px;color:var(--ink-mute);flex:none}
+.mypg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}.mypg h3{margin-bottom:12px}.mypg.hide{display:none}
+.my-id{position:sticky;top:96px;text-align:center}.my-id .me-ph,.me-in{width:112px;height:112px;margin:2px auto 14px}.me-in{display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--navy-800);color:#fff;font-family:var(--serif);font-size:42px}
+.my-id h3{font-size:23px;margin:0}.my-id .ms{font-size:14.5px;color:var(--ink-soft)}.my-id .mj{font-size:14.5px;color:var(--ink);margin-top:2px}.my-id #meStatus{margin:12px 0 18px}.my-id .btn{display:flex;width:100%;box-sizing:border-box;margin-top:8px}.lo{background:none;border:0;color:var(--ink-mute);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:12px 8px 0}
+.my-go{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.my-go a{border:1px solid var(--line);border-radius:12px;padding:16px;font-weight:700;color:var(--navy-900);font-size:15.5px}.my-go a:hover{border-color:var(--pnu)}.my-go small{display:block;font-weight:400;font-size:13px;color:var(--ink-mute);margin-top:4px;line-height:1.5}
+.mypg .me-rows{margin-top:0}.mypg .me-rows .r{justify-content:flex-start;font-size:15px}.mypg .me-rows .r b{width:132px}.mypg .me-rows .r span{white-space:pre-line;overflow-wrap:anywhere;min-width:0}.mn{font-size:13.5px;color:var(--ink-mute);margin-top:12px}.mn:empty{display:none}
+.my-d{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;background:var(--paper);border-radius:12px;padding:16px 18px;margin-top:18px}.my-d b{display:block;font-size:15px;color:var(--navy-900)}.my-d span{font-size:14px;color:var(--ink-soft);line-height:1.6}.my-d .btn{flex:none}
+#myBox h4{margin-top:0}.fg{font-size:15px;color:var(--navy-900);border-top:1px solid var(--line);padding-top:20px;margin:24px 0 14px}
+@media(max-width:980px){.my-go{grid-template-columns:1fr 1fr}}@media(max-width:820px){.mypg{grid-template-columns:minmax(0,1fr);gap:0}.my-id{position:static}}@media(max-width:560px){.my-d{flex-direction:column;align-items:flex-start}.mypg .me-rows .r b{width:98px}}
 .auth-msg{font-size:13.5px;margin-top:10px;color:var(--bad);min-height:18px}
 .logout-line{text-align:center;margin-top:6px}
 .logout-line button{background:none;border:0;color:var(--ink-mute);font-size:13px;cursor:pointer;text-decoration:underline;font-family:inherit}
@@ -496,7 +496,7 @@ footer a:hover{color:#fff}
   <!-- 추가정보 입력 -->
   <div id="authProfile" class="auth-card hide">
     <h3>회원 정보 입력</h3>
-    <p class="desc">동문 확인을 위해 아래 정보를 입력해 주세요. 운영자 승인 후 회원 전용 서비스를 이용하실 수 있습니다.</p>
+    <p class="desc" id="pfD">동문 확인을 위해 아래 정보를 입력해 주세요. 운영자 승인 후 회원 전용 서비스를 이용하실 수 있습니다.</p>
     <div class="pht"><canvas id="phV" width="480" height="480" role="img" aria-label="내 사진 미리보기"></canvas>
       <div style="flex:1;min-width:0"><div class="r1"><label><input type="file" id="phF" accept="image/*"><span class="btn btn-line btn-sm">사진 고르기</span></label><button type="button" class="x" id="phX" hidden>사진 지우기</button></div>
       <div id="phZw" hidden><input type="range" id="phZ" min="1" max="3" step="0.01" value="1" aria-label="사진 크기"></div>
@@ -505,166 +505,56 @@ footer a:hover{color:#fff}
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
     <div class="fld"><label for="fCohort">학번 <small id="fCoS">(숫자만. 예: 99)</small></label><input id="fCohort" maxlength="20" placeholder="99" data-coh inputmode="numeric" autocomplete="off"></div>
+    <h4 class="fg">연락처</h4>
     <div class="fld"><label>연락처 <small>(선택, 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="fld"><label for="fEmail">연락 이메일 <small>(선택, 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
+    <h4 class="fg">하는 일</h4>
     <div class="fld"><label>현재 소속 <small>(선택, 회사·기관)</small></label><input id="fCompany" maxlength="60" placeholder="예: ㈜마이솔스"></div>
     <div class="fld"><label>직함 / 직책 <small>(선택)</small></label><input id="fTitle" maxlength="40" placeholder="예: 대표이사"></div>
     <div class="fld"><label>경력 소개 <small>(선택, 동문 명부에 함께 나옵니다)</small></label><textarea id="fCareer" maxlength="600" rows="4" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;resize:vertical" placeholder="예: 삼성전자 개발그룹장, 오스템임플란트 연구소장 역임"></textarea></div>
+    <h4 class="fg">링크</h4>
     <div class="fld"><label for="fHome">홈페이지 <small>(선택, 회사나 개인)</small></label><input id="fHome" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: www.pnu-me.org"></div>
     <div class="fld"><label for="fSns">SNS <small>(선택, 링크드인·페이스북·인스타그램)</small></label><input id="fSns" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: linkedin.com/in/이름"></div>
     <div class="fld"><label for="fEtc">그 밖의 링크 <small>(선택, 블로그·유튜브·회사 소개)</small></label><input id="fEtc" maxlength="300" inputmode="url" autocapitalize="none" placeholder="예: blog.naver.com/이름"></div>
+    <h4 class="fg">동문들이 찾기 쉽게</h4>
     <div class="fld"><label for="fRegion">지역 <small>(선택)</small></label><select id="fRegion" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>서울</option><option>경기·인천</option><option>부산</option><option>울산·경남</option><option>대구·경북</option><option>대전·충청</option><option>광주·전라</option><option>강원·제주</option><option>해외</option></select></div>
     <div class="fld"><label for="fField">분야 <small>(선택)</small></label><select id="fField" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>자동차·모빌리티</option><option>조선·해양</option><option>에너지·발전</option><option>기계·설비</option><option>로봇·자동화</option><option>반도체·전자</option><option>소재·부품</option><option>항공·우주·방산</option><option>의료기기·바이오</option><option>IT·AI</option><option>건설·플랜트</option><option>교육·연구</option><option>공공기관</option><option>금융·투자</option><option>특허·법률</option><option>경영·창업</option><option>기타</option></select></div>
     <div class="fld"><label for="fFunc">직무 <small>(선택)</small></label><select id="fFunc" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff"><option value="">고르지 않음</option><option>설계</option><option>생산·제조</option><option>품질</option><option>연구개발</option><option>영업·기술영업</option><option>구매·SCM</option><option>경영·기획</option><option>창업</option><option>교육·연구</option><option>재학 중</option><option>기타</option></select></div>
     <div class="fld"><label for="fOffer">도와드릴 수 있는 일 <small>(선택)</small></label><textarea id="fOffer" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 의료기기 인허가 상담, 후배 진로 상담"></textarea></div>
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
+    <h4 class="fg">동문 명부</h4>
     <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-soft);margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 회원에게 내 소개를 공개합니다. 성명, 학번, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
-    <div class="logout-line"><button id="btnLogout1">로그아웃</button></div>
+    <div class="logout-line"><button id="btnCancel" type="button" hidden>고치지 않고 돌아가기</button><button id="btnLogout1" type="button" data-out>로그아웃</button></div>
   </div>
 
-  <!-- 상태 표시 (마이페이지) -->
-  <div id="authStatus" class="auth-card hide">
-    <h3>마이페이지</h3>
-    <p id="statusLine" class="desc"></p>
-    <img class="me-ph hide" id="mePh" alt="내 사진">
-    <div class="me-rows">
-      <div class="r"><b>성명</b><span id="meName">—</span></div>
-      <div class="r"><b>구분</b><span id="meKind">—</span></div>
-      <div class="r"><b>학번</b><span id="meCohort">—</span></div>
-      <div class="r"><b>연락처</b><span id="mePhone">—</span></div>
-      <div class="r"><b>연락 이메일</b><span id="meEmail">—</span></div>
-      <div class="r"><b>현재 소속</b><span id="meCompany">—</span></div>
-      <div class="r"><b>직함</b><span id="meTitle">—</span></div>
-      <div class="r"><b>경력</b><span id="meCareer" style="white-space:pre-line">—</span></div>
-      <div class="r"><b>지역</b><span id="meRegion">—</span></div>
-      <div class="r"><b>분야</b><span id="meField">—</span></div>
-      <div class="r"><b>직무</b><span id="meFunc">—</span></div>
-      <div class="r"><b>도울 수 있는 일</b><span id="meOffer" style="white-space:pre-line">—</span></div>
-      <div class="r"><b>찾는 일</b><span id="meSeek" style="white-space:pre-line">—</span></div>
-      <div class="r"><b>링크</b><span id="meLink">—</span></div>
-      <div class="r"><b>명부 공개</b><span id="meDir">—</span></div>
-      <div class="r"><b>상태</b><span id="meStatus">—</span></div>
-    </div>
-    <div id="approvedActions" class="hide" style="margin-top:16px">
-      <div data-openchat hidden style="margin-bottom:12px"></div>
-      <a class="btn btn-brass" style="width:100%;box-sizing:border-box;text-align:center" href="members.html">동문 찾기로 가기</a>
-    </div>
-    <div id="myBox"></div>
-    <button class="btn btn-line" id="btnEditProfile" style="width:100%;box-sizing:border-box;margin-top:10px">내 정보 수정</button>
-    <div class="logout-line"><button id="btnLogout2">로그아웃</button></div>
-    <div id="myLeave" style="margin-top:6px"></div>
-  </div>
-
-  <!-- 관리자: 승인 관리 -->
-  <div id="adminPanel" class="auth-card hide">
-    <h3>운영자: 가입 승인 관리</h3>
-    <p class="desc">승인 대기 중인 가입 신청입니다. 동문·교직원 여부 확인 후 승인해 주세요.</p>
-    <div id="admPending"></div>
-    <p class="desc" style="margin-top:18px"><b>전체 회원</b></p>
-    <div class="mis"><input id="admQ" type="search" placeholder="이름, 학번, 회사로 찾기" aria-label="회원 찾기"><span id="admN" role="status"></span></div>
-    <div id="admAll"></div>
-    <div id="admNo"></div>
-    <div id="admTest" hidden style="background:var(--paper);border-radius:10px;padding:14px 16px;margin-top:14px"><p class="desc" style="margin:0 0 10px" id="admTestT"></p><button class="btn btn-line" type="button" id="admTestB">시험 회원 모두 지우기</button><p class="auth-msg" id="admTestM" role="status"></p></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3>회비</h3>
-    <p class="desc">회원이 알린 납부를 통장과 맞춰 본 뒤 확인해 주세요. 본인과 운영자만 봅니다.</p>
-    <div id="admDues"></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3>게시 대기 중인 초안</h3>
-    <p class="desc">매주 준비되는 소식 초안입니다. 읽어 보시고 게시하거나 지우세요.</p>
-    <div id="admDrafts"></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3>받은 제보·신청</h3>
-    <p class="desc">처리가 끝난 건은 지워 주세요. 개인정보는 처리 후 지체 없이 파기하기로 안내했습니다.</p>
-    <div id="admSubs"></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3>행사 설문 의견</h3>
-    <p class="desc" id="admSv"></p>
-    <div id="admSvC"></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3 id="a-cmd">AI에게 시키기</h3>
-    <p class="desc">하실 일을 말하듯 적어 주세요. AI가 할 일을 정리해 보여 드리고, <b>확인하신 뒤에만</b> 실행합니다. 팝업, 공지와 동문 소식, 행사 기록, 굿즈를 다룰 수 있습니다.</p>
-    <div class="fld"><textarea id="cmT" maxlength="4000" aria-label="AI에게 시킬 일" placeholder="예) 1월 23일까지 신년 모임 안내 팝업을 띄워 줘. 설문으로 가는 버튼도 넣어 줘."></textarea></div>
-    <div class="cme"><button type="button">설문 참여 부탁 팝업을 2주 동안 띄워 줘</button><button type="button">새해 인사 팝업을 내려 줘</button><button type="button">이 내용을 공지로 올리고 맨 위에 고정해 줘:</button></div>
-    <div class="fld"><label for="cmF">사진 <small>팝업이나 글에 넣을 때만</small></label><input id="cmF" type="file" accept="image/*"></div>
-    <div class="aib"><button class="btn btn-brass" type="button" id="cmG">할 일 정리하기</button></div>
-    <p class="auth-msg" id="cmM" role="status"></p>
-    <div id="cmP"></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3 id="a-pop">팝업 관리</h3>
-    <p class="desc">켜 둔 팝업이 여러 개면 첫 화면에서 번갈아 나옵니다. 마지막 날이 지나면 저절로 내려갑니다.</p>
-    <div id="ppL"></div>
-    <div class="aib" style="margin-top:14px"><button class="btn btn-line" type="button" id="ppN">팝업 직접 만들기</button></div>
-    <div id="ppP"></div><p class="auth-msg" id="ppM" role="status"></p>
-    <style>.auth-card textarea#cmT,.opc textarea{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font:inherit;font-size:14.5px;box-sizing:border-box;min-height:104px;resize:vertical}.cme{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.cme button{border:1px solid var(--line-2);border-radius:999px;background:#fff;padding:8px 14px;font:inherit;font-size:13px;color:var(--navy-800);cursor:pointer;text-align:left}.cme button:hover{border-color:var(--brass)}
-.ajp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:-4px 0 20px}.ajp a{font-size:14px;font-weight:700;color:var(--pnu);text-decoration:underline;text-underline-offset:3px;padding:4px 0}#a-cmd,#a-pop,#a-oc,#a-set{scroll-margin-top:100px}
-.cmr{background:var(--paper);border-radius:10px;padding:13px 15px;font-size:14.5px;line-height:1.7;margin-bottom:12px;white-space:pre-line}.opc{border:1px solid var(--line-2);border-radius:12px;padding:16px;margin-bottom:12px}.opc>b{display:block;font-size:15.5px;color:var(--navy-900);margin-bottom:10px}.opc .tg0{font-size:14px;color:var(--ink-soft);margin:-4px 0 10px;overflow-wrap:anywhere}.opc label{display:block;font-size:13px;font-weight:700;margin:11px 0 5px}.opc input:not([type=checkbox]),.opc select{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px;font:inherit;font-size:14.5px;box-sizing:border-box;background:#fff}.opc .d2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.opc label.ck{display:flex;gap:8px;align-items:center;font-weight:500;font-size:14px}.opc label.ck input{width:17px;height:17px}
-.ppr{display:grid;grid-template-columns:52px 1fr auto;gap:13px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.ppr img,.ppr i{width:52px;height:65px;object-fit:cover;border-radius:7px;background:var(--navy-800);display:block}.ppr b{font-size:15px;color:var(--navy-900);display:block}.ppr small{font-size:13px;color:var(--ink-mute);display:block;line-height:1.6}.ppr .on{color:var(--ok);font-weight:700}.ppr div:last-child{display:flex;flex-direction:column;gap:6px}.ppr button{border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}.ppr button.dl{color:var(--bad)}@media(max-width:480px){.opc .d2{grid-template-columns:1fr}.ppr{grid-template-columns:44px 1fr auto;gap:10px}}</style>
-    <div id="emAdm" hidden><hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3 id="a-em">이메일 로그인</h3>
-    <p class="desc">메일로 로그인 링크를 보내고, 회원이 링크를 누르면 로그인됩니다. 동문회 메일 계정을 Supabase에 연결한 뒤에 켜 주세요. 연결하기 전에 켜면 회원에게 메일이 가지 않습니다.</p>
-    <p class="desc"><b id="emS"></b></p><button class="btn btn-line" id="emO" type="button"></button><p class="auth-msg" id="emOM" role="status"></p></div>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3 id="a-oc">카카오톡방 안내</h3>
-    <p class="desc">입장 주소와 참여코드는 가입 승인을 받은 동문께만 보입니다. 방을 새로 만들거나 참여코드를 바꾸면 여기서 고쳐 주세요.</p>
-    <form id="ocF"><div class="fld"><label for="ocU">입장 주소</label><input id="ocU" maxlength="200" placeholder="https://open.kakao.com/o/…" spellcheck="false"></div>
-      <div class="fld"><label for="ocC">참여코드 <small>없으면 비워 두세요</small></label><input id="ocC" maxlength="30" autocomplete="off"></div>
-      <label class="aic"><input type="checkbox" id="ocA"> 홈페이지에 카카오톡방 안내하기</label>
-      <div class="aib" style="margin-top:14px"><button class="btn btn-brass" type="submit">저장</button></div></form>
-    <p class="auth-msg" id="ocM" role="status"></p>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3 id="a-set">AI 연결 설정</h3>
-    <p class="desc">Claude API 키와 워크스페이스 정보를 적는 곳입니다. 키는 암호화해 서버에만 두고, 저장한 뒤에는 끝 네 글자만 보입니다. 주 관리자만 바꿀 수 있습니다.</p>
-    <div id="aiState" class="ais" role="status">불러오는 중입니다.</div>
-    <form id="aiKeyF" autocomplete="off">
-      <div class="fld"><label for="aiKey">API 키 <small>ANTHROPIC_API_KEY · sk-ant- 로 시작</small></label><input id="aiKey" type="password" autocomplete="new-password" spellcheck="false" data-1p-ignore data-lpignore="true" maxlength="400" placeholder="여기에 붙여 넣으세요"></div>
-      <div class="aib"><button class="btn btn-brass" type="submit" id="aiKeyS">키 저장</button><button class="btn btn-line" type="button" id="aiKeyD" hidden>키 지우기</button><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">키 만드는 곳</a></div>
-    </form>
-    <form id="aiSetF">
-      <div class="ai2"><div class="fld"><label for="aiWn">워크스페이스 이름</label><input id="aiWn" maxlength="60" placeholder="예) 기계동문회 홈페이지"></div>
-      <div class="fld"><label for="aiWi">워크스페이스 ID <small>선택</small></label><input id="aiWi" maxlength="70" placeholder="wrkspc_…" spellcheck="false"></div>
-      <div class="fld"><label for="aiMo">모델</label><select id="aiMo"><option value="claude-haiku-5-5">Haiku 5.5 · 빠르고 저렴</option><option value="claude-sonnet-5-6">Sonnet 5.6 · 고른 성능</option><option value="claude-opus-5-6">Opus 5.6 · 길고 복잡한 글</option></select></div>
-      <div class="fld"><label for="aiLi">한 달 사용 한도 <small>글 건수</small></label><input id="aiLi" type="number" min="1" max="5000" inputmode="numeric"></div></div>
-      <label class="aic"><input type="checkbox" id="aiEn"> AI 기능 사용</label>
-      <p class="desc" style="margin:10px 0 14px">API 키는 만들 때 고른 워크스페이스에 묶입니다. 이름과 ID는 어느 워크스페이스의 키인지 알아보려고 적어 두는 칸입니다.</p>
-      <div class="aib"><button class="btn btn-brass" type="submit">설정 저장</button><button class="btn btn-line" type="button" id="aiChk">연결 확인</button></div>
-    </form>
-    <p class="auth-msg" id="aiSetM" role="status"></p>
-    <style>.ais{background:var(--paper);border-radius:10px;padding:13px 15px;font-size:14px;line-height:1.7;margin-bottom:16px}.ais b{color:var(--navy-900)}.aib{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.aib a{font-size:13.5px;color:var(--pnu);text-decoration:underline}.aib [hidden]{display:none}.ai2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.ai2 select{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 10px;font:inherit;font-size:14.5px;background:#fff}.aic{display:flex;gap:8px;align-items:center;font-size:14.5px;font-weight:700}.aic input{width:18px;height:18px}@media(max-width:560px){.ai2{grid-template-columns:1fr}}</style>
-    <hr style="border:0;border-top:1px solid var(--line);margin:24px 0 18px">
-    <h3>AI 글쓰기</h3>
-    <p class="desc">공지문·보도자료·카카오톡 메시지 등 <b>원문을 그대로 붙여넣으면</b> AI(Claude)가 게시판 글로 정리합니다. 내용을 확인·수정한 뒤 등록하세요.</p>
-    <div class="fld"><label>게시 분류</label>
-      <select id="aiCat" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit">
-        <option value="auto">자동 분류 (AI가 판단)</option>
-        <option value="notice">공지사항</option>
-        <option value="feed">동문 동정</option>
-        <option value="news">학부·기계 뉴스</option>
-        <option value="cong">경조사</option>
-      </select></div>
-    <div class="fld"><label>원문</label><textarea id="aiRaw" maxlength="20000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:140px;resize:vertical" placeholder="예) [부산대 소식] 기계공학부 ○○○ 교수 연구팀이 ... / 카톡 공지 원문 / 행사 결과 메모 등"></textarea></div>
-    <button class="btn btn-brass" style="width:100%" id="aiGen">AI 초안 생성</button>
-    <p class="auth-msg" id="aiMsg"></p>
-    <div id="aiPrev" class="hide" style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:14px">
-      <p style="font-size:13px;font-weight:700;color:var(--navy-900);margin:0 0 12px">AI 초안입니다. 확인한 뒤 등록하세요</p>
-      <div class="fld"><label>분류</label>
-        <select id="aiPcat" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:10px 13px;font-size:14px;font-family:inherit">
-          <option value="notice">공지사항</option><option value="feed">동문 동정</option>
-          <option value="news">학부·기계 뉴스</option><option value="cong">경조사</option>
-        </select></div>
-      <div class="fld"><label>제목</label><input id="aiPtitle" maxlength="120"></div>
-      <div class="fld"><label>본문</label><textarea id="aiPbody" maxlength="4000" style="width:100%;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font-size:14.5px;font-family:inherit;box-sizing:border-box;min-height:110px;resize:vertical"></textarea></div>
-      <div class="fld"><label>작성자 표기</label><input id="aiPauthor" maxlength="40" value="사무국"></div>
-      <button class="btn btn-brass" style="width:100%" id="aiPublish">게시판에 등록</button>
-      <p class="auth-msg" id="aiPubMsg"></p>
+  <!-- 마이페이지 -->
+  <div id="authStatus" class="mypg hide">
+    <aside class="auth-card my-id">
+      <img class="me-ph hide" id="mePh" alt="내 사진"><span class="me-in" id="meIn" aria-hidden="true"></span>
+      <h3 id="meName"></h3><p class="ms" id="meSub"></p><p class="mj" id="meJob"></p>
+      <p id="meStatus"></p>
+      <button class="btn btn-brass" id="btnEditProfile" type="button">내 정보 수정</button>
+      <a class="btn btn-line hide" id="meAdm" href="admin.html">관리자 페이지</a>
+      <button class="lo" type="button" data-out>로그아웃</button>
+    </aside>
+    <div class="my-b">
+      <div class="auth-card hide" id="stCard"><h3>승인을 기다리고 있습니다</h3><p class="desc" id="statusLine" style="margin:0"></p></div>
+      <div class="auth-card hide" id="goCard"><h3 id="meHi"></h3>
+        <div class="my-go"><a href="members.html#dir">동문 찾기<small>이름, 회사, 지역으로 찾습니다</small></a><a href="members.html#hi">인사함<small>주고받은 인사와 답장</small></a><a href="members.html#free">자유게시판<small>동문들이 나누는 이야기</small></a><a href="mech.html">기계관<small>제품, 연구실, 협력 찾기</small></a></div>
+        <div data-openchat hidden style="margin-top:14px"></div></div>
+      <div class="auth-card"><h3>내 정보</h3><div class="me-rows" id="meRows"></div><p class="mn" id="meNo"></p>
+        <div class="my-d"><div><b>동문 명부</b><span id="meDir" role="status"></span></div><button type="button" id="meDirB"></button></div></div>
+      <div class="auth-card hide" id="myCard"><h3>행사와 회비</h3><div id="myBox"></div></div>
+      <div id="myLeave"></div>
     </div>
   </div>
 
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/talk.js"></script>
 <script src="assets/club.js"></script>
 <script>
 (function(){
@@ -704,7 +594,6 @@ async function boot(){
   try{var nx=JSON.parse(sessionStorage.getItem('pnume_next')||'null');sessionStorage.removeItem('pnume_next');if(nx&&p.status==='approved'&&Date.now()-nx[1]<18e5&&/^[a-z]+\.html(#[a-z-]+)?$/.test(nx[0])){location.replace(nx[0]);return}}catch(e){}
   renderStatus(p);
   if(location.hash==='#edit'){history.replaceState(null,'','login.html');$('btnEditProfile').onclick();return}
-  if((p.role==='admin'||p.role==='owner')&&p.status==='approved'){loadAdmin()}
 }
 
 // ---- 본인 사진 ----
@@ -743,115 +632,26 @@ function fillForm(p){
 }
 function renderStatus(p){
   show('authStatus');CLUB.mine($('myBox'),sb,p);CLUB.leave($('myLeave'),sb,p);
-  var st=STAT[p.status]||STAT.pending;
-  $('meName').textContent=lab(p)||'—';$('meKind').textContent=p.kind==='staff'?'교직원':'동문';
-  $('meCohort').textContent=p.cohort||'—';
-  $('mePhone').textContent=p.phone||'—';$('meEmail').textContent=p.contact_email||'—';
-  $('meCompany').textContent=p.company||'—';
-  $('meTitle').textContent=p.job_title||'—';
-  $('meCareer').textContent=p.career||'—';
-  var ml=$('meLink');ml.textContent='';[p.homepage,p.link_sns,p.link_etc].filter(Boolean).forEach(function(u){if(!/^https?:\/\//i.test(u))return;if(ml.firstChild)ml.appendChild(document.createElement('br'));var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.textContent=u.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,'');ml.appendChild(a)});if(!ml.firstChild)ml.textContent='—';
-  $('mePh').classList.add('hide');phUrl(p.photo_path).then(function(u){if(u){$('mePh').src=u;$('mePh').classList.remove('hide')}});
-  $('meRegion').textContent=p.region||'—';$('meField').textContent=p.field||'—';$('meFunc').textContent=p.job_function||'—';$('meOffer').textContent=p.offer||'—';$('meSeek').textContent=p.seek||'—';
-  $('meDir').textContent=p.show_in_directory===true?'공개':'비공개 (내 정보 수정에서 켤 수 있습니다)';
+  var st=STAT[p.status]||STAT.pending,ok=p.status==='approved',nm=lab(p)+(p.kind==='staff'?'님':' 동문님');
+  $('meName').textContent=lab(p);$('meSub').textContent=[p.kind==='staff'?'교직원':'',p.cohort?p.cohort+'학번':''].filter(Boolean).join(' · ');$('meJob').textContent=[p.company,p.job_title].filter(Boolean).join(' · ');
   $('meStatus').innerHTML='<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+(ROLE[p.role]?' <span class="stat-badge" style="background:var(--navy-100);color:var(--pnu)">'+ROLE[p.role]+'</span>':'');
-  var line={pending:'가입 신청이 접수되었습니다. 운영자가 '+(p.kind==='staff'?'교직원':'동문')+' 여부를 확인한 뒤 승인해 드립니다. (보통 1~3일)',
-            approved:(p.name?esc(lab(p))+(p.kind==='staff'?'님, ':' 동문님, '):'')+'환영합니다! 회원 전용 서비스를 이용하실 수 있습니다.',
-            rejected:'가입 승인이 보류되었습니다. 동문 확인이 어려운 경우입니다 — 사무국으로 문의해 주세요.'}[p.status];
-  $('statusLine').innerHTML=line;
-  $('approvedActions').classList.toggle('hide',p.status!=='approved');
-}
-
-async function loadAdmin(){
-  CLUB.dues($('admDues'),sb);
-  $('adminPanel').classList.remove('hide');
-  loadInbox();loadAi();loadPop();loadOc();if(CUR.role==='owner')loadEm();
-  if(!$('mgEv')){var ge=document.createElement('p');ge.id='mgEv';ge.innerHTML='<a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:4px 0 18px" href="events.html#manage">행사 기록과 사진 관리</a><a class="btn btn-line" style="width:100%;box-sizing:border-box;margin:-8px 0 18px" href="goods.html#manage">굿즈와 신청 관리</a><span class="ajp"><a href="members.html#region">지역 모임 관리</a><a href="members.html#club">소모임 관리</a><a href="hall.html#manage">명예의 전당 명단</a><a href="newsletter.html#download">소식지 올리기</a></span><span class="ajp"><a href="#a-cmd">AI에게 시키기</a><a href="#a-pop">팝업 관리</a><a href="#a-oc">카카오톡방 안내</a><a href="#a-em">이메일 로그인</a><a href="#a-set">AI 연결 설정</a></span>';$('adminPanel').insertBefore(ge,$('adminPanel').querySelector('p.desc'))}
-  var ttl=$('adminPanel').querySelector('h3');
-  if(ttl)ttl.textContent=(ROLE[CUR.role]||'운영자')+': 가입 승인 관리';
-  var r=await sb.from('profiles').select('*').order('created_at',{ascending:false});
-  var rows=r.data||[];
-  var pend=rows.filter(function(x){return x.status==='pending'&&x.name});
-  var all=rows.filter(function(x){return x.name});
-  ALLM=pend.concat(all);
-  $('admPending').innerHTML=pend.length?pend.map(admRow).join(''):'<p class="desc" style="color:var(--ink-mute)">대기 중인 신청이 없습니다.</p>';
-  $('admAll').innerHTML=all.map(function(x){
-    var st=STAT[x.status]||STAT.pending;
-    var rb=ROLE[x.role]?'<span class="stat-badge" style="background:var(--navy-100);color:var(--pnu);margin-right:6px">'+ROLE[x.role]+'</span>':'';
-    var act='';
-    if(CUR.role==='owner'&&x.role!=='owner'&&x.status==='approved'){
-      act=x.role==='admin'
-        ?' <button class="del-role" data-role="'+x.id+'" data-to="member" style="border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--bad)">부 관리자 해제</button>'
-        :' <button class="del-role" data-role="'+x.id+'" data-to="admin" style="border:1px solid var(--line-2);background:#fff;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;font-family:inherit">부 관리자 지정</button>';
-    }
-    return '<div class="adm-row" data-mq="'+esc([x.name,x.staff_title,x.cohort&&x.cohort+'학번',x.company,x.job_title,x.region,x.field].filter(Boolean).join(' ').toLowerCase()).replace(/"/g,'&quot;')+'"><div class="who"><b>'+esc(lab(x))+(x.is_test?' <span class="stat-badge" style="background:var(--brass-deep);color:#fff">시험</span>':'')+(x.status==='approved'&&!x.show_in_directory?' <span class="stat-badge" style="background:var(--brass-soft);color:var(--brass-deep)">명부 비공개</span>':'')+'</b><span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+'</span></div><span>'+rb+'<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+act+mib(x)+'</span></div>';
-  }).join('');
-  mInfo(rows);
-  var tst=all.filter(function(x){return x.is_test});$('admTest').hidden=!(tst.length&&CUR.role==='owner');$('admTestT').textContent='평가용 시험 회원 '+tst.length+'명이 있습니다. 공식 오픈 전에 지워 주세요. 시험 회원이 쓴 글과 댓글, 신청, 회비 알림도 함께 지워집니다.';
-  $('admTestB').onclick=async function(){if(!confirm('시험 회원 '+tst.length+'명과 그분들이 쓴 글을 모두 지울까요? 되돌릴 수 없습니다.'))return;var b=this;b.disabled=true;$('admTestM').textContent='지우는 중입니다.';var r=await sb.functions.invoke('withdraw',{body:{confirm:'시험 회원을 지웁니다'}});b.disabled=false;if(r.error||!r.data||!r.data.ok){var t='';try{t=(await r.error.context.json()).error}catch(e){}$('admTestM').textContent=t||'지우지 못했습니다. 잠시 뒤 다시 해 주세요.';return}$('admTestM').textContent='';loadAdmin()};
-  document.querySelectorAll('[data-approve]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-approve'),'approved')}});
-  document.querySelectorAll('[data-reject]').forEach(function(b){b.onclick=function(){setStatus(b.getAttribute('data-reject'),'rejected')}});
-  document.querySelectorAll('[data-role]').forEach(function(b){
-    b.onclick=async function(){
-      var to=b.getAttribute('data-to');
-      if(!confirm(to==='admin'?'이 회원을 부 관리자로 지정할까요?\n(가입 승인·글 관리 권한이 부여됩니다)':'부 관리자 권한을 해제할까요?'))return;
-      var rr=await sb.rpc('admin_set_role',{target:b.getAttribute('data-role'),new_role:to});
-      if(rr.error){alert('처리 실패: '+rr.error.message);return}
-      loadAdmin();
-    };
-  });
-}
-var KIND={news:'동문 소식',company:'동문 기업',rep:'기별 연락 담당',help:'사업 참여',family:'경조사'},CATN={notice:'공지사항',feed:'동문 동정',news:'학부·기계 뉴스',cong:'경조사'};
-var EMP=function(t){return '<p class="desc" style="color:var(--ink-mute)">'+t+'</p>'},BOX='style="border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px"';
-async function loadInbox(){
-  var d=await sb.from('posts').select('*').eq('status','draft').order('created_at',{ascending:false});
-  $('admDrafts').innerHTML=(d.data||[]).length?d.data.map(function(x){return '<div '+BOX+'><small style="color:var(--ink-mute)">'+esc(CATN[x.category])+' · '+esc(x.published_at)+'</small><b style="display:block;margin:4px 0 8px">'+esc(x.title)+'</b><p style="font-size:14px;line-height:1.7;white-space:pre-line;max-height:220px;overflow:auto">'+esc(x.body||'')+'</p>'+(/^https?:/.test(x.link_url||'')?'<p style="margin-top:8px;font-size:13px"><a href="'+esc(x.link_url).replace(/"/g,'&quot;')+'" target="_blank" rel="noopener" style="color:var(--pnu);text-decoration:underline">출처 보기</a></p>':'')+'<div class="acts" style="margin-top:12px"><button class="btn btn-brass btn-sm" data-pub="'+x.id+'">게시하기</button> <button class="btn btn-line btn-sm" data-dpo="'+x.id+'">초안 지우기</button></div></div>'}).join(''):EMP('기다리는 초안이 없습니다.');
-  var q=await sb.from('submissions').select('*').order('created_at',{ascending:false});
-  $('admSubs').innerHTML=(q.data||[]).length?q.data.map(function(x){return '<div '+BOX+'><small style="color:var(--ink-mute)">'+esc(KIND[x.kind])+' · '+esc(String(x.created_at).slice(0,10))+'</small><b style="display:block;margin:4px 0">'+esc(x.title)+'</b><p style="font-size:14px">'+esc(x.name)+(x.cohort?' · '+esc(x.cohort)+'학번':'')+' · '+esc(x.contact)+'</p><p style="font-size:14px;line-height:1.7;white-space:pre-line;margin-top:6px;overflow-wrap:anywhere">'+esc(x.body||'')+(x.link?'\n'+esc(x.link):'')+'</p><div style="margin-top:12px"><button class="btn btn-line btn-sm" data-dsu="'+x.id+'">처리 끝, 지우기</button></div></div>'}).join(''):EMP('받은 제보가 없습니다.');
-  var v=await sb.from('survey_responses').select('comment,cohort_band,created_at').order('created_at',{ascending:false}),vr=v.data||[];
-  $('admSv').innerHTML='응답 '+vr.length+'건. 항목별 집계는 <a href="together.html#survey" style="color:var(--pnu);text-decoration:underline">참여하기</a> 화면에 나옵니다.';
-  $('admSvC').innerHTML=vr.filter(function(x){return x.comment}).map(function(x){return '<div '+BOX+'><p style="font-size:14px;overflow-wrap:anywhere">'+esc(x.comment)+'</p></div>'}).join('');
-  var act=function(a,ask,fn){document.querySelectorAll('['+a+']').forEach(function(b){b.onclick=async function(){if(!confirm(ask))return;var r=await fn(b.getAttribute(a));if(r.error){alert('처리하지 못했습니다: '+r.error.message);return}loadInbox()}})};
-  act('data-pub','이 글을 게시판에 올릴까요?',function(id){return sb.from('posts').update({status:'published'}).eq('id',id)});
-  act('data-dpo','이 초안을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('posts').delete().eq('id',id)});
-  act('data-dsu','이 접수 내용을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('submissions').delete().eq('id',id)});
-}
-var ALLM=[];function yn(c){var m=String(c||'').match(/\d{2,4}/);return m?m[0].slice(-2):''}
-function admRow(x){
-  var dup=(ALLM||[]).some(function(y){return y.id!==x.id&&y.name&&y.name===x.name&&yn(y.cohort)===yn(x.cohort)});
-  return '<div class="adm-row"><div class="who"><b>'+esc(lab(x))+'</b>'+(dup?'<span style="color:var(--bad);font-weight:700">같은 이름과 학번의 회원이 있습니다. 다른 로그인 방법으로 다시 가입하신 분인지 확인해 주세요.</span>':'')+'<span>'+esc([x.kind==='staff'?'교직원':'',x.cohort&&x.cohort+'학번'].filter(Boolean).join(' · '))+(x.phone?' · '+esc(x.phone):'')+(x.contact_email?' · '+esc(x.contact_email):'')+(x.nickname?' · 계정 이름 '+esc(x.nickname):'')+'</span></div>'+
-    '<div class="acts">'+mib(x)+'<button class="ok" data-approve="'+x.id+'">승인</button><button class="no" data-reject="'+x.id+'">보류</button></div></div>';
-}
-// 주 관리자: 회원 정보 보기
-function mib(x){return CUR.role==='owner'?' <button type="button" class="mi" data-mi="'+x.id+'" aria-expanded="false">정보 보기</button>':''}
-function mInfo(rows){
-  var q=$('admQ'),L=$('admAll').querySelectorAll('.adm-row'),f=function(){var w=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0;L.forEach(function(r){var ok=w.every(function(z){return r.dataset.mq.indexOf(z)>-1}),b=r.nextElementSibling;r.style.display=ok?'':'none';if(b&&b.className==='mib')b.style.display=ok?'':'none';if(ok)n++});$('admN').textContent=n+'명'};q.oninput=f;f();
-  var no=rows.filter(function(x){return !x.name});
-  $('admNo').innerHTML=CUR.role==='owner'&&no.length?'<p class="desc" style="margin:18px 0 0"><b>로그인만 하고 이름을 적지 않은 계정</b></p>'+no.map(function(x){return '<div class="adm-row"><div class="who"><b>'+esc(x.nickname||'이름 없음')+'</b><span>계정 이름 · '+esc(mday(x.created_at))+' 로그인</span></div><span>'+mib(x)+'</span></div>'}).join(''):'';
-  $('adminPanel').querySelectorAll('[data-mi]').forEach(function(b){b.onclick=function(){
-    var r=b.closest('.adm-row'),o=r.nextElementSibling;if(o&&o.className==='mib'){o.remove();b.setAttribute('aria-expanded','false');b.textContent='정보 보기';return}
-    var h=document.createElement('div');h.className='mib';r.after(h);b.setAttribute('aria-expanded','true');b.textContent='닫기';mShow(h,rows.filter(function(x){return x.id===b.getAttribute('data-mi')})[0])}});
-}
-function mday(v,t){if(!v)return '';return new Date(v).toLocaleString('ko-KR',t?{timeZone:'Asia/Seoul',dateStyle:'medium',timeStyle:'short'}:{timeZone:'Asia/Seoul',dateStyle:'medium'})}
-async function mShow(h,x){
-  function el(t,c,s){var e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e}
-  function sec(n,L){if(n)h.appendChild(el('h4',null,n));var w=el('div','me-rows');L.forEach(function(a){var r=el('div','r'),v=a[1];r.appendChild(el('b',null,a[0]));
-    if(a[2]&&v){var k=el('span'),l=el('a',null,v);l.href=a[2]+v;if(!a[2]){l.target='_blank';l.rel='noopener noreferrer'}k.appendChild(l);r.appendChild(k)}else r.appendChild(el('span',null,v||'적지 않음'));w.appendChild(r)});h.appendChild(w)}
-  h.textContent='';if(x.photo_path)phUrl(x.photo_path).then(function(u){if(u){var i=el('img','me-ph');i.alt=lab(x)+' 사진';i.src=u;h.prepend(i)}});
-  sec('',[['성명',lab(x)],['계정 이름',x.nickname],['구분',x.kind==='staff'?'교직원':'동문'],['학번',x.cohort],['전화번호',x.phone,'tel:'],['연락 이메일',x.contact_email,'mailto:'],['소속',x.company],['직함',x.job_title],['경력',x.career],['지역',x.region],['분야',x.field],['직무',x.job_function],['도울 수 있는 일',x.offer],['찾는 일',x.seek]]);
-  var K=[['홈페이지',x.homepage],['SNS',x.link_sns],['그 밖의 링크',x.link_etc]].filter(function(a){return /^https?:\/\//i.test(a[1]||'')});
-  if(K.length){sec('링크',[]);var w=h.lastChild;K.forEach(function(a){var r=el('div','r'),s=el('span'),l=el('a',null,a[1]);l.href=a[1];l.target='_blank';l.rel='noopener noreferrer';s.appendChild(l);r.appendChild(el('b',null,a[0]));r.appendChild(s);w.appendChild(r)})}
-  var m=el('p','desc','가입과 활동 기록을 불러오는 중입니다.');m.setAttribute('role','status');h.appendChild(m);
-  var r=await sb.rpc('owner_member_info',{p_id:x.id});if(!h.isConnected)return;if(r.error||!r.data){m.textContent='가입과 활동 기록을 불러오지 못했습니다. 닫았다가 다시 열어 주세요.';return}m.remove();
-  var d=r.data,N={kakao:'카카오',google:'구글','custom:naver':'네이버',naver:'네이버',email:'이메일'};
-  sec('가입 정보',[['회원 번호',x.member_no?String(x.member_no):'승인하면 정해집니다'],['상태',(STAT[x.status]||STAT.pending)[0]+(ROLE[x.role]?', '+ROLE[x.role]:'')],['명부 공개',x.show_in_directory?'공개':'비공개'],['로그인 방법',(d.login||[]).map(function(k){return N[k]||k}).join(', ')||(x.is_test?'시험 회원':'확인되지 않음')],['로그인 이메일',d.login_email||'없음'],['가입한 날',mday(x.created_at,1)],['승인한 날',mday(x.approved_at,1)||'아직 승인 전'],['마지막 로그인',mday(d.last_login,1)||'기록 없음']]);
-  var D=(d.dues||[]).filter(function(z){return z.status!=='void'}),E=d.events||[];
-  sec('활동',[['회비',D.map(function(z){return (z.kind==='life'?'종신회비':z.year+'년 연회비')+' '+Number(z.amount).toLocaleString('ko-KR')+'원, '+(z.status==='confirmed'?'확인':'확인 중')}).join('\n')||'납부 기록 없음'],['행사 신청',E.map(function(z){return z.title+(z.guests?' (함께 '+z.guests+'명)':'')+(z.status==='cancelled'?', 취소':'')}).join('\n')||'신청 기록 없음'],['쓴 글',d.posts+'건'],['쓴 댓글',d.comments+'건']]);
-}
-async function setStatus(id,st){
-  var r=await sb.rpc('admin_set_status',{target:id,new_status:st});
-  if(r.error){alert('처리 실패: '+r.error.message);return}
-  loadAdmin();
+  $('mePh').classList.add('hide');$('meIn').classList.remove('hide');$('meIn').textContent=(p.name||'').slice(0,1);
+  phUrl(p.photo_path).then(function(u){if(u){$('mePh').src=u;$('mePh').classList.remove('hide');$('meIn').classList.add('hide')}});
+  $('meAdm').classList.toggle('hide',!(ok&&ROLE[p.role]));
+  $('stCard').classList.toggle('hide',ok);
+  $('statusLine').textContent=p.status==='rejected'?'가입 승인이 보류되었습니다. 동문인지 확인하기 어려운 경우입니다. 사무국(051-510-1463)으로 문의해 주세요.':'가입 신청을 받았습니다. 운영자가 '+(p.kind==='staff'?'교직원':'동문')+'인지 확인한 뒤 승인해 드립니다. 보통 1~3일 걸립니다.';
+  $('goCard').classList.toggle('hide',!ok);$('myCard').classList.toggle('hide',!ok);$('meHi').textContent=nm+', 안녕하세요';
+  // 적은 것만 보이고, 비어 있는 것은 한 줄로 모아 알린다
+  var F=[['전화번호',p.phone],['연락 이메일',p.contact_email],['경력',p.career],['지역',p.region],['분야',p.field],['직무',p.job_function],['도와드릴 수 있는 일',p.offer],['찾고 있는 일',p.seek]],K=[['홈페이지',p.homepage],['SNS',p.link_sns],['그 밖의 링크',p.link_etc]],w=$('meRows');w.textContent='';
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function row(n,v){var r=el('div','r');r.appendChild(el('b',null,n));r.appendChild(v);w.appendChild(r)}
+  F.forEach(function(f){if(f[1])row(f[0],el('span',null,f[1]))});
+  K.forEach(function(f){if(!/^https?:\/\//i.test(f[1]||''))return;var s=el('span'),a=el('a',null,f[1].replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''));a.href=f[1];a.target='_blank';a.rel='noopener noreferrer';s.appendChild(a);row(f[0],s)});
+  var no=[['소속',p.company],['직함',p.job_title]].concat(F).concat([['링크',p.homepage||p.link_sns||p.link_etc],['사진',p.photo_path]]).filter(function(f){return !f[1]}).map(function(f){return f[0]});
+  $('meNo').textContent=no.length?'아직 적지 않은 것: '+no.join(', '):'';
+  var on=p.show_in_directory===true,b=$('meDirB');$('meDir').textContent=on?'명부에 나옵니다. 승인 회원이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.':'명부에 나오지 않습니다. 공개하면 승인 회원이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.';
+  b.textContent=on?'명부에서 빼기':'명부에 공개하기';b.className='btn btn-sm '+(on?'btn-line':'btn-brass');
+  b.onclick=async function(){b.disabled=true;var q=await sb.from('profiles').update({show_in_directory:!on}).eq('id',p.id).select('id');b.disabled=false;if(q.error||!q.data.length){$('meDir').textContent='저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';return}p.show_in_directory=!on;renderStatus(p)};
 }
 
 // 로그인 방식: 서버에 켜져 있는 것만 단추를 보인다. 켜져 있으면 로그인 화면으로 넘기는 응답(redirect)이 오고, 꺼져 있으면 400이 온다
@@ -907,152 +707,15 @@ $('btnSaveProfile').onclick=async function(){
   boot();
 };
 $('btnEditProfile').onclick=function(){
-  show('authProfile');$('adminPanel').classList.add('hide');
+  show('authProfile');
   $('authProfile').querySelector('h3').textContent='내 정보 수정';
   $('btnSaveProfile').textContent='저장하기';
   if(CUR)fillForm(CUR);
+  $('btnCancel').hidden=!CUR;$('btnLogout1').hidden=!!CUR;$('pfD').textContent='고친 뒤 맨 아래 저장하기를 눌러 주세요.';
   window.scrollTo({top:0,behavior:'smooth'});
 };
 
-function doLogout(){sb.auth.signOut().then(function(){location.reload()})}
-$('btnLogout1').onclick=doLogout;
-$('btnLogout2').onclick=doLogout;
-
-
-// ---- AI에게 시키기 · 팝업 ----
-var OPN={popup_create:'새 팝업 띄우기',popup_update:'팝업 고치기',popup_on:'팝업 다시 띄우기',popup_off:'팝업 내리기',post_create:'새 글 올리기',post_update:'글 고치기',post_pin:'글을 맨 위에 고정',post_unpin:'글 고정 풀기',post_hide:'글 숨기기',post_show:'숨긴 글 다시 올리기',event_create:'행사 기록 추가',goods_update:'굿즈 고치기'};
-var OPF={popup_create:['title','body','link_url','link_label','starts_at','ends_at','use_image'],popup_update:['title','body','link_url','link_label','starts_at','ends_at','use_image'],post_create:['category','title','body','pinned','use_image'],post_update:['title','body','use_image'],event_create:['title','held_on','place','headcount','summary','body'],goods_update:['price','status','description']};
-var FL={title:'제목',body:'내용',link_url:'버튼을 누르면 갈 곳',link_label:'버튼 글자',starts_at:'띄우는 날',ends_at:'마지막 날',use_image:'고른 사진 넣기',category:'게시판',pinned:'맨 위에 고정',held_on:'날짜',place:'장소',headcount:'참석 인원',summary:'한 줄 소개',price:'값 (원)',status:'상태',description:'설명'};
-var SEL={category:[['notice','공지사항'],['feed','동문 동정'],['news','학부·기계 뉴스'],['cong','경조사']],status:[['idea','의견 받는 중'],['open','신청받는 중'],['soldout','마감'],['hidden','숨김']]};
-var PP=[],NM={};
-function mk(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function kday(n){return new Date(Date.now()+9*36e5+(n||0)*864e5).toISOString().slice(0,10)}
-function note(id,t,ok){$(id).style.color=ok?'var(--ok)':'#B33';$(id).textContent=t}
-async function shr(f){var bm=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,1200/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);return new Promise(function(r){c.toBlob(r,'image/jpeg',.88)})}
-// 작업 카드: 실행 전에 고칠 수 있음
-function cards(host,ops,cmd,file,msg){
-  host.textContent='';if(!ops.length)return;
-  var C=ops.map(function(o){var d=mk('div','opc');d.appendChild(mk('b',null,OPN[o.type]));
-    if(o.id)d.appendChild(mk('p','tg0','대상: '+(NM[o.id]||'목록에서 찾지 못한 항목')));
-    var box=d,I={};(OPF[o.type]||[]).forEach(function(k){
-      var upd=/_update$/.test(o.type);if(upd&&!(k in o)&&k!=='use_image')return;if(k==='use_image'&&!file&&!o._pick)return;
-      var id='op'+Math.random().toString(36).slice(2),L=mk('label',null,FL[k]),n;L.htmlFor=id;
-      if(k==='use_image'){if(o._pick){n=mk('input');n.type='file';n.accept='image/*';L.textContent='사진 (선택)'}else if(!file)return;else{n=mk('input');n.type='checkbox';n.checked=o.use_image!==false;L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}}
-      else if(k==='pinned'){n=mk('input');n.type='checkbox';n.checked=!!o[k];L=mk('label','ck');L.appendChild(n);L.appendChild(document.createTextNode(FL[k]));d.appendChild(L);I[k]=n;return}
-      else if(SEL[k]){n=mk('select');SEL[k].forEach(function(s){var q=mk('option',null,s[1]);q.value=s[0];n.appendChild(q)})}
-      else if(k==='body'||k==='description'){n=mk('textarea')}
-      else{n=mk('input');n.type=/_at$|held_on/.test(k)?'date':/price|headcount/.test(k)?'number':'text';if(k==='title')n.maxLength=o.type.indexOf('popup')?120:80}
-      n.id=id;if(n.type!=='file')n.value=o[k]==null?(k==='starts_at'?kday():''):o[k];I[k]=n;
-      if(k==='starts_at'){box=mk('div','d2');d.appendChild(box)}else if(k!=='ends_at')box=d;
-      var w=(k==='starts_at'||k==='ends_at')?mk('div'):d;w.appendChild(L);w.appendChild(n);if(w!==d)box.appendChild(w);
-      if(k==='link_url')n.placeholder='together.html#survey 또는 https://…';
-    });host.appendChild(d);return {o:o,I:I}});
-  var bar=mk('div','aib'),go=mk('button','btn btn-brass',ops.length>1?'확인했습니다. '+ops.length+'건 실행':'확인했습니다. 실행'),no=mk('button','btn btn-line','그만두기');go.type=no.type='button';bar.appendChild(go);bar.appendChild(no);host.appendChild(bar);
-  no.onclick=function(){host.textContent='';note(msg,'',1)};
-  go.onclick=async function(){
-    go.disabled=true;note(msg,'실행하는 중입니다.',1);var up=null;
-    try{
-      var out=[],need=null;
-      C.forEach(function(c){var r={type:c.o.type};if(c.o.id)r.id=c.o.id;Object.keys(c.I).forEach(function(k){var n=c.I[k];if(k==='use_image'){if(n.type==='file'?n.files[0]:n.checked){need=n.type==='file'?n.files[0]:file;r._im=1}}else r[k]=n.type==='checkbox'?n.checked:n.value.trim()});
-        if(('title' in r)&&r.title.length<2)throw new Error('제목을 적어 주세요.');if(r.type==='popup_create'&&!r.body&&!r._im)throw new Error('팝업 내용이나 사진을 넣어 주세요.');if(r.link_url&&!/^(https:\/\/[^\s"<>]+|[a-z]+\.html(#[A-Za-z0-9-]+)?)$/.test(r.link_url))throw new Error('버튼 주소는 https:// 로 시작하거나 together.html 같은 우리 화면이어야 합니다.');if(r.ends_at&&r.starts_at&&r.ends_at<r.starts_at)throw new Error('마지막 날이 띄우는 날보다 빠릅니다.');out.push(r)});
-      if(need){var n='popup-'+crypto.randomUUID()+'.jpg',q=await sb.storage.from('post-images').upload(n,await shr(need),{contentType:'image/jpeg'});if(q.error)throw q.error;up=n;var u=sb.storage.from('post-images').getPublicUrl(n).data.publicUrl;out.forEach(function(r){if(r._im)r.image_url=u})}
-      out.forEach(function(r){delete r._im});
-      var z=await sb.rpc('admin_apply',{p_command:cmd,p_ops:out});if(z.error)throw new Error(z.error.code==='P0001'?z.error.message:'적은 값을 다시 확인해 주세요. ('+z.error.message+')');
-      up=null;host.textContent='';await loadPop();note(msg,z.data+'건을 실행했습니다. 홈페이지에 바로 반영됩니다.',1);
-    }catch(e){if(up)await sb.storage.from('post-images').remove([up]);go.disabled=false;note(msg,e.message||'실행하지 못했습니다. 다시 시도해 주세요.')}
-  };
-}
-async function loadPop(){
-  var r=await sb.from('popups').select('*').order('created_at',{ascending:false}),w=$('ppL'),t=kday();w.textContent='';PP=r.data||[];
-  var ps=await sb.from('posts').select('id,title').order('published_at',{ascending:false}).limit(60),gs=await sb.from('goods').select('id,name');NM={};PP.forEach(function(p){NM[p.id]=p.title});(ps.data||[]).forEach(function(p){NM[p.id]=p.title});(gs.data||[]).forEach(function(p){NM[p.id]=p.name});
-  if(!PP.length){w.appendChild(mk('p','desc','만들어 둔 팝업이 없습니다.'));return}
-  PP.forEach(function(p){var d=mk('div','ppr'),v=p.image_url?mk('img'):mk('i');if(p.image_url){v.src=p.image_url.replace(/^https:\/\/pnume\.me\//,'');v.alt=''}d.appendChild(v);
-    var m=mk('div'),st=!p.active?'내려 둠':p.starts_at>t?'띄울 예정':p.ends_at&&p.ends_at<t?'기간이 끝남':'띄우는 중';m.appendChild(mk('b',null,p.title));m.appendChild(mk('small',st==='띄우는 중'?'on':null,st));m.appendChild(mk('small',null,p.starts_at+' ~ '+(p.ends_at||'기한 없음')));d.appendChild(m);
-    var a=mk('div'),b1=mk('button',null,'고치기'),b2=mk('button',null,p.active?'내리기':'띄우기'),b3=mk('button','dl','지우기');
-    b1.onclick=function(){cards($('ppP'),[{type:'popup_update',id:p.id,title:p.title,body:p.body,link_url:p.link_url||'',link_label:p.link_label||'',starts_at:p.starts_at,ends_at:p.ends_at||'',_pick:1}],'직접 고침',null,'ppM');note('ppM','',1);$('ppP').scrollIntoView({behavior:'smooth',block:'nearest'})};
-    var run=async function(ty){var z=await sb.rpc('admin_apply',{p_command:'직접 조작',p_ops:[{type:ty,id:p.id}]});if(z.error){note('ppM','처리하지 못했습니다: '+z.error.message);return}if(ty==='popup_delete'){var f=(p.image_url||'').split('/post-images/')[1];if(f)await sb.storage.from('post-images').remove([f])}await loadPop();note('ppM','처리했습니다.',1)};
-    b2.onclick=function(){run(p.active?'popup_off':'popup_on')};b3.onclick=function(){if(confirm('「'+p.title+'」 팝업을 지울까요? 되돌릴 수 없습니다.'))run('popup_delete')};
-    [b1,b2,b3].forEach(function(b){b.type='button';a.appendChild(b)});d.appendChild(a);w.appendChild(d)});
-}
-$('ppN').onclick=function(){cards($('ppP'),[{type:'popup_create',starts_at:kday(),ends_at:kday(14),_pick:1}],'직접 만듦',null,'ppM');note('ppM','',1)};
-document.querySelectorAll('.cme button').forEach(function(b){b.onclick=function(){$('cmT').value=b.textContent+(/:$/.test(b.textContent)?'\n':'');$('cmT').focus()}});
-$('cmG').onclick=async function(){
-  var t=$('cmT').value.trim(),f=$('cmF').files[0]||null;if(t.length<4){note('cmM','하실 일을 적어 주세요.');return}
-  $('cmG').disabled=true;$('cmP').textContent='';note('cmM','AI가 할 일을 정리하는 중입니다.',1);
-  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-command',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({text:t,has_image:!!f})}),j=await r.json();
-    if(!r.ok||j.error){note('cmM',j.error||'요청을 처리하지 못했습니다.');return}
-    note('cmM',j.ops.length?'아래 내용을 확인하고 고친 뒤 실행해 주세요.':'',1);cards($('cmP'),j.ops,t,f,'cmM');if(j.reply)$('cmP').insertBefore(mk('div','cmr',j.reply),$('cmP').firstChild);loadAi()}
-  catch(e){note('cmM','연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
-  finally{$('cmG').disabled=false}
-};
-async function loadEm(){var r=await sb.rpc('login_flags'),on=!!(r.data&&r.data.email);if(r.error)return;$('emAdm').hidden=false;$('emS').textContent=on?'지금 켜져 있습니다. 로그인 화면에 단추가 보입니다.':'지금 꺼져 있습니다. 로그인 화면에 단추가 보이지 않습니다.';$('emO').textContent=on?'끄기':'켜기';
-  $('emO').onclick=async function(){if(!on&&!confirm('메일 계정을 연결하셨나요? 켜면 로그인 화면에 이메일 단추가 바로 나옵니다.'))return;var z=await sb.rpc('login_flag_set',{p_on:!on});if(z.error){$('emOM').textContent=z.error.message;return}$('emOM').textContent='';loadEm()}}
-async function loadOc(){var r=(await sb.from('member_links').select('*').eq('key','openchat').maybeSingle()).data;if(!r){note('ocM','안내 정보를 불러오지 못했습니다.');return}$('ocU').value=r.url;$('ocC').value=r.code||'';$('ocA').checked=r.active}
-$('ocF').onsubmit=async function(e){e.preventDefault();var u=$('ocU').value.trim();if(!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9\/_?=&-]+$/.test(u)){note('ocM','입장 주소는 https://open.kakao.com/ 으로 시작합니다.');return}
-  var r=await sb.from('member_links').update({url:u,code:$('ocC').value.trim()||null,active:$('ocA').checked}).eq('key','openchat').select('key');if(r.error||!r.data.length){note('ocM','저장하지 못했습니다'+(r.error?': '+r.error.message:'.'));return}note('ocM','저장했습니다. 승인 회원 화면에 바로 반영됩니다.',1)};
-async function loadAi(){
-  var own=CUR.role==='owner',r=await sb.from('ai_settings').select('*').eq('id',1).maybeSingle(),s=r.data;
-  if(!s){$('aiState').textContent='설정을 불러오지 못했습니다. 화면을 새로 고쳐 주세요.';return}
-  var u=await sb.rpc('ai_month_count'),d=function(x){return new Date(x).toLocaleString('ko-KR',{dateStyle:'medium',timeStyle:'short'})};
-  $('aiState').innerHTML=(s.key_hint?'<b>등록된 키</b> ••••'+esc(s.key_hint)+' · '+esc(d(s.key_set_at)):'<b>등록된 키가 없습니다.</b> 키를 저장하면 AI에게 시키기와 AI 글쓰기를 쓸 수 있습니다.')
-    +(s.checked_at?'<br><b>연결 '+(s.check_ok?'정상':'안 됨')+'</b> '+esc(s.check_msg)+' · '+esc(d(s.checked_at)):'')+'<br><b>이번 달</b> '+(u.data||0)+' / '+s.monthly_limit+'건'+(s.enabled?'':' · 꺼 두었습니다');
-  $('aiWn').value=s.workspace_name||'';$('aiWi').value=s.workspace_id||'';$('aiMo').value=s.model;$('aiLi').value=s.monthly_limit;$('aiEn').checked=s.enabled;
-  $('aiKeyD').hidden=!s.key_hint||!own;
-  ['aiKey','aiKeyS','aiWn','aiWi','aiMo','aiLi','aiEn'].forEach(function(i){$(i).disabled=!own});$('aiSetF').querySelector('[type=submit]').disabled=!own;
-}
-function aiSay(t,ok){var m=$('aiSetM');m.style.color=ok?'var(--ok)':'#B33';m.textContent=t}
-async function aiCheck(){
-  aiSay('연결을 확인하는 중입니다.',1);$('aiChk').disabled=true;
-  try{var s=await sb.auth.getSession(),r=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},body:JSON.stringify({action:'check'})}),j=await r.json();
-    await loadAi();aiSay(j.message||j.error||'확인하지 못했습니다.',!!j.ok)}
-  catch(e){aiSay('연결을 확인하지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}
-  $('aiChk').disabled=false}
-$('aiChk').onclick=aiCheck;
-$('aiKeyF').onsubmit=async function(e){e.preventDefault();var k=$('aiKey').value.trim();if(!k){aiSay('API 키를 붙여 넣어 주세요.');return}
-  $('aiKeyS').disabled=true;var r=await sb.rpc('ai_set_key',{p_key:k});$('aiKey').value='';k=null;$('aiKeyS').disabled=false;
-  if(r.error){aiSay(r.error.code==='P0001'?r.error.message:'키를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');return}await loadAi();aiCheck()};
-$('aiKeyD').onclick=async function(){if(!confirm('저장한 API 키를 지울까요? 지우면 AI 기능이 멈춥니다.'))return;var r=await sb.rpc('ai_clear_key');if(r.error){aiSay('지우지 못했습니다: '+r.error.message);return}await loadAi();aiSay('키를 지웠습니다. 콘솔에서도 쓰지 않는 키는 폐기해 주세요.',1)};
-$('aiSetF').onsubmit=async function(e){e.preventDefault();var i=$('aiWi').value.trim(),n=+$('aiLi').value;
-  if(i&&!/^wrkspc_[A-Za-z0-9]{4,60}$/.test(i)){aiSay('워크스페이스 ID는 wrkspc_ 로 시작합니다. 모르시면 비워 두셔도 됩니다.');return}
-  if(!(n>=1&&n<=5000)){aiSay('한 달 사용 한도는 1건에서 5,000건 사이로 적어 주세요.');return}
-  var r=await sb.rpc('ai_save_settings',{p_workspace_name:$('aiWn').value,p_workspace_id:i,p_model:$('aiMo').value,p_enabled:$('aiEn').checked,p_limit:n});
-  if(r.error){aiSay('저장하지 못했습니다: '+r.error.message);return}await loadAi();aiSay('설정을 저장했습니다.',1)};
-
-var AI_TAG=null,AI_SRC=null;
-$('aiGen').onclick=async function(){
-  var raw=$('aiRaw').value.trim(),msg=$('aiMsg');
-  if(raw.length<10){msg.textContent='원문을 붙여넣어 주세요 (10자 이상).';return}
-  msg.style.color='var(--ink-mute)';msg.textContent='AI가 초안을 작성하는 중… (수 초)';
-  $('aiGen').disabled=true;
-  try{
-    var s=await sb.auth.getSession();
-    var res=await fetch(SB_URL+'/functions/v1/ai-post',{method:'POST',
-      headers:{'Authorization':'Bearer '+s.data.session.access_token,'apikey':SB_KEY,'content-type':'application/json'},
-      body:JSON.stringify({raw:raw,category:$('aiCat').value})});
-    var j=await res.json();
-    if(!res.ok||j.error){msg.style.color='var(--bad)';msg.textContent=j.error||('오류 '+res.status);return}
-    msg.textContent='';
-    $('aiPrev').classList.remove('hide');
-    $('aiPcat').value=j.draft.category;
-    $('aiPtitle').value=j.draft.title;
-    $('aiPbody').value=j.draft.body;
-    $('aiPauthor').value=j.draft.author||'사무국';
-    AI_TAG=j.draft.author_tag;AI_SRC=j.draft.source;
-    $('aiPrev').scrollIntoView({behavior:'smooth'});
-  }catch(e){msg.style.color='var(--bad)';msg.textContent='호출 실패: '+e.message}
-  finally{$('aiGen').disabled=false}
-};
-$('aiPublish').onclick=async function(){
-  var pm=$('aiPubMsg');
-  var post={category:$('aiPcat').value,title:$('aiPtitle').value.trim(),body:$('aiPbody').value.trim()||null,
-            author:$('aiPauthor').value.trim()||'사무국',author_tag:AI_TAG,source:AI_SRC};
-  if(!post.title){pm.textContent='제목이 비어 있습니다.';return}
-  pm.style.color='var(--ink-mute)';pm.textContent='등록 중…';
-  var r=await sb.from('posts').insert(post);
-  if(r.error){pm.style.color='var(--bad)';pm.textContent='등록 실패: '+r.error.message;return}
-  pm.style.color='var(--ok)';pm.textContent='✅ 등록되었습니다 — 공지·동문소식 페이지에서 확인하세요.';
-  $('aiRaw').value='';
-};
+$('btnCancel').onclick=function(){if(CUR)renderStatus(CUR);window.scrollTo({top:0})};
 boot();
 })();
 </script>
@@ -1098,7 +761,7 @@ boot();
         <h6>회원 서비스</h6>
         <ul>
           <li><a href="login.html">로그인</a></li>
-          <li><a href="join.html">회원가입</a></li>
+          <li class="if-out"><a href="join.html">회원가입</a></li>
           <li><a href="members.html">회원 마당 (회원 전용)</a></li>
           <li><a href="mech.html">기계관 (회원 전용)</a></li>
         </ul>
@@ -1116,7 +779,6 @@ boot();
     </div>
   </div>
 </footer>
-<script src="assets/talk.js"></script>
 <script>
 function toggleDrawer(o){var d=document.getElementById('drawer');d.classList.toggle('open',o);d.setAttribute('aria-hidden',!o);document.body.style.overflow=o?'hidden':'';}
 function openLogin(e){if(e)e.preventDefault();location.href='login.html';}
@@ -1140,7 +802,6 @@ function showPane(id,btn){
 function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,10);var on=b.classList.toggle('liked');n.textContent=on?v+1:v-1;b.firstChild.textContent=(on?'♥ ':'♡ ');}
 
 </script>
-<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')||a.closest('.util,footer')))a.textContent='마이페이지';});}}catch(e){}</script>
 <script src="assets/member.js" defer></script>
 </body>
 </html>
