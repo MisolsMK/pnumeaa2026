@@ -58,11 +58,13 @@ function none(t){return el('p','no',t)}
 function st(x){return x.status==='review'?el('span','tag w','검토 중'):x.status==='returned'?el('span','tag r','돌려받음'):x.status==='paused'?el('span','tag w','쉬는 중'):null}
 function para(l,t){if(!t)return null;var d=el('div','pa');add(d,el('b',null,l),el('p',null,t));return d}
 function own(x,table,edit,img){var c=el('div','ow');if(x.mine)c.appendChild(btn('txb','고치기',edit));if(x.mine||ADM)c.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」을(를) 지울까요? 되돌릴 수 없습니다.'))return;var r=await sb.from(table).delete().eq('id',x.id).select('id');if(r.error||!r.data.length){alert(r.error?err(r.error):'지우지 못했습니다.');return}if(img)await MM.drop(sb,img);again()}));return c.childNodes.length?c:null}
+// 장비가 '우리가 만든 것들'의 그림을 함께 쓰는 때. 그 그림은 장비를 지우거나 고쳐도 남긴다
+function wp(p){return /^works\//.test(p||'')}
 // 저장: 새 사진을 올리고, 저장에 실패하면 새 사진을, 성공하면 옛 사진을 지운다
 async function save(table,x,row,file,col,s,m,done){s.disabled=true;say(m,'올리는 중입니다.',1);var up=null;
   try{if(file&&file.files[0]){up=await MM.put(sb,ME.id,await MM.shrink(file.files[0]));row[col]=up}
     var r=x?await sb.from(table).update(row).eq('id',x.id).select('id'):await sb.from(table).insert(row).select('id');if(r.error)throw r.error;if(!r.data.length)throw new Error('저장하지 못했습니다.');
-    if(up&&x&&x[col])await MM.drop(sb,x[col]);await again();if(done){var n=el('p','cm ok',done);n.setAttribute('role','status');BODY.insertBefore(n,BODY.children[1])}}
+    if(up&&x&&x[col]&&(table==='works'||!wp(x[col])))await MM.drop(sb,x[col]);await again();if(done){var n=el('p','cm ok',done);n.setAttribute('role','status');BODY.insertBefore(n,BODY.children[1])}}
   catch(e){if(up)await MM.drop(sb,up);s.disabled=false;say(m,/row-level|check constraint/.test(err(e))?'적은 내용을 다시 확인해 주세요.':err(e))}}
 function box(fb,title,parts,ok,run){fb.textContent='';var b=el('div','bx'),m=el('p','cm'),a=el('div','ca'),s=btn('btn btn-brass',ok,function(){run(s,m)});m.setAttribute('role','status');add(a,s,btn('btn btn-line','닫기',function(){fb.textContent=''}));b.appendChild(el('h3',null,title));parts.forEach(function(p){if(p)b.appendChild(p)});add(b,a,m);fb.appendChild(b);b.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function two(){var w=el('div','c2');[].forEach.call(arguments,function(n){w.appendChild(n)});return w}
@@ -75,9 +77,9 @@ function eqRoom(){
   function draw(){var f=F.eq||{};L.textContent='';var a=D.eq.filter(function(x){return (!f.c||x.category===f.c)&&(!f.r||x.region===f.r)&&(!f.m||x.modes.indexOf(f.m)>-1)});
     if(!a.length)L.appendChild(none(D.eq.length?'조건에 맞는 장비가 없습니다. 조건을 줄여 보세요.':'아직 올라온 장비가 없습니다. 쓰지 않는 시간이 있는 장비를 먼저 올려 주세요.'));
     a.forEach(function(x){var c=el('article','cd'),t=el('div','tg');c.setAttribute('data-post',x.id);if(x.photo_path)c.appendChild(pic(x.photo_path,x.title+' 사진'));add(t,el('span','tag',x.category));x.modes.forEach(function(m){t.appendChild(el('span','tag b',m))});add(t,st(x));
-      add(c,t,el('h3',null,x.title),x.spec&&el('p',null,x.spec),el('p','me',[x.org,x.region].filter(Boolean).join(' · ')),x.note&&el('p',null,x.note),el('p','me','올린 분: '+x.owner_name+(x.owner_cohort?' '+x.owner_cohort:'')));
-      if(x.mine){var w=own(x,'equipment',function(){eqForm(fb,x)},x.photo_path);w.insertBefore(btn('txb',x.status==='open'?'잠시 쉬기':'다시 열기',async function(){var r=await sb.from('equipment').update({status:x.status==='open'?'paused':'open'}).eq('id',x.id);if(r.error)alert(err(r.error));again()}),w.firstChild);c.appendChild(w)}
-      else{var h=el('div');add(c,x.status==='open'&&btn('btn btn-line','문의하기',function(){eqAsk(h,x)}),h,own(x,'equipment',null,x.photo_path))}
+      add(c,t,el('h3',null,x.title),x.spec&&el('p',null,x.spec),el('p','me',[x.org,x.region].filter(Boolean).join(' · ')),x.note&&el('p',null,x.note),el('p','me','올린 분: '+x.owner_name+(x.owner_cohort?' '+x.owner_cohort:'')),wp(x.photo_path)&&btn('txb','우리가 만든 것들에서 자세히 보기',function(){go('works')}));
+      if(x.mine){var w=own(x,'equipment',function(){eqForm(fb,x)},wp(x.photo_path)?null:x.photo_path);w.insertBefore(btn('txb',x.status==='open'?'잠시 쉬기':'다시 열기',async function(){var r=await sb.from('equipment').update({status:x.status==='open'?'paused':'open'}).eq('id',x.id);if(r.error)alert(err(r.error));again()}),w.firstChild);c.appendChild(w)}
+      else{var h=el('div');add(c,x.status==='open'&&btn('btn btn-line','문의하기',function(){eqAsk(h,x)}),h,own(x,'equipment',null,wp(x.photo_path)?null:x.photo_path))}
       if(x.status==='open')c.appendChild(TALK.fold('equipment',x.id));L.appendChild(c)});MM.paint(sb,L);TALK.scan(L)}
 }
 function eqAsk(h,x){var t=inp('area','',500,'예) 가로 300mm 시편의 평면도를 재고 싶습니다. 2월 첫 주에 가능할지요.'),ct=[ME.phone,ME.contact_email].filter(Boolean).join(', '),k=ct?chk('내 연락처('+ct+')도 알려 줍니다'):el('p','me','연락처를 함께 알리려면 마이페이지에 전화번호나 연락 이메일을 먼저 적어 주세요.');
