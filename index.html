@@ -508,7 +508,7 @@ footer a:hover{color:#fff}
 .x-hero{display:flex;flex-wrap:wrap;background:var(--navy-800);color:#fff}
 .x-hero .tx{flex:1 1 360px;box-sizing:border-box;padding:52px 40px 48px max(24px,calc((100% - 1180px)/2 + 24px));display:flex;flex-direction:column;justify-content:center;gap:14px}
 .x-hero .kk{align-self:flex-start;font-size:16px;font-weight:700;color:var(--brass-2);border-top:3px solid var(--brass);padding-top:12px}
-.x-hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.24;font-weight:900;letter-spacing:-.03em}
+.x-hero h1{font-size:clamp(28px,3vw,38px);line-height:1.28;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
 .x-hero p.ld{font-size:16px;line-height:1.7;color:var(--line);max-width:400px}
 .x-hero p.dt{font-size:15px;color:var(--on-navy)}
 .x-hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
@@ -569,17 +569,36 @@ footer a:hover{color:#fff}
 
 <section class="x-hero" id="about">
   <div class="tx">
-    <p class="kk">재경 기계동문회</p>
-    <h1>2026 정기총회를<br>마쳤습니다</h1>
-    <p class="ld">63학번부터 11학번까지 동문 25명이 모였습니다. 2027년부터는 분기마다 모이기로 했습니다.</p>
-    <p class="dt">2026. 12. 16. 글래드 여의도</p>
+    <p class="kk">행사 후기</p>
+    <h1>2026 재경 기계동문회 정기총회를 마쳤습니다</h1>
+    <p class="ld">12월 16일 저녁 글래드 여의도에 63학번부터 11학번까지 동문 25명이 모였습니다.</p>
+    <p class="dt">2026. 12. 17.</p>
     <div class="cta">
-      <a class="btn btn-brass" href="news.html?p=e7471122-c78d-4ceb-b118-f11732260d37#feed">총회 소식 보기</a>
+      <a class="btn btn-brass" href="news.html?p=e7471122-c78d-4ceb-b118-f11732260d37#feed">자세히 보기</a>
       <a class="btn btn-ghostw" href="members.html">동문 찾기</a>
     </div>
   </div>
   <div class="ph"><img src="assets/events/total26-group.jpg" width="1400" height="848" fetchpriority="high" alt="2026 정기총회를 마치고 현수막 앞에서 찍은 동문 단체 사진"></div>
 </section>
+<script>
+// 첫 화면 맨 위: 운영자가 글 고치기에서 "첫 화면 맨 위에 싣기"를 켠 글 가운데 가장 새 글을 싣습니다. 없으면 위에 적힌 글이 그대로 보입니다.
+(function(){
+var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',H=document.querySelector('.x-hero');if(!H)return;
+function put(p){if(!p||!p.id||!p.image_url||!p.title)return;
+  var q=function(s){return H.querySelector(s)},d=String(p.published_at||'').slice(0,10).split('-'),s=String(p.body||'').replace(/\s+/g,' ').trim(),m=s.match(/^(.{12,120}?[.!?])(\s|$)/);
+  var to={notice:'news.html?p='+p.id+'#notice',feed:'news.html?p='+p.id+'#feed',news:'news.html?p='+p.id+'#mnews',policy:'info.html?p='+p.id+'#policy'}[p.category]||'news.html';
+  q('.kk').textContent=p.category==='notice'?'공지':p.category==='feed'?(p.author_tag||'동문 동정'):p.category==='policy'?'산업·정책 소식':(/^\[동문 기업\]/.test(p.title)?'동문 기업':'학부 소식');
+  q('h1').textContent=p.title;q('.ld').textContent=m?m[1]:s.slice(0,100);q('.dt').textContent=d.length===3?d[0]+'. '+(+d[1])+'. '+(+d[2])+'.':'';
+  var a=q('.cta .btn-brass');a.href=to;a.textContent='자세히 보기';
+  var i=q('.ph img');if(i.getAttribute('src')!==p.image_url)i.src=p.image_url;i.alt=(p.cover&&p.cover.t)||p.title;i.style.objectPosition=(p.cover&&p.cover.pos)||'';}
+try{put(JSON.parse(localStorage.getItem('pnume_hero')||'null'))}catch(e){}
+fetch(U+'posts?status=eq.published&cover->>hero=eq.true&select=id,category,title,body,author_tag,published_at,image_url,cover&order=published_at.desc,created_at.desc&limit=1',{headers:{apikey:K}})
+.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(r){
+  if(r[0]&&r[0].image_url){put(r[0]);try{localStorage.setItem('pnume_hero',JSON.stringify(r[0]))}catch(e){}}
+  else{try{if(localStorage.getItem('pnume_hero')){localStorage.removeItem('pnume_hero');location.reload()}}catch(e){}}
+}).catch(function(){});
+})();
+</script>
 
 <div class="x-note"><p><b>알림</b>2027년 행사 시기 설문을 받고 있습니다. 로그인 없이 1분이면 됩니다. <a href="together.html#survey">설문 참여</a></p></div>
 
