@@ -127,6 +127,7 @@ nav.gnb a .lk{font-size:11px;color:var(--brass-deep);vertical-align:2px;margin-l
 .blist .no{width:34px;text-align:center;font-size:13px;color:#97A4B3;flex-shrink:0;font-weight:600}
 .blist .pin{flex-shrink:0;font-size:10.5px;font-weight:800;color:#fff;background:var(--pnu);border-radius:5px;padding:2px 8px}
 .blist .pin.b{background:var(--brass-deep)}
+.pin.fix{background:var(--navy-800)!important;color:#fff;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 8px;margin-left:4px}.blist .pin.fix{margin:0 -8px 0 0}
 .blist h5{font-size:15px;font-weight:600;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .blist .meta{flex-shrink:0;display:flex;gap:14px;font-size:12.5px;color:#97A4B3}
 .pgn{display:flex;justify-content:center;gap:6px;margin-top:26px}
@@ -361,7 +362,7 @@ footer a:hover{color:#fff}
 }
 </style>
 <style>.post.open p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;max-height:none!important}</style>
-<style>@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
+<style>@media(min-width:1100px){.util .ulg{display:none}}@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 <style>.pane{scroll-margin-top:9999px}.cong-lock p{word-break:keep-all}</style>
 <style>#notice .blist .bd{font-size:15px;line-height:1.75}#notice .blist .bd a.btn{padding:11px 20px}
 @media(max-width:640px){#notice .blist li>a,#mnews .blist li>a{flex-wrap:wrap;gap:6px 10px;padding:14px 18px}#notice .blist h5,#mnews .blist h5{flex:1 1 100%;order:3;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.5}#notice .blist .meta,#mnews .blist .meta{margin-left:0}}</style>
@@ -371,7 +372,7 @@ footer a:hover{color:#fff}
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a href="login.html">로그인</a><span class="dot"></span>
+    <a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span>
     <a href="join.html">회원가입</a><span class="dot"></span>
     <a href="#footer">문의하기</a>
   </div>
@@ -642,11 +643,11 @@ function fd(d){return d?d.replace(/-/g,'.'):''}
 function tcn(id){var t=el('span');t.setAttribute('data-tc',id);return t}
 function tkd(id){var t=el('div');t.setAttribute('data-talk',id);t.setAttribute('data-kind','post');return t}
 // 공지사항 — 클릭하면 본문 펼침
-get('posts?category=eq.notice&select=id,title,body,author,pin,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=50').then(function(rows){
+get('posts?category=eq.notice&select=id,title,body,author,pin,pinned,published_at,image_url,link_url&order=pinned.desc,published_at.desc,created_at.desc&limit=50').then(function(rows){
   if(!rows.length)return;var ul=document.querySelector('#notice .blist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
     var li=el('li'),a=el('a');a.href='#';
-    li.setAttribute('data-post',p.id);a.appendChild(el('span','pin',p.pin||'공지'));a.appendChild(el('h5',null,p.title));
+    li.setAttribute('data-post',p.id);if(p.pinned)a.appendChild(el('span','pin fix','고정'));a.appendChild(el('span','pin',p.pin||'공지'));a.appendChild(el('h5',null,p.title));
     var m=el('span','meta');m.appendChild(el('span',null,p.author));m.appendChild(el('span',null,fd(p.published_at)));m.appendChild(tcn(p.id));a.appendChild(m);
     a.onclick=function(e){e.preventDefault();if(p.body)li.classList.toggle('open')};
     li.appendChild(a);if(p.body){var bd=el('div','bd',p.body),lk=/^https?:\/\//.test(p.link_url||'')?p.link_url:'';if(p.image_url){var im=el('img'),w=el('a');im.src=p.image_url;im.alt=p.title;im.loading='lazy';im.style.cssText='width:100%;height:auto;border-radius:10px;margin-top:14px;display:block;border:1px solid var(--line)';w.href=lk||p.image_url;w.style.cssText='display:block;padding:0;border:0';w.appendChild(im);bd.appendChild(w)}if(lk){var lb=el('a','btn btn-brass','바로 가기');lb.href=lk;lb.style.cssText='display:inline-block;margin-top:14px';bd.appendChild(lb)}bd.appendChild(tkd(p.id));li.appendChild(bd)}li.dataset.q=(p.title+' '+(p.body||'')).toLowerCase();ul.appendChild(li);
@@ -654,19 +655,19 @@ get('posts?category=eq.notice&select=id,title,body,author,pin,published_at,image
   var q=document.getElementById('ntQ'),nn=document.getElementById('ntN'),ff=function(){var v=q.value.trim().toLowerCase(),c=0;[].forEach.call(ul.children,function(l){var ok=!v||l.dataset.q.indexOf(v)>-1;l.style.display=ok?'':'none';if(ok)c++});nn.textContent=c};q.oninput=ff;document.getElementById('ntB').onclick=ff;ff();TALK.scan(ul);
 }).catch(function(){});
 // 동문 동정
-get('posts?category=eq.feed&select=id,title,body,author,author_tag,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=60').then(function(rows){
+get('posts?category=eq.feed&select=id,title,body,author,author_tag,pinned,published_at,image_url,link_url&order=pinned.desc,published_at.desc,created_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var g=document.getElementById('feedgrid');if(!g)return;g.textContent='';
   rows.forEach(function(p){
     var isEv=p.author_tag==='행사 후기';
     var art=el('article','post');art.setAttribute('data-post',p.id);art.setAttribute('data-c',isEv?'event':'news');
     var who=el('div','who');who.appendChild(el('span','av'+(isEv?'':' b'),(p.author||'사')[0]));
-    var d=el('div'),nm=el('span','nm',p.author+' ');nm.appendChild(el('span','gi',p.author_tag||'동문 소식'));d.appendChild(nm);d.appendChild(el('time',null,fd(p.published_at)));who.appendChild(d);
+    var d=el('div'),nm=el('span','nm',p.author+' ');if(p.pinned)nm.appendChild(el('span','pin fix','고정'));nm.appendChild(el('span','gi',p.author_tag||'동문 소식'));d.appendChild(nm);d.appendChild(el('time',null,fd(p.published_at)));who.appendChild(d);
     who.appendChild(el('span','cat',isEv?'행사 후기':'동문 동정'));art.appendChild(who);
     art.appendChild(el('h4',null,p.title));if(p.body)art.appendChild(el('p',null,p.body));if(p.image_url){var im=document.createElement('img');im.src=p.image_url;im.loading='lazy';im.style.cssText='width:100%;border-radius:10px;margin-top:10px;display:block';art.appendChild(im);}if(p.link_url){var lk=document.createElement('a');lk.href=p.link_url;lk.target='_blank';lk.rel='noopener';lk.textContent='원문 보기 ↗';lk.style.cssText='display:inline-block;margin-top:8px;font-size:12.5px;color:var(--pnu);font-weight:700';art.appendChild(lk);}if(p.body){art.style.cursor='pointer';art.title='눌러서 전체 보기';art.onclick=function(e){if(e.target.closest('a,.tkf'))return;art.classList.toggle('open')};}art.appendChild(TALK.fold('post',p.id));g.appendChild(art);
   });TALK.scan(g);
 }).catch(function(){});
 // 학부·기계 뉴스
-get('posts?category=eq.news&select=id,title,source,link_url,body,image_url,published_at&order=published_at.desc&limit=60').then(function(rows){
+get('posts?category=eq.news&select=id,title,source,link_url,body,image_url,published_at&order=published_at.desc,created_at.desc&limit=60').then(function(rows){
   if(!rows.length)return;var ul=document.getElementById('mnewslist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
     var li=el('li'),a=el('a');
@@ -757,7 +758,7 @@ async function init(){
 init();
 })();
 </script>
-<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
+<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')||a.closest('.util,footer')))a.textContent='마이페이지';});}}catch(e){}</script>
 <script src="assets/member.js" defer></script>
 <script src="assets/community.js" defer></script>
 <script>(function(){var s=document.querySelector('.subtabs');if(!s)return;function v(){var a=s.querySelector('a.on');if(a)s.scrollLeft=a.offsetLeft-s.offsetLeft-(s.clientWidth-a.offsetWidth)/2}window.addEventListener('load',v);s.addEventListener('click',function(){setTimeout(v,0)});window.addEventListener('hashchange',function(){setTimeout(v,0)})})();</script>

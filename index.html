@@ -364,7 +364,7 @@ footer a:hover{color:#fff}
 .post img{max-height:210px;object-fit:cover}
 .post.open img{max-height:none;object-fit:contain}
 .post:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(11,31,51,.10)}</style>
-<style>@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
+<style>@media(min-width:1100px){.util .ulg{display:none}}@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 <style>.hbiz{background:#fff;padding:0 0 88px}.hbiz ul{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}.hbiz li{border-top:2px solid var(--navy-800);padding-top:16px}.hbiz h3{font-family:var(--serif);font-size:19px;color:var(--navy-800)}.hbiz p{font-size:14.5px;color:var(--ink-soft);margin-top:7px;line-height:1.75}@media(max-width:1024px){.hbiz ul{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hbiz ul{grid-template-columns:1fr;gap:22px}}</style>
 </head>
 <body data-page="index.html">
@@ -372,7 +372,7 @@ footer a:hover{color:#fff}
 <!-- TRIAL:시작 (공식 오픈 때 이 줄을 지웁니다) --><style>.trial{background:var(--brass-soft);color:var(--navy-900);font-size:13.5px;text-align:center;padding:8px 16px;line-height:1.5}</style><div class="trial">시범 운영 중입니다. 2027년 1월 말에 공식 오픈합니다.</div><!-- TRIAL:끝 -->
 <div class="util">
   <div class="wrap">
-    <a href="login.html">로그인</a><span class="dot"></span>
+    <a class="ulg" href="login.html">로그인</a><span class="dot ulg"></span>
     <a href="join.html">회원가입</a><span class="dot"></span>
     <a href="#footer">문의하기</a>
   </div>
@@ -815,7 +815,7 @@ fetch(U+'popups?select=id,title,body,image_url,link_url,link_label&order=created
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fd(s){try{var d=new Date(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}catch(e){return ''}}
-fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url,link_url&order=pinned.desc,published_at.desc&limit=6',{headers:{apikey:K}})
+fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at,image_url,link_url&order=published_at.desc,created_at.desc&limit=6',{headers:{apikey:K}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
   var g=document.getElementById('feed');if(!g||!rows.length)return;g.textContent='';
   rows.forEach(function(p){
@@ -837,7 +837,7 @@ fetch(U+'posts?category=eq.feed&select=title,body,author,author_tag,published_at
 <script>
 (function(){
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
-fetch(U+'posts?category=eq.notice&select=title,body,pin,published_at&order=pinned.desc,published_at.desc&limit=4',{headers:{apikey:K}})
+fetch(U+'posts?category=eq.notice&select=title,body,pin,published_at&order=published_at.desc,created_at.desc&limit=4',{headers:{apikey:K}})
 .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
   if(!rows.length)return;var ul=document.querySelector('.nlist');if(!ul)return;ul.textContent='';
   rows.forEach(function(p){
@@ -865,7 +865,7 @@ fetch(U+'/rest/v1/events?select=title,held_on,place,event_photos(image_url,capti
     var c=document.createElement('span');c.className='cap';var b=document.createElement('b');b.textContent=x[1].caption||e.title;var s=document.createElement('span');var q=e.held_on.split('-');s.textContent=q[0]+'. '+(+q[1])+'. '+(+q[2])+' · '+e.title;c.appendChild(b);c.appendChild(s);a.appendChild(i);a.appendChild(c);g.appendChild(a)});
 }).catch(function(){})})();
 </script>
-<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')))a.textContent='마이페이지';});}}catch(e){}</script>
+<script>try{if(Object.keys(localStorage).some(function(k){return k.indexOf('sb-')===0&&k.indexOf('-auth-token')>-1})){document.querySelectorAll('button.btn.btn-line').forEach(function(b){if(b.textContent.trim()==='로그인')b.textContent='마이페이지';});document.querySelectorAll('a').forEach(function(a){if(a.textContent.trim()==='로그인'&&(a.getAttribute('href')==='#'||a.getAttribute('onclick')||a.closest('.util,footer')))a.textContent='마이페이지';});}}catch(e){}</script>
 <script src="assets/member.js" defer></script>
 </body>
 </html>
