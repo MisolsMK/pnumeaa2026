@@ -118,7 +118,7 @@
 .ticker a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board{background:var(--paper);padding:84px 0 90px}
 .board-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.board-more{display:flex;justify-content:center;margin-top:34px}
+.board-more{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:34px}
 .notice{padding:84px 0;background:#fff}
 .notice .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;margin-top:34px}
 .nlist li{border-bottom:1px solid var(--line)}
@@ -240,7 +240,7 @@
     <div class="board-head">
       <div>
         <h2 class="sec-title">동문 동정 보드</h2>
-        <p class="sec-desc">동문들 근황과 행사 후기를 올리는 게시판입니다. 로그인하면 누구나 쓸 수 있습니다.</p>
+        <p class="sec-desc">동문 근황과 행사 후기, 학부 소식을 함께 싣습니다. 동정과 후기는 로그인하면 누구나 쓸 수 있습니다.</p>
       </div>
       <button class="btn btn-brass" onclick="location.href='news.html#write'">글쓰기</button>
     </div>
@@ -248,10 +248,11 @@
       <button class="tab on" data-f="all" onclick="filterFeed(this)">전체</button>
       <button class="tab" data-f="news" onclick="filterFeed(this)">동문 동정</button>
       <button class="tab" data-f="event" onclick="filterFeed(this)">행사 후기</button>
+      <button class="tab" data-f="dept" onclick="filterFeed(this)">학부 소식</button>
       <button class="tab" data-f="cong" onclick="filterFeed(this)">경조사 (회원)</button>
     </div>
     <div class="bg" id="feed"></div>
-    <div class="board-more"><a class="btn btn-line" href="news.html#feed">동정 보드 전체 보기</a></div>
+    <div class="board-more"><a class="btn btn-line" href="news.html#feed">동문 동정 전체 보기</a><a class="btn btn-line" href="news.html#mnews">학부 소식 전체 보기</a></div>
   </div>
 </section>
 
@@ -415,7 +416,8 @@ function filterFeed(btn){
   btn.classList.add('on');
   var f=btn.dataset.f;
   if(f==='cong'){location.href='news.html#cong';return}
-  document.querySelectorAll('#feed [data-c]').forEach(function(p){p.hidden=!(f==='all'||p.dataset.c===f)});
+  // 전체는 동문 쪽과 학부 쪽 새 글을 반씩(data-top), 분류를 고르면 그 분류의 새 글 여섯 건까지 보입니다
+  var n=0;document.querySelectorAll('#feed [data-c]').forEach(function(p){var ok=f==='all'?p.hasAttribute('data-top'):(p.dataset.c===f&&n<6);p.hidden=!ok;if(ok)n++});
 }
 (function(){
   var t=new Date('2026-12-16T00:00:00+09:00'), now=new Date();
@@ -491,10 +493,18 @@ fetch(U+'popups?select=id,title,body,image_url,link_url,link_label,sort&order=so
 var U='https://uzfocbhtydbxtsginzkb.supabase.co/rest/v1/',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet';
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function fd(s){try{var d=new Date(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}catch(e){return ''}}
-fetch(U+'posts?category=eq.feed&select=id,title,body,author,author_tag,published_at,image_url,cover&order=published_at.desc,created_at.desc&limit=6&apikey='+K)
-.then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){
-  var g=document.getElementById('feed');if(!g||!rows.length)return;g.textContent='';
-  rows.forEach(function(p){p.date=p.published_at;p.label=p.author_tag||'동문 동정';var c=BOARD.card(p,{href:'news.html?p='+p.id+'#feed'});c.setAttribute('data-c',p.author_tag==='행사 후기'?'event':'news');g.appendChild(c)});
+// 동문 동정과 학부 소식을 함께 싣습니다. 학부 소식은 학부·동문 뉴스 가운데 기부 명패와 동문 기업 글을 뺀 것입니다(news.html의 '학부 소식'과 같은 기준).
+var Q='&status=eq.published&select=id,title,body,author,author_tag,published_at,created_at,image_url,cover&order=published_at.desc,created_at.desc&limit=6&apikey='+K;
+function get(q){return fetch(U+'posts?'+q+Q).then(function(r){if(!r.ok)throw 0;return r.json()})}
+Promise.all([get('category=eq.feed'),get('category=eq.news&or='+encodeURIComponent('(source.is.null,source.neq.학부 발전기금)')+'&title=not.like.'+encodeURIComponent('[동문 기업]*')).catch(function(){return []})]).then(function(r){
+  var g=document.getElementById('feed'),rows=r[0].map(function(p){p.c=p.author_tag==='행사 후기'?'event':'news';p.label=p.author_tag||'동문 동정';p.href='news.html?p='+p.id+'#feed';return p})
+    .concat(r[1].map(function(p){p.c='dept';p.label='학부 소식';p.href='news.html?p='+p.id+'#mnews';return p}));
+  if(!g||!rows.length)return;g.textContent='';
+  rows.sort(function(a,b){return a.published_at<b.published_at?1:a.published_at>b.published_at?-1:a.created_at<b.created_at?1:a.created_at>b.created_at?-1:0});
+  // 전체에서는 한쪽 글이 다른 쪽을 밀어내지 않게 동문 쪽 세 건, 학부 쪽 세 건을 날짜순으로 섞어 보입니다. 한쪽이 모자라면 다른 쪽으로 채웁니다.
+  var na=Math.min(3,r[0].length),nd=Math.min(6-na,r[1].length);na=Math.min(6-nd,r[0].length);
+  rows.forEach(function(p){if(p.c==='dept'?nd-->0:na-->0)p.top=1});
+  rows.forEach(function(p){p.date=p.published_at;var c=BOARD.card(p,{href:p.href});c.setAttribute('data-c',p.c);if(p.top)c.setAttribute('data-top','');else c.hidden=true;g.appendChild(c)});
 }).catch(function(){});
 })();
 </script>
