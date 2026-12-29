@@ -23,7 +23,7 @@ function keep(){var k=KIND;(document.fonts&&document.fonts.ready||Promise.resolv
 function none(){document.documentElement.classList.remove('oc-wait');[].forEach.call(B,function(h){h.hidden=true;h.textContent=''});try{localStorage.removeItem(CK)}catch(e){}}
 // 자리는 head.js가 화면을 그리기 전에 잡아 둡니다(html.oc-wait). 손님에게는 지난번과 같은 안내를 바로 그립니다.
 if(C&&C.k==='g'&&!signed())draw('동문 카카오톡방이 열려 있습니다',[GT],'login.html','로그인하고 들어가기');
-function guest(wait){return fetch(U+'/rest/v1/rpc/openchat_open',{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:'{}'}).then(function(r){return r.ok?r.json():false}).then(function(on){if(!on)return none();KIND=wait?'w':'g';
+function guest(wait){return fetch(U+'/rest/v1/rpc/openchat_open?apikey='+K).then(function(r){return r.ok?r.json():false}).then(function(on){if(!on)return none();KIND=wait?'w':'g';
   draw('동문 카카오톡방이 열려 있습니다',[wait?'가입 승인을 기다리고 계십니다. 승인되면 이 자리에 입장 버튼이 나옵니다.':GT],'login.html',wait?'마이페이지':'로그인하고 들어가기')})}
 function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)})}
 (async function(){

@@ -14,8 +14,17 @@
 <meta property="og:title" content="참여하기 | 부산대학교 기계동문회"><meta property="og:description" content="행사 설문, 동문 소식 제보, 사업 참여 신청을 받습니다."><meta property="og:url" content="https://pnu-me.org/together.html">
 <meta property="og:image" content="https://pnu-me.org/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://uzfocbhtydbxtsginzkb.supabase.co" crossorigin>
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.91.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.90.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.89.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.88.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.87.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.86.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.85.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.82.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2-dynamic-subset/PretendardVariable.subset.81.woff2">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script src="assets/head.js"></script>
 <style>@media(min-width:1100px){.util .ulg{display:none}}@media(min-width:1025px){.hd{gap:14px}.brand{flex:none}.brand .nm>span{display:none}.brand .nm b{white-space:nowrap}nav.gnb a{padding:10px 7px;white-space:nowrap}}@media(min-width:1025px) and (max-width:1240px){nav.gnb a{font-size:14px;padding:10px 5px}}@media(min-width:1025px) and (max-width:1099px){nav.gnb,.hd-cta .btn-line{display:none}.burger{display:flex}}</style>
 </head>
@@ -254,7 +263,7 @@ var L={"events": [["golf", "골프대회"], ["hike", "등반대회"], ["assembly
 function $(i){return document.getElementById(i)}
 function post(p,b){return fetch(U+p,{method:'POST',headers:{apikey:K,'content-type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)}).then(function(r){if(r.ok)return r;return r.json().catch(function(){return {}}).then(function(j){throw new Error(j.code==='P0001'?j.message:'보내지 못했습니다. 잠시 뒤 다시 시도하시거나 사무국(051-510-1463)으로 알려 주세요.')})})}
 function bars(){
-  fetch(U+'rpc/survey_summary',{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:'{}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  fetch(U+'rpc/survey_summary?apikey='+K).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
     $('svTotal').textContent=d.total?('동문 '+d.total+'분이 답해 주셨습니다. 여러 개를 고를 수 있어 합계는 응답 수보다 클 수 있습니다.'):'아직 응답이 없습니다. 첫 번째로 답해 주세요.';
     var w=$('svBars');w.textContent='';if(!d.total)return;
     [['events','참여하고 싶은 행사'],['season','편한 시기'],['dayslot','편한 요일'],['region','계신 지역'],['fee','알맞은 참가비']].forEach(function(g){

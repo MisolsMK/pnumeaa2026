@@ -20,7 +20,7 @@ function two(){var w=el('div','c2');[].forEach.call(arguments,function(n){w.appe
 function para(l,t){if(!t)return null;var d=el('div','pa');add(d,el('b',null,l),el('p',null,t));return d}
 
 /* ---------- 기업 이야기 (공개) ---------- */
-fetch(U+'/rest/v1/posts?select=id,title,body,published_at,source,link_url,image_url,cover&status=eq.published&title=like.'+encodeURIComponent('[동문 기업]*')+'&order=published_at.desc&limit=60',{headers:{apikey:K}}).then(function(r){return r.ok?r.json():[]}).then(function(L){if(!L.length)return;var S=document.getElementById('story'),w=S.querySelector('.st');
+fetch(U+'/rest/v1/posts?select=id,title,body,published_at,source,link_url,image_url,cover&status=eq.published&title=like.'+encodeURIComponent('[동문 기업]*')+'&order=published_at.desc&limit=60&apikey='+K).then(function(r){return r.ok?r.json():[]}).then(function(L){if(!L.length)return;var S=document.getElementById('story'),w=S.querySelector('.st');
   L.forEach(function(x){x.title=x.title.replace(/^\[동문 기업\]\s*/,'');x.date=x.published_at;x.label='동문 기업';x.kind='post';x.meta=[x.source];w.appendChild(BOARD.card(x))});TALK.scan(w);S.hidden=false}).catch(function(){});
 
 /* ---------- 동문기업 인증 ---------- */

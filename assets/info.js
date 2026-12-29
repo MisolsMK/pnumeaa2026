@@ -16,7 +16,8 @@ function md(s){var a=s.split('-');return +a[1]+'. '+ +a[2]+'. ('+wd(s)+')'}
 function ymd(s){var a=s.split('-');return +a[0]+'. '+ +a[1]+'. '+ +a[2]+'.'}
 function left(s){return Math.round((new Date(s)-new Date(day()))/864e5)}
 function signed(){try{return Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)})}catch(e){return false}}
-function pub(p,body){return fetch(U+'/rest/v1/'+p,{method:body?'POST':'GET',headers:{apikey:K,'content-type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+// DB에 보내는 공개 조회는 키를 주소에 붙여 보냅니다. 머리(header)에 실으면 브라우저가 요청마다 사전 확인을 한 번 더 보내 그만큼 늦어집니다.
+function pub(p,body){return (body?fetch(U+'/rest/v1/'+p,{method:'POST',headers:{apikey:K,'content-type':'application/json'},body:JSON.stringify(body)}):fetch(U+'/rest/v1/'+p+(p.indexOf('?')<0?'?':'&')+'apikey='+K)).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
 function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)})}
 async function who(){if(!signed())return;try{await lib();sb=window.supabase.createClient(U,K);var s=(await sb.auth.getSession()).data.session;if(!s)return;ME=(await sb.from('profiles').select('id,name,status,role').eq('id',s.user.id).maybeSingle()).data;OK=!!ME&&ME.status==='approved';ADM=OK&&(ME.role==='admin'||ME.role==='owner')}catch(e){}}
 function fld(label,n,tip){var x=el('label','cf');x.appendChild(el('span',null,label));x.appendChild(n);if(tip)x.appendChild(el('small',null,tip));return x}

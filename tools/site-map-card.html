@@ -1,0 +1,46 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<!-- "홈페이지 한눈에 보기" 그림의 원본입니다. 메뉴가 바뀌면 여기를 고친 뒤 다시 찍습니다.
+     팝업용(assets/popup-site-map.jpg)은 900×1125, 공지 표지용(assets/site-map.jpg)은 주소 끝에 ?w=1080 을 붙여 1080×1350으로 찍습니다. -->
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+html,body{margin:0}
+body{width:900px;height:1125px;background:#fff;font-family:'Pretendard Variable',Pretendard,sans-serif;color:#102A43;display:flex;flex-direction:column;overflow:hidden;transform-origin:0 0}
+header{background:#102A43;color:#fff;padding:38px 52px 34px;display:flex;justify-content:space-between;align-items:center}
+header b{display:block;font-size:50px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+header span{display:block;margin-top:6px;font-size:25px;color:#C9D6E3}
+header img{width:150px}
+/* 팝업에서는 오른쪽 위에 닫기 단추가 겹치므로 그 자리를 비워 둡니다(?w= 가 없을 때) */
+body:not(.cover) header{padding-right:176px}
+main{flex:1;padding:26px 52px 0;display:flex;flex-direction:column}
+h2{margin:0;font-size:29px;font-weight:800;padding-bottom:10px;border-bottom:4px solid #005BAC;color:#005BAC}
+h2.m{color:#9A6B1E;border-color:#C89342;margin-top:24px}
+dl{margin:0}
+dl div{display:flex;align-items:baseline;gap:22px;padding:11px 0;border-bottom:1px solid #DCE3EA}
+dt{flex:0 0 240px;font-size:33px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+dd{margin:0;font-size:30px;color:#3E5266;letter-spacing:-.01em;white-space:nowrap}
+footer{margin:22px 52px 34px;background:#F6E7CF;border-radius:16px;padding:19px 28px;font-size:28px;letter-spacing:-.01em;white-space:nowrap}
+footer b{font-weight:800;margin-right:10px}
+</style></head><body>
+<header><div><b>홈페이지 한눈에 보기</b><span>부산대학교 기계동문회 pnu-me.org</span></div><img src="../assets/logo-me-white.svg" alt=""></header>
+<main>
+<h2>누구나 봅니다</h2>
+<dl>
+<div><dt>동문회 소개</dt><dd>인사말, 조직도, 임원진, 회칙·정관</dd></div>
+<div><dt>공지·동문소식</dt><dd>공지, 동문 동정, 학부·동문 뉴스</dd></div>
+<div><dt>행사·갤러리</dt><dd>행사 신청, 사진, 기술·산업 세미나</dd></div>
+<div><dt>정보 마당</dt><dd>기계인 달력, 지원사업 공고, 자료실</dd></div>
+<div><dt>동문 기업</dt><dd>기업 목록, 기업 이야기</dd></div>
+<div><dt>장학·후원</dt><dd>후원 안내, 명예의 전당, 굿즈</dd></div>
+<div><dt>회비 안내</dt><dd>연회비, 종신회비, 혜택</dd></div>
+<div><dt>참여하기</dt><dd>행사 설문, 소식 알리기</dd></div>
+</dl>
+<h2 class="m">승인 회원이 봅니다</h2>
+<dl>
+<div><dt>회원 마당</dt><dd>동문 찾기, 게시판, 경조사, 모임</dd></div>
+<div><dt>기계관</dt><dd>교수·연구실, 장비 품앗이, 상담</dd></div>
+<div><dt>마이페이지</dt><dd>내 정보, 회비와 행사 신청 내역</dd></div>
+</dl>
+</main>
+<footer><b>가입 방법</b>로그인 → 성명과 학번 적기 → 운영자 승인</footer>
+<script>var w=+new URLSearchParams(location.search).get('w');if(w){document.body.className='cover';document.body.style.transform='scale('+w/900+')'}</script>
+</body></html>
