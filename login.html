@@ -181,6 +181,7 @@
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
     <div class="fld"><label for="fCohort">학번 <small id="fCoS">(숫자만. 예: 99)</small></label><input id="fCohort" maxlength="20" placeholder="99" data-coh inputmode="numeric" autocomplete="off"></div>
+    <div class="fld"><label id="fCrL">과정 <small>(부산대 기계에 처음 입학한 과정)</small></label><div class="kd" role="radiogroup" aria-labelledby="fCrL"><label><input type="radio" name="fCourse" value="" checked> 학부</label><label><input type="radio" name="fCourse" value="ms"> 석사</label><label><input type="radio" name="fCourse" value="phd"> 박사</label></div><small class="hn">대학원부터 다니신 분은 석사나 박사를 고르고 대학원 입학 학번을 적어 주세요. 이름 옆에 '홍길동 석10', '홍길동 박15'처럼 표시합니다. 석박사 통합과정은 석사를 고릅니다.</small></div>
     <h4 class="fg">연락처</h4>
     <div class="fld"><label>연락처 <small>(선택, 승인 확인용)</small></label><input id="fPhone" maxlength="20" placeholder="010-0000-0000"></div>
     <div class="fld"><label for="fEmail">연락 이메일 <small>(선택, 사무국 연락용)</small></label><input id="fEmail" type="email" maxlength="254" placeholder="name@example.com" autocomplete="email" inputmode="email"><small class="hn">명부에는 나오지 않습니다. 인사를 주고받을 때 본인이 고른 상대에게만 전화번호와 함께 전해집니다.</small></div>
@@ -230,7 +231,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/talk.js"></script>
+<script src="assets/talk.js?v=2"></script>
 <script src="assets/club.js"></script>
 <script>
 (function(){
@@ -296,6 +297,7 @@ function setKind(k){[].forEach.call(document.querySelectorAll('[name=fKind]'),fu
 function fillForm(p){
   if(p.name)$('fName').value=p.name;
   if(p.cohort)$('fCohort').value=COH(p.cohort);
+  [].forEach.call(document.querySelectorAll('[name=fCourse]'),function(r){r.checked=r.value===(p.course||'')});
   setKind(p.kind==='staff'?'staff':'alumni');$('fStaff').value=p.staff_title||'';$('fEmail').value=p.contact_email||'';
   if(p.phone)$('fPhone').value=p.phone;
   if(p.company)$('fCompany').value=p.company;
@@ -309,7 +311,7 @@ function fillForm(p){
 function renderStatus(p){
   show('authStatus');CLUB.mine($('myBox'),sb,p);CLUB.leave($('myLeave'),sb,p);
   var st=STAT[p.status]||STAT.pending,ok=p.status==='approved',nm=lab(p)+(p.kind==='staff'?'님':' 동문님');
-  $('meName').textContent=lab(p);$('meSub').textContent=[p.kind==='staff'?'교직원':'',p.cohort?p.cohort+'학번':''].filter(Boolean).join(' · ');$('meJob').textContent=[p.company,p.job_title].filter(Boolean).join(' · ');
+  $('meName').textContent=lab(p);$('meSub').textContent=[p.kind==='staff'?'교직원':'',COHF(p.cohort,p.course)].filter(Boolean).join(' · ');$('meJob').textContent=[p.company,p.job_title].filter(Boolean).join(' · ');
   $('meStatus').innerHTML='<span class="stat-badge '+st[1]+'">'+st[0]+'</span>'+(ROLE[p.role]?' <span class="stat-badge" style="background:var(--navy-100);color:var(--pnu)">'+ROLE[p.role]+'</span>':'');
   $('mePh').classList.add('hide');$('meIn').classList.remove('hide');$('meIn').textContent=(p.name||'').slice(0,1);
   phUrl(p.photo_path).then(function(u){if(u){$('mePh').src=u;$('mePh').classList.remove('hide');$('meIn').classList.add('hide')}});
@@ -361,7 +363,7 @@ async function logins(){
   if(/otp_expired/.test(LINK.get('error_code')||''))return;$('guestMsg').textContent=e==='access_denied'?'로그인을 취소하셨습니다. 다시 하시려면 단추를 눌러 주세요.':'로그인하지 못했습니다. 다시 눌러 주시고, 계속 안 되면 사무국(051-510-1463)으로 알려 주세요.'})();
 
 $('btnSaveProfile').onclick=async function(){
-  var name=$('fName').value.trim(),ct=$('fCohort').value.trim(),cohort=COH(ct),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim();
+  var name=$('fName').value.trim(),ct=$('fCohort').value.trim(),cohort=COH(ct),phone=$('fPhone').value.trim(),kr=document.querySelector('[name=fKind]:checked'),kind=kr&&kr.value==='staff'?'staff':'alumni',stt=$('fStaff').value.trim().replace(/\s+/g,' '),em=$('fEmail').value.trim(),cr=document.querySelector('[name=fCourse]:checked'),crs=cr&&(cr.value==='ms'||cr.value==='phd')?cr.value:null;
   if(!name){$('profileMsg').textContent='성명은 필수입니다.';return}
   if(kind==='staff'){if(!stt||stt.length>12||/[<>"'\\\/&]/.test(stt)){$('profileMsg').textContent='교직원은 직함을 적어 주세요. 예: 교수, 조교 (12자까지, 기호 없이)';return}}
   else if(!ct){$('profileMsg').textContent='학번을 숫자로 적어 주세요. 예: 99';return}
@@ -373,7 +375,7 @@ $('btnSaveProfile').onclick=async function(){
   var fail=async function(m){btn.disabled=false;$('profileMsg').textContent=m;if(up)await st.remove([up])};
   if(PH.del)path=null;
   if(PH.isNew){phDraw();var blob=await new Promise(function(r){$('phV').toBlob(r,'image/jpeg',.86)});var n=uid+'/'+crypto.randomUUID()+'.jpg';var q=await st.upload(n,blob,{contentType:'image/jpeg'});if(q.error)return fail('사진을 올리지 못했습니다: '+q.error.message);up=path=n}
-  var r=await sb.from('profiles').update({name:name,cohort:cohort||null,kind:kind,staff_title:kind==='staff'?stt:null,contact_email:em||null,phone:phone||null,
+  var r=await sb.from('profiles').update({name:name,cohort:cohort||null,course:cohort?crs:null,kind:kind,staff_title:kind==='staff'?stt:null,contact_email:em||null,phone:phone||null,
     company:$('fCompany').value.trim()||null,job_title:$('fTitle').value.trim()||null,
     career:$('fCareer').value.trim()||null,region:$('fRegion').value||null,field:$('fField').value||null,job_function:$('fFunc').value||null,offer:$('fOffer').value.trim()||null,seek:$('fSeek').value.trim()||null,
     photo_path:path,homepage:ln.homepage,link_sns:ln.link_sns,link_etc:ln.link_etc,show_in_directory:$('fDir').checked}).eq('id',uid);

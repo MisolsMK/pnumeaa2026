@@ -120,11 +120,11 @@ function leave(host,sb,p){
 }
 /* ---------- 운영자: 회비 ---------- */
 async function dues(host,sb,done){
-  host.classList.add('cb');var a=await sb.from('dues').select('*').order('created_at',{ascending:false}).limit(2000),b=await sb.from('profiles').select('id,name,cohort,kind,staff_title,status').order('name'),c=await sb.from('gifts').select('*').order('created_at',{ascending:false}).limit(2000);host.textContent='';
+  host.classList.add('cb');var a=await sb.from('dues').select('*').order('created_at',{ascending:false}).limit(2000),b=await sb.from('profiles').select('id,name,cohort,course,kind,staff_title,status').order('name'),c=await sb.from('gifts').select('*').order('created_at',{ascending:false}).limit(2000);host.textContent='';
   if(a.error||b.error||c.error){host.appendChild(el('p','nt','회비와 기부 내역을 불러오지 못했습니다.'));return}
   var P={},D=a.data||[],G=c.data||[],A=D.concat(G).sort(function(x,z){return x.created_at<z.created_at?1:-1}),y=+day().slice(0,4),W=A.filter(function(d){return d.status==='reported'}),OK=A.filter(function(d){return d.status==='confirmed'}),again=function(){return dues(host,sb,done)},gy=OK.filter(function(d){return d.purpose&&+d.paid_on.slice(0,4)===y});(b.data||[]).forEach(function(p){P[p.id]=p});
   if(done)done(W.length);
-  function nm(id){var p=P[id];return p?lab(p)+(p.cohort?' '+p.cohort:''):'탈퇴한 회원'}
+  function nm(id){var p=P[id];return p?lab(p)+(p.cohort?' '+(window.COHT||String)(p.cohort,p.course):''):'탈퇴한 회원'}
   async function set(d,s,q){if(q&&!confirm(q))return;var r=await sb.rpc(d.purpose?'gift_admin_set':'dues_admin_set',{p_id:d.id,p_status:s});if(r.error)alert(err(r.error));again()}
   add(host,el('p','nt','확인을 기다리는 알림 '+W.length+'건 · '+y+'년 연회비 '+OK.filter(function(d){return d.kind==='annual'&&d.year===y}).length+'명 · 종신회원 '+OK.filter(function(d){return d.kind==='life'}).length+'명 · '+y+'년 기부·후원 '+gy.length+'건 '+won(gy.reduce(function(s,x){return s+x.amount},0))));
   W.forEach(function(d){var x=el('div','bx');add(x,el('b',null,nm(d.user_id)+' · '+dn(d)+' '+won(d.amount)),el('p','nt',kd(d.paid_on)+' 입금했다고 알림'+(d.payer?' · 입금자명 '+d.payer:'')+(d.purpose?' · 이름 공개 '+(d.credit?'동의':'원하지 않음'):'')),d.note&&el('p','nt','남기신 말: '+d.note),add(el('div','ca'),btn('btn btn-brass','통장에서 확인했습니다',function(){set(d,'confirmed')}),btn('txb d','맞지 않음',function(){set(d,'void','이 알림을 취소로 바꿀까요?')})));host.appendChild(x)});

@@ -46,11 +46,11 @@ function foot(k){var b=B();b.appendChild(el('p','src','어디서 배웠나: '+RO
   if(!ADM)return;var w=el('div','ca'),fb=el('div');w.style.marginTop='10px';if(S[k].open)w.appendChild(btn('txb','운영자: 준비 중으로 돌리기',async function(){if(!confirm('회원에게 보이지 않게 할까요? 올린 자료는 그대로 남습니다.'))return;var r=await sb.rpc('mech_room_set',{p_key:k,p_open:false});if(r.error)return alert(err(r.error));redo(k,'준비 중으로 돌렸습니다.')}));
   if(k==='expo'||k==='team')w.appendChild(btn('txb','운영자: 학부 담당 정하기',function(){staff(fb)}));add(b,w,fb)}
 async function staff(fb){
-  var a=await sb.rpc('mech_editor_list'),p=await sb.from('profiles').select('id,name,cohort,kind,staff_title').eq('status','approved').order('name');fb.textContent='';var b=el('div','bx'),m=el('p','cm');m.setAttribute('role','status');
+  var a=await sb.rpc('mech_editor_list'),p=await sb.from('profiles').select('id,name,cohort,course,kind,staff_title').eq('status','approved').order('name');fb.textContent='';var b=el('div','bx'),m=el('p','cm');m.setAttribute('role','status');
   add(b,el('h3',null,'학부 담당'),el('p','me','학부 담당은 작품과 학생팀을 올리고 고치며, 과제 제안과 약정한 분의 연락처를 봅니다. 승인된 교직원이나 학생 대표 가운데서 정해 주세요.'));if(a.error||p.error){say(m,'불러오지 못했습니다.');fb.appendChild(add(b,m));return}
   async function set(u,on){var r=await sb.rpc('mech_editor_set',{p_user:u,p_on:on});if(r.error)return say(m,err(r.error));staff(fb)}
   a.data.forEach(function(x){b.appendChild(add(el('div','ca'),el('b',null,x.name+(x.cohort?' '+x.cohort:'')),btn('txb d','담당에서 빼기',function(){set(x.user_id,false)})))});
-  var on=a.data.map(function(x){return x.user_id}),s=el('select');add(s,el('option',null,'회원을 골라 주세요'));s.firstChild.value='';p.data.filter(function(x){return on.indexOf(x.id)<0}).forEach(function(x){var o=el('option',null,(x.kind==='staff'&&x.staff_title?x.staff_title+' ':'')+x.name+(x.cohort?' '+x.cohort:''));o.value=x.id;s.appendChild(o)});
+  var on=a.data.map(function(x){return x.user_id}),s=el('select');add(s,el('option',null,'회원을 골라 주세요'));s.firstChild.value='';p.data.filter(function(x){return on.indexOf(x.id)<0}).forEach(function(x){var o=el('option',null,(x.kind==='staff'&&x.staff_title?x.staff_title+' ':'')+x.name+(x.cohort?' '+(window.COHT||String)(x.cohort,x.course):''));o.value=x.id;s.appendChild(o)});
   add(b,fld('새 담당',s),btn('btn btn-brass','담당으로 정하기',function(){if(!s.value)return say(m,'회원을 골라 주세요.');set(s.value,true)}),m);fb.appendChild(b)}
 
 /* ---------- 7단계: 졸업작품 전시 ---------- */

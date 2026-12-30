@@ -21,7 +21,7 @@ function err(e){var t=(e&&e.message)||'';return /[가-힣]/.test(t)?t:'처리하
 function msg(){var m=el('p','cm');m.setAttribute('role','status');return m}
 function chk(text){var L=el('label','ck'),c=el('input');c.type='checkbox';add(L,c,el('span',null,text));L._c=c;return L}
 function chips(L,cur,pick){var w=el('div','mo-ch');L.forEach(function(x){var b=btn(null,x[1]+(x[2]!=null?' '+x[2]:''),function(){pick(x[0])});b.setAttribute('aria-pressed',String(x[0]===cur));w.appendChild(b)});return w}
-function yr(c){var n=parseInt(c,10);return isNaN(n)?9999:n>99?n:n>=46?1900+n:2000+n}
+function yr(c){var m=/\d+/.exec(c),n=m?+m[0]:NaN;return isNaN(n)?9999:n>99?n:n>=46?1900+n:2000+n}
 function gate(box,what){box.classList.add('cmy');box.textContent='';var p=el('p','mo-in',what+' 승인 회원만 볼 수 있습니다. ');box.appendChild(p)}
 
 var st=el('style');
@@ -51,7 +51,7 @@ async function notes(){
   add(w,t,go);add(N,w,cn,m);
   if(r.error){N.appendChild(el('p','mo-no','근황을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'));return}
   var D=r.data||[];if(!D.length){N.appendChild(el('p','mo-no','아직 남긴 근황이 없습니다. 첫 줄을 남겨 주세요.'));return}
-  var G={};D.forEach(function(x){var k=x.staff?'교직원':(x.cohort?x.cohort+'학번':'학번 미상');(G[k]=G[k]||[]).push(x)});
+  var G={};D.forEach(function(x){var k=x.staff?'교직원':(x.cohort?(window.COHF||function(c){return c+'학번'})(x.cohort):'학번 미상');(G[k]=G[k]||[]).push(x)});
   var KS=Object.keys(G).sort(function(a,b){return yr(a)-yr(b)});
   N.appendChild(chips([['','전체',D.length]].concat(KS.map(function(k){return [k,k,G[k].length]})),NC,function(v){NC=v;notes()}));
   (NC?[NC]:KS).forEach(function(k){if(!G[k])return;var g=el('div','mo-g');g.appendChild(el('h4',null,k));

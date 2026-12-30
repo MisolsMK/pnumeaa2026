@@ -1,5 +1,7 @@
 // 학번은 두 자리 숫자로만 받는다. 99학번, 1999, 1999학번처럼 적어도 99만 남긴다. data-coh 를 붙인 칸에 저절로 걸린다
 window.COH=function(v){var m=String(v==null?'':v).normalize('NFKC').match(/\d+/),d=m?m[0]:'';return d.length===1?'0'+d:d.length===2?d:/^(19|20)\d\d/.test(d)?d.slice(2,4):''};
+window.COHT=function(c,k){c=String(c||'');return c?(k==='ms'?'석':k==='phd'?'박':'')+c:''};
+window.COHF=function(c,k){var m=/^([석박])?\s*(\d+)/.exec(COHT(c,k));return m?(m[1]==='석'?'석사 ':m[1]==='박'?'박사 ':'')+m[2]+'학번':''};
 (function(){function hit(e){var t=e.target;return t&&t.hasAttribute&&t.hasAttribute('data-coh')?t:null}
 function keep(e){var t=hit(e);if(!t||e.isComposing)return;var m=t.value.normalize('NFKC').match(/\d+/),d=m?m[0]:'';if(d!==t.value)t.value=d}
 document.addEventListener('input',keep);document.addEventListener('compositionend',function(e){if(hit(e))setTimeout(function(){keep({target:e.target})})});
