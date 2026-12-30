@@ -52,10 +52,11 @@
       <a class="" href="about.html">동문회 소개</a>
       <a class="" href="news.html">공지·동문소식</a>
       <a class="" href="events.html">행사·갤러리</a>
+      <a class="" href="info.html">정보 마당</a>
       <a class="" href="company.html">동문 기업</a>
       <a class="" href="support.html">장학·후원</a>
-      <a class="" href="members.html">회원 마당 <span class="lk">●</span></a>
-      <a class="" href="mech.html">기계관 <span class="lk">●</span></a>
+      <a class="" href="members.html">회원 마당 <span class="lk" title="회원 전용">●</span></a>
+      <a class="" href="mech.html">기계관 <span class="lk" title="회원 전용">●</span></a>
       <a class="" href="fee.html">회비 안내</a>
       <a class="" href="together.html">참여하기</a>
       </nav>
@@ -72,13 +73,13 @@
     <a class="m" href="about.html" >동문회 소개</a>
     <a class="m" href="news.html" >공지·동문소식</a>
     <a class="m" href="events.html" >행사·갤러리</a>
+    <a class="m" href="info.html">정보 마당 <small>달력·공고·자료실</small></a>
     <a class="m" href="company.html">동문 기업</a>
     <a class="m" href="support.html" >장학·후원</a>
     <a class="m" href="members.html" >회원 마당 <small>회원 전용</small></a>
     <a class="m" href="mech.html">기계관 <small>회원 전용</small></a>
     <a class="m" href="fee.html" >회비 안내</a>
     <a class="m" href="together.html">참여하기 <small>설문·제보</small></a>
-    <a class="m" href="info.html">정보 마당 <small>달력·공고·자료실</small></a>
     <div class="auth">
       <button class="btn btn-line" onclick="toggleDrawer(false);openLogin(event)">로그인</button>
       <a class="btn btn-brass if-out" href="join.html">회원가입</a>
@@ -215,26 +216,6 @@
   </div>
 </div>
 
-<section class="member" id="member">
-  <div class="frame"></div>
-  <div class="wrap">
-    <div class="head">
-      <h2 class="sec-title">동문 찾기</h2>
-      <p class="sec-desc">가입 승인을 받은 동문끼리만 볼 수 있고, 명부에 이름을 올릴지는 각자 정합니다.</p>
-    </div>
-    <div class="steps">
-      <div class="step"><h4>내 소개 쓰기</h4><p>사는 지역과 하는 일을 적습니다. 도와줄 수 있는 일이나 찾는 것이 있으면 같이 적어 두십시오.</p><span class="tagline">명부 공개는 본인 선택</span></div>
-      <div class="step"><h4>동문 검색</h4><p>이름이나 회사, 지역, 분야, 학번으로 찾을 수 있습니다. 자문을 구하거나 사람을 뽑을 때, 거래처를 찾을 때도 써 보십시오.</p><span class="tagline">승인된 동문만 열람</span></div>
-      <div class="step"><h4>인사 보내기</h4><p>짧은 글로 먼저 인사할 수 있습니다. 전화번호는 본인이 알려 주겠다고 한 경우에만 상대에게 보입니다.</p><span class="tagline">연락처는 본인이 동의할 때만</span></div>
-    </div>
-    <div class="cta">
-      <a class="btn btn-brass" href="members.html">동문 찾기</a>
-      <a class="btn btn-ghostw if-out" href="join.html">회원가입 신청</a><a class="btn btn-ghostw if-in" href="login.html#edit">내 소개 고치기</a>
-    </div>
-    <div data-openchat hidden style="margin-top:34px"></div>
-  </div>
-</section>
-
 <section class="board" id="board">
   <div class="wrap">
     <div class="board-head">
@@ -253,6 +234,26 @@
     </div>
     <div class="bg" id="feed"></div>
     <div class="board-more"><a class="btn btn-line" href="news.html#feed">동문 동정 전체 보기</a><a class="btn btn-line" href="news.html#mnews">학부 소식 전체 보기</a></div>
+  </div>
+</section>
+
+<section class="member" id="member">
+  <div class="frame"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2 class="sec-title">동문 찾기</h2>
+      <p class="sec-desc">가입 승인을 받은 동문끼리만 볼 수 있고, 명부에 이름을 올릴지는 각자 정합니다.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>내 소개 쓰기</h4><p>사는 지역과 하는 일을 적습니다. 도와줄 수 있는 일이나 찾는 것이 있으면 같이 적어 두십시오.</p><span class="tagline">명부 공개는 본인 선택</span></div>
+      <div class="step"><h4>동문 검색</h4><p>이름이나 회사, 지역, 분야, 학번으로 찾을 수 있습니다. 자문을 구하거나 사람을 뽑을 때, 거래처를 찾을 때도 써 보십시오.</p><span class="tagline">승인된 동문만 열람</span></div>
+      <div class="step"><h4>인사 보내기</h4><p>짧은 글로 먼저 인사할 수 있습니다. 전화번호는 본인이 알려 주겠다고 한 경우에만 상대에게 보입니다.</p><span class="tagline">연락처는 본인이 동의할 때만</span></div>
+    </div>
+    <div class="cta">
+      <a class="btn btn-brass" href="members.html">동문 찾기</a>
+      <a class="btn btn-ghostw if-out" href="join.html">회원가입 신청</a><a class="btn btn-ghostw if-in" href="login.html#edit">내 소개 고치기</a>
+    </div>
+    <div data-openchat hidden style="margin-top:34px"></div>
   </div>
 </section>
 
