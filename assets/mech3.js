@@ -3,8 +3,8 @@
 window.MECH3=function(h){
 var el=h.el,btn=h.btn,add=h.add,inp=h.inp,sel=h.sel,fld=h.fld,chk=h.chk,say=h.say,err=h.err,val=h.val,two=h.two,box=h.box,none=h.none,para=h.para,sb=h.sb,ME=h.ME,ADM=h.ADM,B=h.body;
 var ROOM={guide:['활용 안내','기계관을 어떻게 쓰는지, 회사와 상황별 예시로 보여 드립니다.'],
- labs:['교수·연구실','모교 기계공학부의 교수님과 연구실을 전공과 분야로 찾습니다.','미국 MIT Industrial Liaison Program(1948). 교수의 관심 분야를 모아 두고 기업과 이어 줍니다.'],
- collab:['협력 찾기','기업은 풀고 싶은 문제를, 교수님은 함께할 사업을 올립니다.','미국 MIT Industrial Liaison Program(1948), 부산대학교 지산학 쇼케이스의 기술매칭데이(2026)']};
+ labs:['교수·연구실','모교 기계공학부 교수님과 연구실을 전공과 분야별로 찾아보는 곳입니다.','미국 MIT Industrial Liaison Program(1948). 교수의 관심 분야를 모아 두고 기업과 이어 줍니다.'],
+ collab:['협력 찾기','회사는 맡기고 싶은 기술 문제를, 교수님은 함께 할 사업을 올리는 게시판입니다.','미국 MIT Industrial Liaison Program(1948), 부산대학교 지산학 쇼케이스의 기술매칭데이(2026)']};
 var LF=['설계·해석','재료·소재','열·유체','에너지·연소','가공·적층제조','계측·센서','로봇·자동화','제어·모빌리티','소음·진동','AI·데이터','의료·바이오','반도체·나노','원자력·방사선','품질·신뢰성'];
 var KIND=['공동연구·국책과제','기술 자문','시험·분석','기술이전·사업화','학생 과제·현장실습','채용·인재','기타'],LM=['공동연구','기술 자문','시험·분석','기술이전','학생 과제','현장실습·채용','장비 활용','특강'];
 var SIDE={need:'기업·동문이 찾습니다',offer:'교수·연구실이 찾습니다'};
@@ -12,7 +12,7 @@ var MEU='https://me.pusan.ac.kr/new/';
 var WHEN=[['기술 문제가 막혔습니다','consult','하려는 일, 해 본 것, 막힌 곳을 적으면 자문 동문 두세 분이 함께 답합니다. 자문 동문 세 분이 모이면 질문을 받기 시작합니다.'],
  ['맞는 교수님을 찾습니다','labs','전공과 분야로 걸러 보고 연구실 홈페이지까지 이어 봅니다.'],
  ['과제나 기술이전을 함께할 곳을 찾습니다','collab','글을 올리면 분야가 맞는 연구실이 함께 나옵니다.'],
- ['장비가 모자라거나 남습니다','equipment','동문 회사의 가공·측정·시험 장비를 서로 빌리고 맡깁니다.'],
+ ['장비가 모자라거나 남습니다','equipment','동문 회사끼리 가공·측정·시험 장비를 빌려 쓰는 곳입니다.'],
  ['같은 실패를 되풀이하고 싶지 않습니다','notes','먼저 겪은 분의 상황, 원인, 배운 점을 읽습니다.'],
  ['진로나 창업을 의논하고 싶습니다','mentor','주제와 지역으로 선배를 골라 상담을 청합니다.'],
  ['우리가 만든 것을 남기고 싶습니다','works','기계와 설비, 제품을 확인한 자료와 함께 기록합니다.'],
@@ -129,7 +129,7 @@ function labItem(x,fb){var d=el('details','it m3-l'),s=el('summary'),b=el('b',nu
     add(g,l,r,fm);d.appendChild(g)});return d}
 function lines(n){return n.value.split('\n').map(function(t){return t.trim()}).filter(Boolean)}
 function saveForm(fb,x){var s=inp('text',x.summary,200),t=inp('area',x.topics.join('\n'),1500),f=pick('분야',LF,x.fields),m=pick('함께할 수 있는 방식',LM,x.modes),p=inp('area',x.projects,600,'예) 2027년까지 적층제조 열교환기 실증 과제를 하고 있습니다.'),k=inp('area',x.seeking,600,'예) 시제품을 만들고 현장에서 시험해 줄 회사를 찾습니다.');
-  box(fb,'내 연구실 소개 고치기',[fld('한 줄 소개',s,'전공이 다른 분도 알아볼 말로 적어 주세요.'),fld('연구분야',t,'한 줄에 하나씩, 열두 줄까지 적습니다.'),f,m,fld('하고 있는 사업 (선택)',p,'밖에 알려도 되는 내용만 적어 주세요.'),fld('찾는 협력 (선택)',k),el('p','me','적은 내용은 승인 회원에게 보입니다. 협력 문의는 인사함으로 받습니다.')],'저장',async function(b,q){if(lines(t).length>12)return say(q,'연구분야는 열두 줄까지 적을 수 있습니다.');b.disabled=true;var r=await sb.rpc('lab_save',{p_id:x.id,p_summary:s.value,p_topics:lines(t),p_fields:f.get(),p_modes:m.get(),p_seeking:k.value,p_projects:p.value});if(r.error){b.disabled=false;return say(q,bad(r.error))}OPEN=x.id;redo('labs','저장했습니다.')})}
+  box(fb,'내 연구실 소개 고치기',[fld('한 줄 소개',s,'전공이 다른 분도 알아볼 말로 적어 주세요.'),fld('연구분야',t,'한 줄에 하나씩, 열두 줄까지 적습니다.'),f,m,fld('하고 있는 사업 (선택)',p,'밖에 알려도 되는 내용만 적어 주세요.'),fld('찾는 협력 (선택)',k),el('p','me','적은 내용은 회원들에게 보입니다. 협력 문의는 인사함으로 받습니다.')],'저장',async function(b,q){if(lines(t).length>12)return say(q,'연구분야는 열두 줄까지 적을 수 있습니다.');b.disabled=true;var r=await sb.rpc('lab_save',{p_id:x.id,p_summary:s.value,p_topics:lines(t),p_fields:f.get(),p_modes:m.get(),p_seeking:k.value,p_projects:p.value});if(r.error){b.disabled=false;return say(q,bad(r.error))}OPEN=x.id;redo('labs','저장했습니다.')})}
 function baseForm(fb,x){var o=x||{topics:[],fields:[],visible:true,position:'교수'},n=inp('text',o.prof_name,40),p=inp('text',o.position,20),j=inp('text',o.major,40,'예) 에너지시스템'),l=inp('text',o.lab_name,80),r=inp('text',o.room,100),u=inp('url',o.homepage,300,'https://'),s=inp('text',o.summary,200),t=inp('area',o.topics.join('\n'),1500),f=pick('분야',LF,o.fields),v=chk('회원에게 보입니다',o.visible);
   box(fb,x?'연구실 기본 정보 고치기':'연구실 더하기',[el('p','me','학부 홈페이지에서 확인한 내용만 적어 주세요. 저장하면 확인한 날이 오늘로 바뀝니다.'),two(fld('성함',n),fld('직위',p)),two(fld('전공',j),fld('위치 (선택)',r)),fld('연구실 이름',l),fld('홈페이지 (선택)',u),fld('한 줄 소개 (선택)',s),fld('연구분야 (선택)',t,'한 줄에 하나씩 적습니다.'),f,v],'저장',async function(b,m){if(n.value.trim().length<2||!j.value.trim()||l.value.trim().length<2)return say(m,'성함, 전공, 연구실 이름을 적어 주세요.');b.disabled=true;var q=await sb.rpc('lab_base',{p_id:x?x.id:null,p:{prof_name:n.value,position:p.value,major:j.value,lab_name:l.value,room:r.value,homepage:u.value,summary:s.value,topics:lines(t),fields:f.get(),visible:v.i.checked}});if(q.error){b.disabled=false;return say(m,bad(q.error))}OPEN=x?x.id:q.data;redo('labs','저장했습니다.')})}
 function ask(fb,a,ph){var t=inp('area','',500,ph),ct=[ME.phone,ME.contact_email].filter(Boolean).join(', '),k=ct?chk('내 연락처('+ct+')도 알려 줍니다'):el('p','me','연락처를 함께 알리려면 마이페이지에 전화번호나 연락 이메일을 먼저 적어 주세요.');
@@ -153,7 +153,7 @@ function cbRoom(){
 }
 function cbForm(fb,x,pre){var o=x||pre||{},s=sel([SIDE.need,SIDE.offer],SIDE[o.side||(ME.kind==='staff'?'offer':'need')]),k=sel(KIND,o.kind),t=inp('text',o.title,80,'예) 고장력강 프레스 부품의 스프링백 예측'),y=inp('area',o.body,1500,'하려는 일, 지금 상황, 내어 드릴 수 있는 것을 차례로 적어 주세요.'),f=pick('분야 (다섯 개까지)',LF,o.fields),g=inp('text',x?o.org:ME.company,60),r=sel(h.RG,o.region||ME.region,'고르지 않음'),p=inp('text',o.program,100,'예) 2027년 산업기술혁신사업'),u=inp('date',o.until),m2=el('div'),a=chk('회사와 연구실의 비밀이나 고객 이름을 적지 않았고, 밖에 알려도 되는 범위만 적었습니다.',!!x);
   y.style.minHeight='170px';function show(){m2.textContent='';var L=fit(f.get(),6);if(s.value===SIDE.need&&L.length)add(m2,add(el('div','pa'),el('b',null,'이 분야의 연구실')),chips(L))}f.addEventListener('change',show);s.onchange=show;show();
-  box(fb,x?'협력 글 고치기':'협력 글 올리기',[pre&&pre.from&&el('p','m3-e','본보기 글을 넣어 두었습니다. 지어낸 내용이니 회사 상황과 숫자를 실제 것으로 바꿔 주세요.'),two(fld('누가 찾나요',s),fld('종류',k)),fld('제목',t),fld('내용',y),f,m2,two(fld('회사나 기관 (선택)',g),fld('지역 (선택)',r)),two(fld('사업 이름 (선택)',p,'정부 과제처럼 정해진 사업이 있을 때 적습니다.'),fld('언제까지 (선택)',u,'지나면 회원에게 보이지 않습니다.')),a,el('p','me','성함과 학번(직함)이 승인 회원에게 함께 보입니다.')],x?'저장':'올리기',async function(b,m){
+  box(fb,x?'협력 글 고치기':'협력 글 올리기',[pre&&pre.from&&el('p','m3-e','본보기 글을 넣어 두었습니다. 지어낸 내용이니 회사 상황과 숫자를 실제 것으로 바꿔 주세요.'),two(fld('누가 찾나요',s),fld('종류',k)),fld('제목',t),fld('내용',y),f,m2,two(fld('회사나 기관 (선택)',g),fld('지역 (선택)',r)),two(fld('사업 이름 (선택)',p,'정부 과제처럼 정해진 사업이 있을 때 적습니다.'),fld('언제까지 (선택)',u,'지나면 회원에게 보이지 않습니다.')),a,el('p','me','성함과 학번(직함)이 회원들에게 함께 보입니다.')],x?'저장':'올리기',async function(b,m){
     var fs=f.get();if(t.value.trim().length<4)return say(m,'제목을 네 글자 이상 적어 주세요.');if(y.value.trim().length<10)return say(m,'내용을 열 글자 이상 적어 주세요.');if(pre&&pre.from&&y.value.trim()===pre.from.trim())return say(m,'본보기 글 그대로입니다. 회사 상황에 맞게 바꿔 주세요.');if(!fs.length||fs.length>5)return say(m,'분야를 하나에서 다섯 개까지 골라 주세요.');if(!a.i.checked)return say(m,'확인 사항을 읽고 표시해 주세요.');
     var row={side:s.value===SIDE.need?'need':'offer',kind:k.value,title:t.value.trim(),body:y.value.trim(),fields:fs,org:val(g),region:r.value||null,program:val(p),until:u.value||null};if(!x)row.agreed=true;b.disabled=true;var q=x?await sb.from('collabs').update(row).eq('id',x.id).select('id'):await sb.from('collabs').insert(row).select('id');if(q.error||!q.data.length){b.disabled=false;return say(m,q.error?bad(q.error):'저장하지 못했습니다.')}redo('collab',x?'고쳤습니다.':'올렸습니다. 문의가 오면 인사함에 나타납니다.')})}
 

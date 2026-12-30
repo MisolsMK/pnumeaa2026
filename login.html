@@ -90,7 +90,7 @@
   <div class="wrap">
     <div class="crumb">홈 / <b class="if-out">로그인</b><b class="if-in">마이페이지</b></div>
     <h1><span class="if-out">로그인</span><span class="if-in">마이페이지</span></h1>
-    <p class="pd"><span class="if-out">쓰시던 계정으로 로그인하시면 됩니다. 회원 화면은 운영자 승인을 받은 뒤에 열립니다.</span><span class="if-in">내 정보와 행사 신청, 회비와 기부를 한곳에서 봅니다.</span></p>
+    <p class="pd"><span class="if-out">쓰시던 계정으로 로그인하시면 됩니다. 회원 화면은 운영자 승인을 받은 뒤에 열립니다.</span><span class="if-in">내 정보와 행사 신청, 회비와 기부 내역이 있습니다.</span></p>
     <div style="height:24px"></div>
   </div>
 </section>
@@ -200,7 +200,7 @@
     <div class="fld"><label for="fOffer">도와드릴 수 있는 일 <small>(선택)</small></label><textarea id="fOffer" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 의료기기 인허가 상담, 후배 진로 상담"></textarea></div>
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
     <h4 class="fg">동문 명부</h4>
-    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-soft);margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>승인된 회원에게 내 소개를 공개합니다. 성명, 학번, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-soft);margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>가입 승인을 받은 회원에게 내 소개를 공개합니다. 성명, 학번, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnCancel" type="button" hidden>고치지 않고 돌아가기</button><button id="btnLogout1" type="button" data-out>로그아웃</button></div>
@@ -327,7 +327,7 @@ function renderStatus(p){
   K.forEach(function(f){if(!/^https?:\/\//i.test(f[1]||''))return;var s=el('span'),a=el('a',null,f[1].replace(/^https?:\/\/(www\.)?/i,'').replace(/\/$/,''));a.href=f[1];a.target='_blank';a.rel='noopener noreferrer';s.appendChild(a);row(f[0],s)});
   var no=[['소속',p.company],['직함',p.job_title]].concat(F).concat([['링크',p.homepage||p.link_sns||p.link_etc],['사진',p.photo_path]]).filter(function(f){return !f[1]}).map(function(f){return f[0]});
   $('meNo').textContent=no.length?'아직 적지 않은 것: '+no.join(', '):'';
-  var on=p.show_in_directory===true,b=$('meDirB');$('meDir').textContent=on?'명부에 나옵니다. 승인 회원이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.':'명부에 나오지 않습니다. 공개하면 승인 회원이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.';
+  var on=p.show_in_directory===true,b=$('meDirB');$('meDir').textContent=on?'명부에 나옵니다. 회원들이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.':'명부에 나오지 않습니다. 공개하면 회원들이 성명, 학번, 소속과 소개를 봅니다. 전화번호와 이메일은 나오지 않습니다.';
   b.textContent=on?'명부에서 빼기':'명부에 공개하기';b.className='btn btn-sm '+(on?'btn-line':'btn-brass');
   b.onclick=async function(){b.disabled=true;var q=await sb.from('profiles').update({show_in_directory:!on}).eq('id',p.id).select('id');b.disabled=false;if(q.error||!q.data.length){$('meDir').textContent='저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.';return}p.show_in_directory=!on;renderStatus(p)};
 }

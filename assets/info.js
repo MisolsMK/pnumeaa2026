@@ -55,7 +55,7 @@ async function cal(ed){
   C.textContent='';
   var sub=el('div','if-sub'),b=el('b',null,'내 휴대폰 달력에 넣어 두기');b.appendChild(el('small',null,'한 번 넣어 두면 새 일정이 저절로 따라옵니다.'));
   add(sub,b,lnk(null,'달력 앱에 구독','webcal://pnu-me.org/calendar.ics'),lnk('l','구글 달력에 넣기','https://calendar.google.com/calendar/r?cid='+encodeURIComponent('webcal://pnu-me.org/calendar.ics'),1),lnk('l','파일로 받기','calendar.ics'));C.appendChild(sub);
-  C.appendChild(el('p','if-in','동문회 행사와 학부 일정, 기계 분야 학회와 전시회, 기술사 시험 일정을 한곳에 모았습니다. 날짜와 장소는 주최 쪽 사정으로 바뀔 수 있으니 가시기 전에 원문을 확인해 주세요.'));
+  C.appendChild(el('p','if-in','동문회 행사와 학부 일정, 기계 분야 학회와 전시회, 기술사 시험 일정입니다. 날짜와 장소는 주최 쪽 사정으로 바뀔 수 있으니 가시기 전에 원문을 확인해 주세요.'));
   if(ADM)C.appendChild(calForm(ed));
   var n={};D.forEach(function(x){n[x.kind]=(n[x.kind]||0)+1});
   C.appendChild(chips([['','전체',D.length]].concat(KD.filter(function(k){return n[k]}).map(function(k){return [k,k,n[k],kc(k)]})),CF,function(v){CF=v;cal()}));
@@ -123,7 +123,7 @@ function mark(node,text,words){var low=text.toLowerCase(),i=0;while(i<text.lengt
 function search(){
   S.classList.add('cmy');var f=el('form','if-sf'),i=inp('search',new URLSearchParams(location.search).get('q')||'',60),go=el('button','btn btn-brass','찾기'),note=el('p','if-sn'),out=el('div');go.type='submit';i.placeholder='찾을 말을 적어 주세요. 예) 장학, 로봇, 정기총회';i.setAttribute('aria-label','검색어');
   if(OK)note.textContent='공지와 소식, 행사, 달력, 공고, 자료실에 더해 회원 마당과 기계관 자료까지 함께 찾습니다.';
-  else{add(note,document.createTextNode('공지와 소식, 행사, 달력, 공고, 자료실에서 찾습니다. 승인 회원은 '),lnk(null,'로그인','login.html'),document.createTextNode('하면 동문 명부와 회원 게시판, 기계관 자료까지 함께 찾습니다.'))}
+  else{add(note,document.createTextNode('공지와 소식, 행사, 달력, 공고, 자료실에서 찾습니다. 회원은 '),lnk(null,'로그인','login.html'),document.createTextNode('하면 동문 명부와 회원 게시판, 기계관 자료까지 함께 찾습니다.'))}
   add(f,i,go);add(S,f,note,out);
   async function run(push){var v=i.value.trim();out.textContent='';if(v.length<2){if(v)out.appendChild(el('p','if-no','두 글자 이상 적어 주세요.'));return}
     if(push)try{history.replaceState(null,'','search.html?q='+encodeURIComponent(v))}catch(e){}

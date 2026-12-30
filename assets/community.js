@@ -67,7 +67,7 @@ function drawRegion(R){
     if(ot.length){R.appendChild(el('h4',null,'이야기와 지난 모임'));var g2=el('div','bg');ot.forEach(function(p){g2.appendChild(BOARD.card({id:p.id,kind:'member',title:p.title,body:(p.place?'장소: '+p.place+'\n\n':'')+(p.body||''),image_url:p.image_url,image_path:p.image_path,label:p.meet_on?'지난 모임':'이야기',date:p.meet_on||new Date(p.created_at).toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'}),meta:[by(p)]},{extra:function(b){if(mine(p)){var w=el('div','ca');w.style.marginTop='14px';b.appendChild(w);add(w,own(p,w),rm(p))}}}))});R.appendChild(g2)}
   }
   if(ev.length){R.appendChild(el('h4',null,'행사 기록'));ev.forEach(function(e){var r=el('div','rg-e');add(r,el('span',null,kd(e.held_on)),lnk('',e.title,'events.html#e-'+e.id.slice(0,8)));R.appendChild(r)})}
-  if(!OK){var k=el('div','lk');add(k,el('span',null,WAIT?'가입 승인을 기다리고 계십니다. 승인되면 모임 일정과 글을 보고 참석을 신청하실 수 있습니다.':'모임 일정과 동문들의 글은 로그인한 승인 회원께 보여 드립니다. 참석 신청도 이 자리에서 하실 수 있습니다.'),lnk('btn btn-brass',WAIT?'마이페이지':'로그인','login.html'));R.appendChild(k)}
+  if(!OK){var k=el('div','lk');add(k,el('span',null,WAIT?'가입 승인을 기다리고 계십니다. 승인되면 모임 일정과 글을 보고 참석을 신청하실 수 있습니다.':'모임 일정과 동문들의 글은 로그인한 회원께만 보여 드립니다. 참석 신청도 여기서 하시면 됩니다.'),lnk('btn btn-brass',WAIT?'마이페이지':'로그인','login.html'));R.appendChild(k)}
   if(ADM){var ad=el('p');ad.style.marginTop='26px';ad.appendChild(btn('txb',club(R)?'운영자: 소모임 새로 만들기':'운영자: 지역 새로 만들기',function(){chForm(fb,null,R);fb.scrollIntoView({behavior:'smooth',block:'center'})}));R.appendChild(ad)}
 }
 function form(h,c,R){
@@ -103,7 +103,7 @@ async function library(ed){
     if(x.public_url&&!(x.member_path&&OK)){var p=lnk('btn btn-brass','내려받기 (PDF)',x.public_url);p.download=(x.title+' '+(x.issue||'')).trim()+'.pdf';p.target='_blank';p.rel='noopener';a.appendChild(p)}
     if(x.public_url){var o=lnk('btn btn-line',x.member_path&&OK?'공개본 보기':'화면에서 보기',x.public_url);o.target='_blank';o.rel='noopener';a.appendChild(o)}
     m.appendChild(a);
-    if(x.member_path&&!OK){var n=el('p','nt',x.public_url?(x.category==='소식지'?'살림살이와 기부 명단, 연락처까지 실린 원본은 ':'원본은 '):(x.category==='소식지'?'이 소식지는':'이 자료는')+' 승인 회원께만 드립니다. ');if(WAIT)n.appendChild(document.createTextNode('가입 승인 뒤에 받으실 수 있습니다.'));else{var q=lnk('','로그인','login.html');q.style.cssText='color:var(--pnu);font-weight:700;text-decoration:underline';add(n,q,document.createTextNode('하신 승인 회원께 드립니다.'))}m.appendChild(n)}
+    if(x.member_path&&!OK){var n=el('p','nt',x.public_url?(x.category==='소식지'?'살림살이와 기부 명단, 연락처까지 실린 원본은 ':'원본은 '):(x.category==='소식지'?'이 소식지는':'이 자료는')+' 회원께만 드립니다. ');if(WAIT)n.appendChild(document.createTextNode('가입 승인 뒤에 받으실 수 있습니다.'));else{var q=lnk('','로그인','login.html');q.style.cssText='color:var(--pnu);font-weight:700;text-decoration:underline';add(n,q,document.createTextNode('하신 회원께 드립니다.'))}m.appendChild(n)}
     if(ADM)m.appendChild(btn('txb','고치기',function(){library(x).then(function(){var f=LB.querySelector('details.bx');if(f)f.scrollIntoView({behavior:'smooth',block:'start'})})}));
     if(ADM)m.appendChild(btn('txb d','지우기',async function(){if(!confirm('「'+x.title+'」 자료를 지울까요? 올린 파일도 함께 지워집니다.'))return;var r=await sb.from('library').delete().eq('id',x.id);if(r.error){say(msg,err(r.error));return}if(x.member_path)await sb.storage.from('member-files').remove([x.member_path]);var pf=(x.public_url||'').split('/public-files/')[1];if(pf)await sb.storage.from('public-files').remove([pf]);library()}));
     m.appendChild(msg);add(w,v,m);LB.appendChild(w)});
@@ -115,7 +115,7 @@ async function library(ed){
       go.disabled=true;say(m,'올리는 중입니다.',1);var n1=null,n2=null;try{var r;if(a){n1=crypto.randomUUID()+'.pdf';r=await sb.storage.from('member-files').upload(n1,a,{contentType:'application/pdf'});if(r.error){n1=null;throw r.error}}if(b){n2=crypto.randomUUID()+'.pdf';r=await sb.storage.from('public-files').upload(n2,b,{contentType:'application/pdf'});if(r.error){n2=null;throw r.error}}
         r=await sb.from('library').insert({category:cg.value,link_url:lv||null,title:t.value.trim(),issue:i.value.trim()||null,summary:y.value.trim()||null,sort_on:dt.value||day(),member_path:n1,public_url:n2?sb.storage.from('public-files').getPublicUrl(n2).data.publicUrl:null});if(r.error)throw r.error;library()}
       catch(e){if(n1)await sb.storage.from('member-files').remove([n1]);if(n2)await sb.storage.from('public-files').remove([n2]);go.disabled=false;say(m,err(e))}});
-    add(w,fld('제목',t),fld(ALL?'호수·판':'호수',i));var pp=el('div');pp.style.marginTop='16px';add(pp,ALL&&fld('분류',cg),w,fld('소개',y),ALL&&fld('연결 주소 (파일 대신 다른 화면이나 바깥 자료로 이을 때)',lk),!ed&&fld('회원용 PDF (승인 회원만 받습니다. 금액·계좌·연락처가 있으면 여기에)',f1),!ed&&fld('공개용 PDF (누구나 받습니다)',f2),fld('발행일',dt),ed&&el('p','nt','올린 파일은 그대로 둡니다. 파일을 바꾸려면 이 자료를 지우고 다시 올려 주세요.'),add(el('div','ca'),go,ed&&btn('txb','그만두기',function(){library()})),m);D.appendChild(pp);LB.appendChild(D)}
+    add(w,fld('제목',t),fld(ALL?'호수·판':'호수',i));var pp=el('div');pp.style.marginTop='16px';add(pp,ALL&&fld('분류',cg),w,fld('소개',y),ALL&&fld('연결 주소 (파일 대신 다른 화면이나 바깥 자료로 이을 때)',lk),!ed&&fld('회원용 PDF (회원만 받습니다. 금액·계좌·연락처가 있으면 여기에)',f1),!ed&&fld('공개용 PDF (누구나 받습니다)',f2),fld('발행일',dt),ed&&el('p','nt','올린 파일은 그대로 둡니다. 파일을 바꾸려면 이 자료를 지우고 다시 올려 주세요.'),add(el('div','ca'),go,ed&&btn('txb','그만두기',function(){library()})),m);D.appendChild(pp);LB.appendChild(D)}
 }
 
 /* ---------- 명예의 전당 ---------- */

@@ -44,7 +44,7 @@ function todo(L){var o=[],now=Date.now();L.forEach(function(x){if(x.status!=='ce
   if(!x.basis_kinds||!x.basis_kinds.length)o.push(no4(x.no)+' '+x.company+': 기술 근거의 종류가 비어 있습니다. 고치기에서 골라 주세요.');
   if(x.basis_until){var d=Math.ceil((new Date(x.basis_until+'T23:59:59+09:00')-now)/864e5);if(d<60)o.push(no4(x.no)+' '+x.company+': 기술 근거의 유효기간이 '+ymd(x.basis_until)+(d<0?'에 끝났습니다.':'에 끝납니다.')+' 새 확인서를 받아 주세요.')}});return o}
 var BK=['등록 특허·실용신안','기업부설연구소·연구개발전담부서','벤처기업','이노비즈','신기술·신제품 인증','정부 연구개발 과제'];
-var CTS={preparing:'준비 중 (운영자만 봄)',certified:'인증 (승인 회원이 봄)',ended:'끝남 (운영자만 봄)'};
+var CTS={preparing:'준비 중 (운영자만 봄)',certified:'인증 (회원이 봄)',ended:'끝남 (운영자만 봄)'};
 function certForm(fb,x){
   var co=inp('text',x&&x.company,30),rp=inp('text',x&&x.rep,20),ch=inp('text',x&&COH(x.cohort),20,'숫자만. 예: 99'),fd=inp('text',x&&x.field,24,'예: 정밀 금형'),bs=inp('area',x&&x.basis,200,'예: 특허 등록번호, 연구소 인정번호'),un=inp('date',x&&x.basis_until),ks=el('div','c2'),kf=el('fieldset','kf'),kc=BK.map(function(k){var q=chk(k,x&&x.basis_kinds&&x.basis_kinds.indexOf(k)>=0);ks.appendChild(q);return q}),rv=inp('date',x&&x.reviewed_on),on=inp('date',x&&x.cert_on),ss=el('select');ch.setAttribute('data-coh','');ch.inputMode='numeric';
   Object.keys(CTS).forEach(function(k){var o=el('option',null,CTS[k]);o.value=k;ss.appendChild(o)});ss.value=x?x.status:'preparing';add(kf,el('legend',null,'기술 근거의 종류'),ks,el('small',null,'서류로 확인한 것을 모두 골라 주세요.'));
@@ -61,7 +61,7 @@ function certForm(fb,x){
 
 function shut(t,l){CX.textContent='';var a=el('div','ca');a.style.marginTop='14px';add(a,lnk('btn btn-navy',l||'로그인','login.html'),l?null:lnk('btn btn-line','가입 안내','join.html'));a.firstChild.style.cssText='background:var(--navy-800);color:#fff';add(CX,el('p',null,t),a)}
 (async function(){
-  var T='인증 기준과 심사 절차를 정한 뒤 시작합니다. 명판과 인증 기업은 승인 회원에게 보입니다.';if(!signed())return shut(T);
+  var T='인증 기준과 심사 절차를 정한 뒤 시작합니다. 명판과 인증 기업은 회원에게만 보입니다.';if(!signed())return shut(T);
   try{await lib();sb=window.supabase.createClient(U,K);var s=(await sb.auth.getSession()).data.session;if(!s)return shut(T);var p=await sb.from('profiles').select('status,role').eq('id',s.user.id).maybeSingle();if(p.error)throw p.error;
     if(!p.data||p.data.status!=='approved')return shut(T+' 가입 승인을 받으시면 이 자리에서 보실 수 있습니다.','마이페이지');ADM=p.data.role==='admin'||p.data.role==='owner';var r=await sb.from('certs').select('*').order('no');if(r.error)throw r.error;D.ct=r.data||[];certs();if(location.hash==='#cert')document.getElementById('cert').scrollIntoView()}
   catch(e){CX.textContent='';CX.appendChild(el('p','no','인증 기업을 불러오지 못했습니다. 잠시 뒤 새로 고쳐 주세요.'))}

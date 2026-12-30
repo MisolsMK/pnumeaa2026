@@ -22,7 +22,7 @@ function msg(){var m=el('p','cm');m.setAttribute('role','status');return m}
 function chk(text){var L=el('label','ck'),c=el('input');c.type='checkbox';add(L,c,el('span',null,text));L._c=c;return L}
 function chips(L,cur,pick){var w=el('div','mo-ch');L.forEach(function(x){var b=btn(null,x[1]+(x[2]!=null?' '+x[2]:''),function(){pick(x[0])});b.setAttribute('aria-pressed',String(x[0]===cur));w.appendChild(b)});return w}
 function yr(c){var m=/\d+/.exec(c),n=m?+m[0]:NaN;return isNaN(n)?9999:n>99?n:n>=46?1900+n:2000+n}
-function gate(box,what){box.classList.add('cmy');box.textContent='';var p=el('p','mo-in',what+' 승인 회원만 볼 수 있습니다. ');box.appendChild(p)}
+function gate(box,what){box.classList.add('cmy');box.textContent='';var p=el('p','mo-in',what+' 회원만 볼 수 있습니다. ');box.appendChild(p)}
 
 var st=el('style');
 st.textContent='.cmy{color:var(--ink)}.cmy [hidden]{display:none!important}.cmy .cf{display:block;margin-bottom:14px}.cmy .cf>span{display:block;font-size:14px;font-weight:700;color:var(--navy-800);margin-bottom:6px}.cmy .cf>small{display:block;font-size:13.5px;color:var(--ink-mute);margin-top:5px}.cmy input:not([type=file]):not([type=checkbox]),.cmy select,.cmy textarea{width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:9px;padding:11px 13px;font:inherit;font-size:16px;background:#fff;color:inherit;min-width:0}.cmy textarea{min-height:120px;resize:vertical}.cmy input[type=file]{font:inherit;font-size:14px;max-width:100%}.cmy .cm{font-size:14.5px;min-height:22px;margin:8px 0 0;color:var(--bad)}.cmy .cm.ok{color:var(--ok)}.cmy .c2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.cmy .ca{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cmy .btn{cursor:pointer}.cmy .txb{background:none;border:0;padding:6px 2px;font:inherit;font-size:14px;color:var(--pnu);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.cmy .txb.d{color:var(--bad)}'
@@ -44,7 +44,7 @@ document.head.appendChild(st);
 var NC='';
 async function notes(){
   N.classList.add('cmy');var r=await sb.rpc('class_note_list');N.textContent='';
-  add(N,el('h3','mo-h','학번별 한 줄 근황'),el('p','mo-in','요즘 어떻게 지내는지 한 줄만 남겨 주세요. 이직, 이사, 수상, 출간, 손주 소식 무엇이든 좋습니다. 승인 회원만 봅니다.'));
+  add(N,el('h3','mo-h','학번별 한 줄 근황'),el('p','mo-in','요즘 어떻게 지내는지 한 줄만 남겨 주세요. 이직, 이사, 수상, 출간, 손주 소식 무엇이든 좋습니다. 회원끼리만 봅니다.'));
   var t=inp('area','',200),m=msg(),cn=el('p','mo-cn','0 / 200'),w=el('div','mo-w');t.placeholder='예) 올해 3월 창원으로 옮겨 설계 일을 계속합니다.';t.setAttribute('aria-label','한 줄 근황');
   t.oninput=function(){cn.textContent=t.value.length+' / 200'};
   var go=btn('btn btn-brass','남기기',async function(){if(t.value.trim().length<4){say(m,'네 글자 이상 적어 주세요.');return}go.disabled=true;var q=await sb.rpc('class_note_add',{p_body:t.value});go.disabled=false;if(q.error){say(m,err(q.error));return}NC='';notes()});
@@ -77,7 +77,7 @@ function jobForm(x,done){
     if(!ag._c.checked){say(m,'아래 확인 사항에 표시해 주세요.');return}
     go.disabled=true;var q=await sb.rpc('job_save',{p_id:x?x.id:null,p_company:co.value,p_title:ti.value,p_body:bd.value,p_place:pl.value,p_kind:ki.value,p_apply_url:ur.value.trim(),p_contact:ct.value,p_closes_on:cl.value||null,p_agreed:true});go.disabled=false;
     if(q.error){say(m,err(q.error));return}done()});
-  add(a,fld('회사',co),fld('구분',ki));add(b,fld('근무지',pl),fld('마감일',cl,'비워 두면 직접 닫을 때까지 보입니다.'));add(c,fld('지원 주소',ur),fld('연락처',ct,'승인 회원에게만 보입니다.'));
+  add(a,fld('회사',co),fld('구분',ki));add(b,fld('근무지',pl),fld('마감일',cl,'비워 두면 직접 닫을 때까지 보입니다.'));add(c,fld('지원 주소',ur),fld('연락처',ct,'회원에게만 보입니다.'));
   add(D,a,fld('제목',ti),b,fld('하는 일과 자격',bd),c,ag,add(el('div','ca'),go,x&&btn('txb','그만두기',done)),m);return D}
 async function jobs(edit){
   J.classList.add('cmy');var r=await sb.rpc('job_list');J.textContent='';

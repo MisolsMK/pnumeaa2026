@@ -60,7 +60,7 @@ async function upcoming(host,EV,sb,me){
         else ac.appendChild(btn('btn btn-brass','참가 신청',function(){form(e,null,fb)}));
       }else if(me)add(r,el('p','nt','가입 승인을 받으시면 이 자리에서 신청하실 수 있습니다.'));
       else if(closed)add(r,el('p','nt','신청이 마감되었습니다.'));
-      else{var g=el('a','btn btn-brass','로그인하고 신청하기');g.href='login.html';g.onclick=function(){try{sessionStorage.setItem('pnume_next',JSON.stringify(['events.html#upcoming',Date.now()]))}catch(x){}};add(ac,g);add(r,el('p','nt','승인 회원이 신청하실 수 있습니다. 아직 회원이 아니시면 먼저 가입해 주세요.'))}
+      else{var g=el('a','btn btn-brass','로그인하고 신청하기');g.href='login.html';g.onclick=function(){try{sessionStorage.setItem('pnume_next',JSON.stringify(['events.html#upcoming',Date.now()]))}catch(x){}};add(ac,g);add(r,el('p','nt','회원만 신청하실 수 있습니다. 아직 회원이 아니시면 먼저 가입해 주세요.'))}
     }
     if(admin(me)){var ls=el('div');ac.appendChild(btn('txb','운영자: 신청자 보기',function(){if(ls.firstChild)ls.textContent='';else heads(sb,e,ls)}))}
     add(r,ac,fb,m,admin(me)?ls:null);r.appendChild(TALK.fold('event',e.id));add(c,l,r);host.appendChild(c)});TALK.scan(host);

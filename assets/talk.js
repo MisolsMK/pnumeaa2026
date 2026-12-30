@@ -48,7 +48,7 @@ function scan(root){
 function fold(kind,id){var d=el('details','tkf'),s=el('summary',null,'댓글 쓰기'),t=el('div');s.setAttribute('data-tf',id);t.setAttribute('data-talk',id);t.setAttribute('data-kind',kind);d.addEventListener('click',function(e){e.stopPropagation()});return add(d,s,t)}
 async function load(h){
   var p=raw()?await me():null;
-  if(!p||p.status!=='approved'){h.textContent='';var g=el('p','g',p?'가입이 승인되면 댓글을 보고 쓸 수 있습니다. ':'댓글은 승인 회원이 함께 보고 씁니다. '),a=el('a',null,p?'마이페이지':'로그인');a.href='login.html';h.appendChild(add(g,a));return}
+  if(!p||p.status!=='approved'){h.textContent='';var g=el('p','g',p?'가입이 승인되면 댓글을 보고 쓸 수 있습니다. ':'댓글은 회원끼리 보고 씁니다. '),a=el('a',null,p?'마이페이지':'로그인');a.href='login.html';h.appendChild(add(g,a));return}
   try{draw(h,p,await rpc('comment_list',{p_kind:h.getAttribute('data-kind'),p_target:h.getAttribute('data-talk')})||[])}catch(e){h.textContent='';h.appendChild(el('p','cm',e.message))}
 }
 function box(ph,ok,v,run,close){var w=el('div','cw'),t=el('textarea'),m=el('p','cm'),o=el('div'),b=btn('',ok,async function(){if(!t.value.trim()){m.textContent='내용을 적어 주세요.';t.focus();return}b.disabled=true;m.textContent='';try{await run(t.value.trim())}catch(e){m.textContent=e.message;b.disabled=false}});
