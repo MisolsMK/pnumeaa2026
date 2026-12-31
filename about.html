@@ -480,21 +480,37 @@ function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,1
 
 </script>
 <script>
-// 임원진 사진: 가입 승인을 받은 회원에게만, 본인이 명부에 공개한 사진을 보여 줍니다. 로그인하지 않은 분께는 이름 첫 글자만 보입니다.
+// 임원진 사진: 본인이 마이페이지에서 사진 공개에 동의한 분은 누구에게나, 명부 공개만 한 분은 가입 승인을 받은 회원에게만 보여 줍니다. 그 밖에는 이름 첫 글자.
 (function(){
-  try{if(!localStorage.getItem('sb-uzfocbhtydbxtsginzkb-auth-token'))return}catch(e){return}
   var C=[].slice.call(document.querySelectorAll('.exec[data-n]'));if(!C.length)return;
-  function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)})}
-  lib().then(async function(){
-    var sb=window.supabase.createClient('https://uzfocbhtydbxtsginzkb.supabase.co','sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet');
-    var r=await sb.from('member_directory').select('name,cohort,kind,photo_path');if(r.error||!r.data)return;
-    var D=r.data.filter(function(x){return x.photo_path}),P=[];
-    C.forEach(function(c){var n=c.getAttribute('data-n'),k=c.getAttribute('data-c'),m=D.filter(function(x){return x.name===n&&(k?x.cohort===k:x.kind==='staff')});if(m.length===1)P.push([c,m[0].photo_path])});
-    if(!P.length)return;
-    var g=await sb.storage.from('member-photos').createSignedUrls(P.map(function(p){return p[1]}),3600),U={};
-    (g.data||[]).forEach(function(u){if(u.signedUrl)U[u.path]=u.signedUrl});
-    P.forEach(function(p){var u=U[p[1]];if(!u)return;var h=p[0].querySelector('.ph'),im=new Image();im.alt=p[0].getAttribute('data-n')+' 사진';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onload=function(){h.textContent='';h.style.overflow='hidden';h.appendChild(im)};im.src=u});
-  }).catch(function(){});
+  var U='https://uzfocbhtydbxtsginzkb.supabase.co',K='sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet',done=false;
+  function key(c){return c.getAttribute('data-n')+'|'+c.getAttribute('data-c')}
+  function put(c,u){var h=c.querySelector('.ph'),im=new Image();im.alt=c.getAttribute('data-n')+' 사진';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onload=function(){if(h.querySelector('img'))return;h.textContent='';h.style.overflow='hidden';h.appendChild(im)};im.src=u}
+  function post(p,b){return fetch(U+p,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():[]})}
+  function pub(){
+    post('/rest/v1/rpc/public_photos',{p_keys:C.map(key)}).then(function(L){
+      if(!L||!L.length)return;
+      return post('/storage/v1/object/sign/member-photos',{expiresIn:3600,paths:L.map(function(x){return x.photo_path})}).then(function(S){
+        var M={};(S||[]).forEach(function(x){if(x.signedURL)M[x.path]=U+'/storage/v1'+x.signedURL});
+        L.forEach(function(x){var u=M[x.photo_path];if(u)C.forEach(function(c){if(key(c)===x.k)put(c,u)})})})
+    }).catch(function(){})}
+  function mem(){
+    try{if(!localStorage.getItem('sb-uzfocbhtydbxtsginzkb-auth-token'))return}catch(e){return}
+    var lib=window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)});
+    lib.then(async function(){
+      var sb=window.supabase.createClient(U,K);
+      var r=await sb.from('member_directory').select('name,cohort,kind,photo_path');if(r.error||!r.data)return;
+      var D=r.data.filter(function(x){return x.photo_path}),P=[];
+      C.forEach(function(c){var n=c.getAttribute('data-n'),k=c.getAttribute('data-c'),m=D.filter(function(x){return x.name===n&&(k?x.cohort===k:x.kind==='staff')});if(m.length===1)P.push([c,m[0].photo_path])});
+      if(!P.length)return;
+      var g=await sb.storage.from('member-photos').createSignedUrls(P.map(function(p){return p[1]}),3600),S={};
+      (g.data||[]).forEach(function(u){if(u.signedUrl)S[u.path]=u.signedUrl});
+      P.forEach(function(p){if(S[p[1]])put(p[0],S[p[1]])});
+    }).catch(function(){})}
+  function run(){if(done)return;done=true;pub();mem()}
+  var pane=document.getElementById('exec');
+  if(pane&&pane.classList.contains('on'))run();
+  var o=window.showPane;if(typeof o==='function')window.showPane=function(id,b){o(id,b);if(id==='exec')run()};
 })();
 </script>
 <script>(function(){var s=document.querySelector('.subtabs');if(!s)return;function v(){var a=s.querySelector('a.on');if(a)s.scrollLeft=a.offsetLeft-s.offsetLeft-(s.clientWidth-a.offsetWidth)/2}window.addEventListener('load',v);s.addEventListener('click',function(){setTimeout(v,0)});window.addEventListener('hashchange',function(){setTimeout(v,0)})})();</script>

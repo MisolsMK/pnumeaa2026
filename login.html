@@ -176,7 +176,7 @@
     <div class="pht"><canvas id="phV" width="480" height="480" role="img" aria-label="내 사진 미리보기"></canvas>
       <div style="flex:1;min-width:0"><div class="r1"><label><input type="file" id="phF" accept="image/*"><span class="btn btn-line btn-sm">사진 고르기</span></label><button type="button" class="x" id="phX" hidden>사진 지우기</button></div>
       <div id="phZw" hidden><input type="range" id="phZ" min="1" max="3" step="0.01" value="1" aria-label="사진 크기"></div>
-      <small id="phH">본인 사진을 올려 주세요. 승인된 동문만 볼 수 있습니다. (선택)</small></div></div>
+      <small id="phH">본인 사진을 올려 주세요. 승인된 동문만 볼 수 있습니다. 아래 사진 공개에 동의하신 때에만 누구에게나 보입니다. (선택)</small></div></div>
     <div class="fld"><label id="fKdL">구분</label><div class="kd" role="radiogroup" aria-labelledby="fKdL"><label><input type="radio" name="fKind" value="alumni" checked> 동문</label><label><input type="radio" name="fKind" value="staff"> 교직원</label></div></div>
     <div class="fld"><label>성명 <small>(실명)</small></label><input id="fName" maxlength="30" placeholder="홍길동"></div>
     <div class="fld hide" id="fStW"><label for="fStaff">교직원 직함 <small>(예: 교수, 조교)</small></label><input id="fStaff" maxlength="12" placeholder="교수" list="fStL" autocomplete="off"><datalist id="fStL"><option value="교수"></option><option value="명예교수"></option><option value="겸임교수"></option><option value="강사"></option><option value="조교"></option><option value="직원"></option></datalist><small class="hn">이름 앞에 직함을 붙여 '교수 홍길동', '조교 김철수'처럼 표시합니다.</small></div>
@@ -201,6 +201,7 @@
     <div class="fld"><label for="fSeek">찾고 있는 일 <small>(선택)</small></label><textarea id="fSeek" maxlength="300" rows="2" style="width:100%;box-sizing:border-box;border:1px solid var(--line-2);border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;background:#fff" placeholder="예: 정밀 가공 협력사, 설계 경력자"></textarea></div>
     <h4 class="fg">동문 명부</h4>
     <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-soft);margin:4px 0 14px;cursor:pointer"><input type="checkbox" id="fDir" style="margin-top:4px"> <span>가입 승인을 받은 회원에게 내 소개를 공개합니다. 성명, 학번, 소속, 직함, 경력, 지역, 분야, 도와드릴 수 있는 일, 찾고 있는 일과 올리신 사진, 링크가 나옵니다. 교직원은 직함이 이름 앞에 붙습니다. 전화번호와 연락 이메일은 나오지 않습니다.</span></label>
+    <label style="display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:var(--ink-soft);margin:-4px 0 14px;cursor:pointer"><input type="checkbox" id="fPub" style="margin-top:4px"> <span>임원진 소개처럼 누구나 보는 화면에 내 사진을 공개합니다. 동의하시면 로그인하지 않은 분도 사진을 볼 수 있습니다. 지금은 동문회 소개의 임원진에 이름이 오른 분의 사진만 그 자리에 나옵니다. 언제든지 끌 수 있습니다.</span></label>
     <button class="btn btn-brass" style="width:100%" id="btnSaveProfile">가입 신청하기</button>
     <p class="auth-msg" id="profileMsg"></p>
     <div class="logout-line"><button id="btnCancel" type="button" hidden>고치지 않고 돌아가기</button><button id="btnLogout1" type="button" data-out>로그아웃</button></div>
@@ -306,7 +307,7 @@ function fillForm(p){
   [['fRegion','region'],['fField','field'],['fFunc','job_function'],['fOffer','offer'],['fSeek','seek']].forEach(function(a){$(a[0]).value=p[a[1]]||''});
   [['fHome','homepage'],['fSns','link_sns'],['fEtc','link_etc']].forEach(function(a){$(a[0]).value=p[a[1]]||''});
   phInit(p);
-  $('fDir').checked=p.show_in_directory===true;
+  $('fDir').checked=p.show_in_directory===true;$('fPub').checked=p.photo_public===true;
 }
 function renderStatus(p){
   show('authStatus');CLUB.mine($('myBox'),sb,p);CLUB.leave($('myLeave'),sb,p);
@@ -378,7 +379,7 @@ $('btnSaveProfile').onclick=async function(){
   var r=await sb.from('profiles').update({name:name,cohort:cohort||null,course:cohort?crs:null,kind:kind,staff_title:kind==='staff'?stt:null,contact_email:em||null,phone:phone||null,
     company:$('fCompany').value.trim()||null,job_title:$('fTitle').value.trim()||null,
     career:$('fCareer').value.trim()||null,region:$('fRegion').value||null,field:$('fField').value||null,job_function:$('fFunc').value||null,offer:$('fOffer').value.trim()||null,seek:$('fSeek').value.trim()||null,
-    photo_path:path,homepage:ln.homepage,link_sns:ln.link_sns,link_etc:ln.link_etc,show_in_directory:$('fDir').checked}).eq('id',uid);
+    photo_path:path,homepage:ln.homepage,link_sns:ln.link_sns,link_etc:ln.link_etc,show_in_directory:$('fDir').checked,photo_public:$('fPub').checked}).eq('id',uid);
   if(r.error)return fail('저장 실패: '+r.error.message);
   if(PH.old&&PH.old!==path)await st.remove([PH.old]);
   btn.disabled=false;$('profileMsg').textContent='';
