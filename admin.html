@@ -393,7 +393,7 @@ async function loadInbox(){
   act('data-dsu','이 접수 내용을 지울까요? 되돌릴 수 없습니다.',function(id){return sb.from('submissions').delete().eq('id',id)});
 }
 // 부회장단: about.html 임원진의 명단과 같게 둡니다. 임원이 바뀌면 두 곳을 함께 고칩니다.
-var VP=['이교원 84','윤영환 85','이인호 85','이종진 85','최경민 86','노승일 87','고석조 88','안동규 88','이경창 89','이길승 93','김경익 00','정연호 07'];
+var VP=['정대율 79','안동규 88','안석영 88','정승화 88','김경익 00','정연호 07'];
 function isVp(x){return !!x.name&&!x.is_test&&VP.indexOf(x.name.trim()+' '+yn(x.cohort))>-1}
 function vpb(x){return isVp(x)?' <span class="stat-badge" style="background:var(--navy-100);color:var(--navy-800)">부회장단</span>':''}
 function vpNote(rows){

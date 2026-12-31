@@ -245,28 +245,24 @@
       <p class="sec-desc">회칙 제9조에 따라 회장 1명, 수석부회장·부회장 다수, 사무총장(사무국)과 감사 2명을 둡니다. 임원 임기는 2년입니다.</p>
     </div>
     <div class="grid3">
-      <div class="exec lead"><div class="ph">이</div><span class="role">회장</span><h5>이영진</h5><p>88학번 · 동문회 대표 · 총괄</p></div>
-      <div class="exec"><div class="ph">조</div><span class="role">수석부회장</span><h5>조민국</h5><p>99학번 · 홈페이지 총괄</p></div>
-      <div class="exec"><div class="ph">김</div><span class="role">사무국장</span><h5>김민서</h5><p>사무국 운영 · 회원 관리 · <span style="white-space:nowrap">051-510-1463</span></p></div>
+      <div class="exec lead" data-n="이영진" data-c="88"><div class="ph">이</div><span class="role">회장</span><h5>이영진</h5><p>88학번 · 동문회 대표 · 총괄</p></div>
+      <div class="exec" data-n="조민국" data-c="99"><div class="ph">조</div><span class="role">수석부회장</span><h5>조민국</h5><p>99학번 · 홈페이지 총괄</p></div>
+      <div class="exec" data-n="김민서" data-c=""><div class="ph">김</div><span class="role">사무국장</span><h5>김민서</h5><p>사무국 운영 · 회원 관리 · <span style="white-space:nowrap">051-510-1463</span></p></div>
     </div>
     <div class="pane-head" style="margin-top:46px">
       <h2 class="sec-title" style="font-size:22px">부회장단</h2>
-      <p class="sec-desc" style="font-size:13.5px">부회장은 회칙 제9조에 따라 각 지부장을 당연직으로 포함합니다. 개별 연락은 사무국(<span style="white-space:nowrap">051-510-1463</span>)으로 부탁드립니다.</p>
+      <p class="sec-desc" style="font-size:13.5px">부회장은 회칙 제9조에 따라 각 지부장을 당연직으로 포함하며, 재경 기계동문회장이 당연직 부회장입니다. 개별 연락은 사무국(<span style="white-space:nowrap">051-510-1463</span>)으로 부탁드립니다.</p>
     </div>
-    <div class="law" style="max-width:none">
-      <table>
-        <tr><th style="width:25%">성명</th><th style="width:25%">학번</th><th style="width:25%">성명</th><th style="width:25%">학번</th></tr>
-        <tr><td>이교원</td><td>84학번</td><td>고석조</td><td>88학번</td></tr>
-        <tr><td>윤영환</td><td>85학번</td><td>안동규</td><td>88학번</td></tr>
-        <tr><td>이인호</td><td>85학번</td><td>이경창</td><td>89학번</td></tr>
-        <tr><td>이종진</td><td>85학번</td><td>이길승</td><td>93학번</td></tr>
-        <tr><td>최경민</td><td>86학번</td><td>김경익</td><td>00학번</td></tr>
-        <tr><td>노승일</td><td>87학번</td><td>정연호</td><td>07학번</td></tr>
-      </table>
+    <div class="grid3">
+      <div class="exec" data-n="정대율" data-c="79"><div class="ph">정</div><span class="role">부회장 · 당연직</span><h5>정대율</h5><p>79학번 · 재경 기계동문회장</p></div>
+      <div class="exec" data-n="안동규" data-c="88"><div class="ph">안</div><span class="role">부회장</span><h5>안동규</h5><p>88학번</p></div>
+      <div class="exec" data-n="안석영" data-c="88"><div class="ph">안</div><span class="role">부회장</span><h5>안석영</h5><p>88학번</p></div>
+      <div class="exec" data-n="정승화" data-c="88"><div class="ph">정</div><span class="role">부회장</span><h5>정승화</h5><p>88학번</p></div>
+      <div class="exec" data-n="김경익" data-c="00"><div class="ph">김</div><span class="role">부회장</span><h5>김경익</h5><p>00학번</p></div>
+      <div class="exec" data-n="정연호" data-c="07"><div class="ph">정</div><span class="role">부회장</span><h5>정연호</h5><p>07학번</p></div>
     </div>
     <div class="grid3" style="margin-top:26px">
-      <div class="exec"><div class="ph">정</div><span class="role">재경 기계동문회장</span><h5>정대율</h5><p>79학번 · 따로 운영하는 수도권 동문회</p></div>
-      <div class="exec"><div class="ph">김</div><span class="role">감사</span><h5>김송길</h5><p>회계 · 운영 감사</p></div>
+      <div class="exec" data-n="김송길" data-c=""><div class="ph">김</div><span class="role">감사</span><h5>김송길</h5><p>회계 · 운영 감사</p></div>
     </div>
   </section>
 
@@ -482,6 +478,24 @@ function showPane(id,btn){
 })();
 function toggleLike(b){var n=b.querySelector('i');var v=parseInt(n.textContent,10);var on=b.classList.toggle('liked');n.textContent=on?v+1:v-1;b.firstChild.textContent=(on?'♥ ':'♡ ');}
 
+</script>
+<script>
+// 임원진 사진: 가입 승인을 받은 회원에게만, 본인이 명부에 공개한 사진을 보여 줍니다. 로그인하지 않은 분께는 이름 첫 글자만 보입니다.
+(function(){
+  try{if(!localStorage.getItem('sb-uzfocbhtydbxtsginzkb-auth-token'))return}catch(e){return}
+  var C=[].slice.call(document.querySelectorAll('.exec[data-n]'));if(!C.length)return;
+  function lib(){return window.supabase?Promise.resolve():new Promise(function(r,j){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';x.onload=r;x.onerror=j;document.head.appendChild(x)})}
+  lib().then(async function(){
+    var sb=window.supabase.createClient('https://uzfocbhtydbxtsginzkb.supabase.co','sb_publishable_O-jpvLawus2oC2YAvEy1Mw_4C_wAjet');
+    var r=await sb.from('member_directory').select('name,cohort,kind,photo_path');if(r.error||!r.data)return;
+    var D=r.data.filter(function(x){return x.photo_path}),P=[];
+    C.forEach(function(c){var n=c.getAttribute('data-n'),k=c.getAttribute('data-c'),m=D.filter(function(x){return x.name===n&&(k?x.cohort===k:x.kind==='staff')});if(m.length===1)P.push([c,m[0].photo_path])});
+    if(!P.length)return;
+    var g=await sb.storage.from('member-photos').createSignedUrls(P.map(function(p){return p[1]}),3600),U={};
+    (g.data||[]).forEach(function(u){if(u.signedUrl)U[u.path]=u.signedUrl});
+    P.forEach(function(p){var u=U[p[1]];if(!u)return;var h=p[0].querySelector('.ph'),im=new Image();im.alt=p[0].getAttribute('data-n')+' 사진';im.style.cssText='width:100%;height:100%;object-fit:cover;display:block';im.onload=function(){h.textContent='';h.style.overflow='hidden';h.appendChild(im)};im.src=u});
+  }).catch(function(){});
+})();
 </script>
 <script>(function(){var s=document.querySelector('.subtabs');if(!s)return;function v(){var a=s.querySelector('a.on');if(a)s.scrollLeft=a.offsetLeft-s.offsetLeft-(s.clientWidth-a.offsetWidth)/2}window.addEventListener('load',v);s.addEventListener('click',function(){setTimeout(v,0)});window.addEventListener('hashchange',function(){setTimeout(v,0)})})();</script>
 </body>
